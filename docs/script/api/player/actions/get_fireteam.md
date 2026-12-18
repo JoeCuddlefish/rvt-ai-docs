@@ -1,0 +1,83 @@
+---
+title: "player.get_fireteam"
+section: "Script API reference"
+path: "docs/script/api/player/actions/get_fireteam.md"
+source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/get_fireteam.html"
+api_kind: "action"
+owner: "player"
+signature: "<player>.get_fireteam() -> number"
+returns: "number"
+used_in_gametypes: ["invasion", "invasion_breakpoint", "invasion_slayer"]
+---
+
+# player.get_fireteam
+
+**Signature:** `<player>.get_fireteam() -> number`  
+**Kind:** action on `player`
+
+**Used in commented gametypes:** [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Invasion Slayer](../../../../../examples/gametypes/invasion_slayer.txt)
+
+Returns the index of the fireteam that a player is on.
+
+This function returns [number](../../number.md). Calling this function without storing its return value in a variable is an error.
+
+## Example
+
+``` megalo
+--
+-- Excerpt from Invasion:
+--
+for each object with label "inv_res_p1" do
+   --
+   -- Ensure that Phase 1 respawn zones cannot be picked up or destroyed:
+   --
+   current_object.set_spawn_location_permissions(no_one)
+   current_object.set_invincibility(1)
+   current_object.set_pickup_permissions(no_one)
+   --
+   if global.number[2] == 1 then -- current phase is Phase 1?
+      --
+      -- Control which fireteams are allowed to spawn at this respawn zone:
+      --
+      for each object with label "inv_res_p1" do
+         if current_object.spawn_sequence == 0 then 
+            current_object.set_spawn_location_fireteams(0)
+         end
+      end
+      for each object with label "inv_res_p1" do
+         if current_object.spawn_sequence == 1 then 
+            current_object.set_spawn_location_fireteams(1)
+         end
+      end
+      for each object with label "inv_res_p1" do
+         if current_object.spawn_sequence == 2 then 
+            current_object.set_spawn_location_fireteams(2)
+         end
+      end
+      for each object with label "inv_res_p1" do
+         if current_object.spawn_sequence > 2 then 
+            current_object.set_spawn_location_fireteams(all)
+         end
+      end
+      --
+      -- Use the respawn zone's Spawn Sequence to determine which fireteam 
+      -- should use it as their default spawn:
+      --
+      current_object.set_spawn_location_permissions(allies)
+      for each player do
+         if current_object.team == current_player.team then 
+            global.number[8] = 0
+            global.number[8] = current_player.get_fireteam()
+            if current_object.spawn_sequence == global.number[8] then 
+               current_player.set_primary_respawn_object(current_object)
+            end
+         end
+      end
+   end
+end
+```
+
+## See also
+
+- [player.is_fireteam_leader](../conditions/is_fireteam_leader.md)
+- [player.set_fireteam](set_fireteam.md)

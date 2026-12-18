@@ -1,0 +1,45 @@
+---
+title: "widget.set_text"
+section: "Script API reference"
+path: "docs/script/api/widget/actions/set_text.md"
+source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/widget/actions/set_text.html"
+api_kind: "action"
+owner: "widget"
+signature: "<widget>.set_text(text: format-string)"
+used_in_gametypes: ["alpha_zombies", "assault", "ctf_tu", "escalation_slayer", "freeze_tag", "headhunter", "invasion", "invasion_breakpoint", "power_slayer", "race", "rally", "rocket_hog_race", "speedflag", "speedpile", "territories"]
+---
+
+# widget.set_text
+
+**Signature:** `<widget>.set_text(text: format-string)`  
+**Kind:** action on `widget`
+
+**Arguments (structured):**
+- `text` (format-string)
+
+**Used in commented gametypes:** [Alpha Zombies](../../../../../examples/gametypes/alpha_zombies.txt), [Assault](../../../../../examples/gametypes/assault.txt), [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Escalation Slayer](../../../../../examples/gametypes/escalation_slayer.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Headhunter](../../../../../examples/gametypes/headhunter.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Power Slayer](../../../../../examples/gametypes/power_slayer.txt), [Race](../../../../../examples/gametypes/race.txt), [Rally](../../../../../examples/gametypes/rally.txt), [Rocket Hog Race](../../../../../examples/gametypes/rocket_hog_race.txt), [Speedflag](../../../../../examples/gametypes/speedflag.txt), [Speedpile](../../../../../examples/gametypes/speedpile.txt), [Territories](../../../../../examples/gametypes/territories.txt)
+
+Set the HUD widget's text.
+
+## Arguments
+
+[text](../../format-string.md)  
+A string literal or an integer constant denoting a string index, optionally followed by up to two variables passed as additional arguments, which will be substituted into the string when it is displayed.
+
+## Example
+
+``` megalo
+for each player do
+   script_widget[0].set_visibility(current_player, false)
+   if current_player.number[0] == 1 then
+      script_widget[0].set_visibility(current_player, true)
+      script_widget[0].set_text("You are a zombie!")
+   end
+end
+```
+
+## Notes
+
+- A HUD widget must display the same format string to all players. If you may need to display completely different text to different players at the same time, you will need to define multiple widgets and manage their visibility and text appropriately.
+
+  Some format string parameters make it possible to display different values within a single string, for each player viewing the widget. The [hud_player](../../ns_unnamed/hud_player.md) variable is one such parameter.

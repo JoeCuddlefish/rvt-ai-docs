@@ -1,0 +1,353 @@
+# ReachVariantTool (RVT) documentation — AI edition
+
+> The complete ReachVariantTool help site, restructured for AI assistants and agents: per-page Markdown with front matter, a typed index of the Megalo script API, and 24 commented gametype scripts cross-referenced to the functions they use. ReachVariantTool edits Halo: Reach game variants (Halo: The Master Chief Collection), including the Megalo scripting language used to make custom gametypes.
+
+How to use this package:
+- To find a function or variable, start with `api/quick-reference.md` (one line per item, with its signature) or `api/api.json` (structured: kind, owner type, args with types, return type, doc path, `used_in_gametypes`).
+- For full details, open the page in `docs/`. Each page starts with YAML front matter: `title`, `section`, `source_url`, plus `api_kind`, `owner`, `signature` and `used_in_gametypes` on API pages.
+- For real code, `examples/usage-index.md` maps each function to the gametypes that call it, and the scripts are in `examples/gametypes/`.
+- Megalo looks like Lua but is a different language. Use only the syntax in `docs/script/` and the functions in the API reference.
+- Single-file versions: `llms-full.txt` (all docs + quick reference) and `llms-gametypes.txt` (all commented gametypes).
+
+## Start here
+
+- [API quick reference](api/quick-reference.md): every function, property and variable with its signature
+- [API index (JSON)](api/api.json): machine-readable
+- [Script syntax](docs/script/syntax.md): the language basics
+- [Commented gametypes](examples/README.md): 24 complete example scripts
+- [Function usage index](examples/usage-index.md): which gametypes use each function
+
+## Overview
+
+- [Index](docs/index.md)
+- [Tools](docs/tools.md)
+
+## Concepts
+
+- [Bipeds and items](docs/concepts/bipeds-and-items.md)
+- [Coordinates](docs/concepts/coordinates.md)
+- [Firefight](docs/concepts/firefight.md)
+- [Commented Game Variants](docs/concepts/game-variants.md)
+
+## Scripting language
+
+- [Basic syntax](docs/script/syntax.md)
+- [Aliases](docs/script/alias.md)
+- [Best practices](docs/script/best-practices.md)
+- [Booleans](docs/script/bool.md)
+- [Variable declarations](docs/script/declare.md)
+- [User-defined enums](docs/script/enum.md)
+- [Events](docs/script/events.md)
+- [For-loops](docs/script/for.md)
+- [User-defined functions](docs/script/function.md)
+- [If-statements](docs/script/if.md)
+- [Inline blocks](docs/script/inline.md)
+- [Operators](docs/script/operators.md)
+- [Scripted object count limit](docs/script/scripted-object-count-limit.md)
+- [Useful code snippets](docs/script/snippets.md)
+- [Special string characters](docs/script/string-special-chars.md)
+- [Under the hood](docs/script/under-the-hood.md)
+
+## Script API reference
+
+- [Script API Reference](docs/script/api/index.md)
+- [Bool](docs/script/api/bool.md)
+- [Engine Icon](docs/script/api/engine-icon.md)
+- [Forge Label](docs/script/api/forge-label.md)
+- [Format String](docs/script/api/format-string.md)
+- [Incident](docs/script/api/incident.md)
+- [enums](docs/script/api/ns_enums.md)
+- [enums.damage_reporting_modifier](docs/script/api/ns_enums/damage_reporting_modifier.md)
+- [enums.damage_reporting_type](docs/script/api/ns_enums/damage_reporting_type.md)
+- [enums.orientation](docs/script/api/ns_enums/orientation.md)
+- [game](docs/script/api/ns_game.md)
+- [game.end_round](docs/script/api/ns_game/actions/end_round.md)
+- [game.hs_function_call](docs/script/api/ns_game/actions/hs_function_call.md)
+- [game.play_sound_for](docs/script/api/ns_game/actions/play_sound_for.md)
+- [game.show_message_to](docs/script/api/ns_game/actions/show_message_to.md)
+- [game.betrayal_booting](docs/script/api/ns_game/betrayal_booting.md)
+- [game.betrayal_penalty](docs/script/api/ns_game/betrayal_penalty.md)
+- [game.current_round](docs/script/api/ns_game/current_round.md)
+- [game.dead_players_can_talk](docs/script/api/ns_game/dead_players_can_talk.md)
+- [game.dont_team_restrict_chat](docs/script/api/ns_game/dont_team_restrict_chat.md)
+- [game.fireteams_enabled](docs/script/api/ns_game/fireteams_enabled.md)
+- [game.friendly_fire](docs/script/api/ns_game/friendly_fire.md)
+- [game.grace_period_time](docs/script/api/ns_game/grace_period_time.md)
+- [game.grace_period_timer](docs/script/api/ns_game/grace_period_timer.md)
+- [game.grenades_enabled](docs/script/api/ns_game/grenades_enabled.md)
+- [game.indestructible_vehicles](docs/script/api/ns_game/indestructible_vehicles.md)
+- [game.lives_per_round](docs/script/api/ns_game/lives_per_round.md)
+- [game.loadout_cam_time](docs/script/api/ns_game/loadout_cam_time.md)
+- [game.perfection_enabled](docs/script/api/ns_game/perfection_enabled.md)
+- [game.powerup_duration_blue](docs/script/api/ns_game/powerup_duration_blue.md)
+- [game.powerup_duration_red](docs/script/api/ns_game/powerup_duration_red.md)
+- [game.powerup_duration_yellow](docs/script/api/ns_game/powerup_duration_yellow.md)
+- [game.proximity_voice](docs/script/api/ns_game/proximity_voice.md)
+- [game.respawn_growth](docs/script/api/ns_game/respawn_growth.md)
+- [game.respawn_time](docs/script/api/ns_game/respawn_time.md)
+- [game.respawn_traits_time](docs/script/api/ns_game/respawn_traits_time.md)
+- [game.round_limit](docs/script/api/ns_game/round_limit.md)
+- [game.round_time_limit](docs/script/api/ns_game/round_time_limit.md)
+- [game.round_timer](docs/script/api/ns_game/round_timer.md)
+- [game.rounds_to_win](docs/script/api/ns_game/rounds_to_win.md)
+- [game.score_to_win](docs/script/api/ns_game/score_to_win.md)
+- [game.sudden_death_time](docs/script/api/ns_game/sudden_death_time.md)
+- [game.sudden_death_timer](docs/script/api/ns_game/sudden_death_timer.md)
+- [game.suicide_penalty](docs/script/api/ns_game/suicide_penalty.md)
+- [game.symmetry](docs/script/api/ns_game/symmetry.md)
+- [game.symmetry_get](docs/script/api/ns_game/symmetry_get.md)
+- [game.team_lives_per_round](docs/script/api/ns_game/team_lives_per_round.md)
+- [game.teams_enabled](docs/script/api/ns_game/teams_enabled.md)
+- [global](docs/script/api/ns_global.md)
+- [global.number[ n ]](docs/script/api/ns_global/number.md)
+- [global.object[ n ]](docs/script/api/ns_global/object.md)
+- [global.player[ n ]](docs/script/api/ns_global/player.md)
+- [global.team[ n ]](docs/script/api/ns_global/team.md)
+- [global.timer[ n ]](docs/script/api/ns_global/timer.md)
+- [temporaries](docs/script/api/ns_temporaries.md)
+- [temporaries.number[ n ]](docs/script/api/ns_temporaries/number.md)
+- [temporaries.object[ n ]](docs/script/api/ns_temporaries/object.md)
+- [temporaries.player[ n ]](docs/script/api/ns_temporaries/player.md)
+- [temporaries.team[ n ]](docs/script/api/ns_temporaries/team.md)
+- [Content not in any namespace](docs/script/api/ns_unnamed.md)
+- [debug_break](docs/script/api/ns_unnamed/actions/debug_break.md)
+- [debug_force_player_view_count](docs/script/api/ns_unnamed/actions/debug_force_player_view_count.md)
+- [debug_print](docs/script/api/ns_unnamed/actions/debug_print.md)
+- [debug_set_tracing_enabled](docs/script/api/ns_unnamed/actions/debug_set_tracing_enabled.md)
+- [get_random_object](docs/script/api/ns_unnamed/actions/get_random_object.md)
+- [insert_theater_film_marker](docs/script/api/ns_unnamed/actions/insert_theater_film_marker.md)
+- [rand](docs/script/api/ns_unnamed/actions/rand.md)
+- [send_incident](docs/script/api/ns_unnamed/actions/send_incident.md)
+- [send_incident](docs/script/api/ns_unnamed/actions/send_incident__int.md)
+- [set_scenario_interpolator_state](docs/script/api/ns_unnamed/actions/set_scenario_interpolator_state.md)
+- [current_object](docs/script/api/ns_unnamed/current_object.md)
+- [current_player](docs/script/api/ns_unnamed/current_player.md)
+- [current_team](docs/script/api/ns_unnamed/current_team.md)
+- [death_event_damage_type](docs/script/api/ns_unnamed/death_event_damage_type.md)
+- [hud_player](docs/script/api/ns_unnamed/hud_player.md)
+- [hud_player_team](docs/script/api/ns_unnamed/hud_player_team.md)
+- [hud_target_object](docs/script/api/ns_unnamed/hud_target_object.md)
+- [hud_target_object_team](docs/script/api/ns_unnamed/hud_target_object_team.md)
+- [hud_target_player](docs/script/api/ns_unnamed/hud_target_player.md)
+- [hud_target_player_team](docs/script/api/ns_unnamed/hud_target_player_team.md)
+- [killed_object](docs/script/api/ns_unnamed/killed_object.md)
+- [killer_object](docs/script/api/ns_unnamed/killer_object.md)
+- [killer_player](docs/script/api/ns_unnamed/killer_player.md)
+- [neutral_team](docs/script/api/ns_unnamed/neutral_team.md)
+- [no_object](docs/script/api/ns_unnamed/no_object.md)
+- [no_player](docs/script/api/ns_unnamed/no_player.md)
+- [no_team](docs/script/api/ns_unnamed/no_team.md)
+- [no_widget](docs/script/api/ns_unnamed/no_widget.md)
+- [player[ n ]](docs/script/api/ns_unnamed/player.md)
+- [script_option[ n ]](docs/script/api/ns_unnamed/script_option.md)
+- [script_traits[ n ]](docs/script/api/ns_unnamed/script_traits.md)
+- [script_widget[ n ]](docs/script/api/ns_unnamed/script_widget.md)
+- [team[ n ]](docs/script/api/ns_unnamed/team.md)
+- [unk_14_team](docs/script/api/ns_unnamed/unk_14_team.md)
+- [unk_15_team](docs/script/api/ns_unnamed/unk_15_team.md)
+- [Number](docs/script/api/number.md)
+- [Object](docs/script/api/object.md)
+- [object.health](docs/script/api/object/accessors/health.md)
+- [object.max_health](docs/script/api/object/accessors/max_health.md)
+- [object.max_shields](docs/script/api/object/accessors/max_shields.md)
+- [object.shields](docs/script/api/object/accessors/shields.md)
+- [object.add_weapon](docs/script/api/object/actions/add_weapon.md)
+- [object.animate_device_position](docs/script/api/object/actions/animate_device_position.md)
+- [object.apply_shape_color_from_player_member](docs/script/api/object/actions/apply_shape_color_from_player_member.md)
+- [object.attach_to](docs/script/api/object/actions/attach_to.md)
+- [object.copy_rotation_from](docs/script/api/object/actions/copy_rotation_from.md)
+- [object.delete](docs/script/api/object/actions/delete.md)
+- [object.detach](docs/script/api/object/actions/detach.md)
+- [object.enable_spawn_zone](docs/script/api/object/actions/enable_spawn_zone.md)
+- [object.face_toward](docs/script/api/object/actions/face_toward.md)
+- [object.get_device_position](docs/script/api/object/actions/get_device_position.md)
+- [object.get_device_power](docs/script/api/object/actions/get_device_power.md)
+- [object.get_distance_to](docs/script/api/object/actions/get_distance_to.md)
+- [object.get_orientation](docs/script/api/object/actions/get_orientation.md)
+- [object.get_speed](docs/script/api/object/actions/get_speed.md)
+- [object.kill](docs/script/api/object/actions/kill.md)
+- [object.place_at_me](docs/script/api/object/actions/place_at_me.md)
+- [object.place_between_me_and](docs/script/api/object/actions/place_between_me_and.md)
+- [object.push_upward](docs/script/api/object/actions/push_upward.md)
+- [object.remove_weapon](docs/script/api/object/actions/remove_weapon.md)
+- [object.set_device_actual_position](docs/script/api/object/actions/set_device_actual_position.md)
+- [object.set_device_animation_position](docs/script/api/object/actions/set_device_animation_position.md)
+- [object.set_device_position](docs/script/api/object/actions/set_device_position.md)
+- [object.set_device_power](docs/script/api/object/actions/set_device_power.md)
+- [object.set_garbage_collection_disabled](docs/script/api/object/actions/set_garbage_collection_disabled.md)
+- [object.set_hidden](docs/script/api/object/actions/set_hidden.md)
+- [object.set_invincibility](docs/script/api/object/actions/set_invincibility.md)
+- [object.set_pickup_permissions](docs/script/api/object/actions/set_pickup_permissions.md)
+- [object.set_progress_bar](docs/script/api/object/actions/set_progress_bar.md)
+- [object.set_scale](docs/script/api/object/actions/set_scale.md)
+- [object.set_shape](docs/script/api/object/actions/set_shape.md)
+- [object.set_shape_visibility](docs/script/api/object/actions/set_shape_visibility.md)
+- [object.set_spawn_location_fireteams](docs/script/api/object/actions/set_spawn_location_fireteams.md)
+- [object.set_spawn_location_permissions](docs/script/api/object/actions/set_spawn_location_permissions.md)
+- [object.set_waypoint_icon](docs/script/api/object/actions/set_waypoint_icon.md)
+- [object.set_waypoint_priority](docs/script/api/object/actions/set_waypoint_priority.md)
+- [object.set_waypoint_range](docs/script/api/object/actions/set_waypoint_range.md)
+- [object.set_waypoint_text](docs/script/api/object/actions/set_waypoint_text.md)
+- [object.set_waypoint_timer](docs/script/api/object/actions/set_waypoint_timer.md)
+- [object.set_waypoint_visibility](docs/script/api/object/actions/set_waypoint_visibility.md)
+- [object.set_weapon_pickup_priority](docs/script/api/object/actions/set_weapon_pickup_priority.md)
+- [object.try_get_carrier](docs/script/api/object/actions/try_get_carrier.md)
+- [object.has_forge_label](docs/script/api/object/conditions/has_forge_label.md)
+- [object.is_in_use](docs/script/api/object/conditions/is_in_use.md)
+- [object.is_of_type](docs/script/api/object/conditions/is_of_type.md)
+- [object.is_out_of_bounds](docs/script/api/object/conditions/is_out_of_bounds.md)
+- [object.shape_contains](docs/script/api/object/conditions/shape_contains.md)
+- [object.spawn_sequence](docs/script/api/object/properties/spawn_sequence.md)
+- [object.team](docs/script/api/object/properties/team.md)
+- [Object Type](docs/script/api/object-type.md)
+- [Player](docs/script/api/player.md)
+- [player.frag_grenades](docs/script/api/player/accessors/frag_grenades.md)
+- [player.plasma_grenades](docs/script/api/player/accessors/plasma_grenades.md)
+- [player.add_weapon](docs/script/api/player/actions/add_weapon.md)
+- [player.apply_traits](docs/script/api/player/actions/apply_traits.md)
+- [player.force_into_vehicle](docs/script/api/player/actions/force_into_vehicle.md)
+- [player.get_button_time](docs/script/api/player/actions/get-button-time.md)
+- [player.get_crosshair_target](docs/script/api/player/actions/get_crosshair_target.md)
+- [player.get_fireteam](docs/script/api/player/actions/get_fireteam.md)
+- [player.get_scoreboard_pos](docs/script/api/player/actions/get_scoreboard_pos.md)
+- [player.get_spree_count](docs/script/api/player/actions/get_spree_count.md)
+- [player.increment_req_money_by](docs/script/api/player/actions/increment_req_money_by.md)
+- [player.record_griefer_penalty](docs/script/api/player/actions/record_griefer_penalty.md)
+- [player.set_vehicle_spawning_enabled](docs/script/api/player/actions/set-vehicle-spawning-enabled.md)
+- [player.set_biped](docs/script/api/player/actions/set_biped.md)
+- [player.set_co_op_spawning](docs/script/api/player/actions/set_co_op_spawning.md)
+- [player.set_fireteam](docs/script/api/player/actions/set_fireteam.md)
+- [player.set_loadout_palette](docs/script/api/player/actions/set_loadout_palette.md)
+- [player.set_primary_respawn_object](docs/script/api/player/actions/set_primary_respawn_object.md)
+- [player.set_req_purchase_modes](docs/script/api/player/actions/set_req_purchase_modes.md)
+- [player.set_requisition_palette](docs/script/api/player/actions/set_requisition_palette.md)
+- [player.set_round_card_icon](docs/script/api/player/actions/set_round_card_icon.md)
+- [player.set_round_card_text](docs/script/api/player/actions/set_round_card_text.md)
+- [player.set_round_card_title](docs/script/api/player/actions/set_round_card_title.md)
+- [player.try_get_armor_ability](docs/script/api/player/actions/try_get_armor_ability.md)
+- [player.try_get_death_damage_mod](docs/script/api/player/actions/try_get_death_damage_mod.md)
+- [player.try_get_death_damage_type](docs/script/api/player/actions/try_get_death_damage_type.md)
+- [player.try_get_killer](docs/script/api/player/actions/try_get_killer.md)
+- [player.try_get_vehicle](docs/script/api/player/actions/try_get_vehicle.md)
+- [player.try_get_weapon](docs/script/api/player/actions/try_get_weapon.md)
+- [player.assisted_kill_of](docs/script/api/player/conditions/assisted_kill_of.md)
+- [player.is_elite](docs/script/api/player/conditions/is_elite.md)
+- [player.is_fireteam_leader](docs/script/api/player/conditions/is_fireteam_leader.md)
+- [player.is_monitor](docs/script/api/player/conditions/is_monitor.md)
+- [player.is_not_respawning](docs/script/api/player/conditions/is_not_respawning.md)
+- [player.is_spartan](docs/script/api/player/conditions/is_spartan.md)
+- [player.killer_type_is](docs/script/api/player/conditions/killer_type_is.md)
+- [player.biped](docs/script/api/player/properties/biped.md)
+- [player.rating](docs/script/api/player/properties/rating.md)
+- [player.score](docs/script/api/player/properties/score.md)
+- [player.script_stat[ n ]](docs/script/api/player/properties/script_stat.md)
+- [player.team](docs/script/api/player/properties/team.md)
+- [player.unknown_09](docs/script/api/player/properties/unknown_09.md)
+- [Player Set](docs/script/api/player-set.md)
+- [Player Traits](docs/script/api/player-traits.md)
+- [Sound](docs/script/api/sound.md)
+- [Team](docs/script/api/team.md)
+- [team.get_scoreboard_pos](docs/script/api/team/actions/get_scoreboard_pos.md)
+- [team.set_co_op_spawning](docs/script/api/team/actions/set_co_op_spawning.md)
+- [team.set_primary_respawn_object](docs/script/api/team/actions/set_primary_respawn_object.md)
+- [team.has_alliance_status](docs/script/api/team/conditions/has_alliance_status.md)
+- [team.has_any_players](docs/script/api/team/conditions/has_any_players.md)
+- [team.score](docs/script/api/team/properties/score.md)
+- [team.script_stat[ n ]](docs/script/api/team/properties/script_stat.md)
+- [Timer](docs/script/api/timer.md)
+- [timer.reset](docs/script/api/timer/actions/reset.md)
+- [timer.set_rate](docs/script/api/timer/actions/set_rate.md)
+- [timer.is_zero](docs/script/api/timer/conditions/is_zero.md)
+- [Variant ID](docs/script/api/variant-string-id.md)
+- [Waypoint Icon](docs/script/api/waypoint-icon.md)
+- [HUD Widget](docs/script/api/widget.md)
+- [widget.set_icon](docs/script/api/widget/actions/set_icon.md)
+- [widget.set_meter_params](docs/script/api/widget/actions/set_meter_params.md)
+- [widget.set_text](docs/script/api/widget/actions/set_text.md)
+- [widget.set_value_text](docs/script/api/widget/actions/set_value_text.md)
+- [widget.set_visibility](docs/script/api/widget/actions/set_visibility.md)
+- [HUD Widget Icon](docs/script/api/widget-icon.md)
+
+## Editor: main window
+
+- [Main Window](docs/editor/main_window/index.md)
+- [Forge Settings](docs/editor/main_window/forge.md)
+- [Metadata](docs/editor/main_window/metadata.md)
+- [Option Visibility](docs/editor/main_window/option-visibility.md)
+- [General Settings](docs/editor/main_window/options-general.md)
+- [Loadout Tier](docs/editor/main_window/options-loadout-specific.md)
+- [Loadout Settings](docs/editor/main_window/options-loadout.md)
+- [Map and Game Settings](docs/editor/main_window/options-map.md)
+- [Script-Specific Settings](docs/editor/main_window/options-megalo.md)
+- [Respawn Settings](docs/editor/main_window/options-respawn.md)
+- [Social Settings](docs/editor/main_window/options-social.md)
+- [Team Configuration](docs/editor/main_window/options-team-specific.md)
+- [Team Settings](docs/editor/main_window/options-team.md)
+- [Player Traits](docs/editor/main_window/traits.md)
+- [Title Update Settings](docs/editor/main_window/tu1.md)
+
+## Editor: script window
+
+- [Script Editor](docs/editor/script_window/index.md)
+- [Forge Labels](docs/editor/script_window/forge-labels.md)
+- [Gametype Code](docs/editor/script_window/gametype-code.md)
+- [Map Permissions](docs/editor/script_window/map-permissions.md)
+- [Metadata Strings](docs/editor/script_window/meta-strings.md)
+- [Player Rating Parameters](docs/editor/script_window/player-rating-parameters.md)
+- [Required Object Types](docs/editor/script_window/required-object-types.md)
+- [Scripted Options](docs/editor/script_window/script-options.md)
+- [Scripted Stats](docs/editor/script_window/script-stats.md)
+- [Scripted Traits](docs/editor/script_window/script-traits.md)
+- [Scripted HUD Widgets](docs/editor/script_window/script-widgets.md)
+- [String Editing and Localization](docs/editor/script_window/string-localization.md)
+- [All Other Strings](docs/editor/script_window/string-table.md)
+
+## Editor: Firefight window
+
+- [Main Window](docs/editor/main_window_ff/index.md)
+- [Bonus Wave Settings](docs/editor/main_window_ff/bonus-wave.md)
+- [Custom Skulls](docs/editor/main_window_ff/custom-skull.md)
+- [Player Lives](docs/editor/main_window_ff/lives.md)
+- [Metadata](docs/editor/main_window_ff/metadata.md)
+- [General Settings](docs/editor/main_window_ff/options-general.md)
+- [Loadout Tier](docs/editor/main_window_ff/options-loadout-specific.md)
+- [Loadout Settings](docs/editor/main_window_ff/options-loadout.md)
+- [Respawn Settings](docs/editor/main_window_ff/options-respawn.md)
+- [Social Settings](docs/editor/main_window_ff/options-social.md)
+- [Team Configuration](docs/editor/main_window_ff/options-team-specific.md)
+- [Team Settings](docs/editor/main_window_ff/options-team.md)
+- [Round Settings](docs/editor/main_window_ff/round.md)
+- [Firefight Settings](docs/editor/main_window_ff/scenario.md)
+- [Wave Traits](docs/editor/main_window_ff/traits-wave.md)
+- [Player Traits](docs/editor/main_window_ff/traits.md)
+
+## Example gametypes
+
+- [Alpha Zombies](examples/gametypes/alpha_zombies.txt): 414 lines
+- [Assault](examples/gametypes/assault.txt): 792 lines
+- [CTF TU](examples/gametypes/ctf_tu.txt): 848 lines
+- [Escalation Slayer](examples/gametypes/escalation_slayer.txt): 640 lines
+- [Freeze Tag](examples/gametypes/freeze_tag.txt): 1051 lines
+- [Headhunter](examples/gametypes/headhunter.txt): 484 lines
+- [Invasion](examples/gametypes/invasion.txt): 1461 lines
+- [Invasion Breakpoint](examples/gametypes/invasion_breakpoint.txt): 1478 lines
+- [Invasion Slayer](examples/gametypes/invasion_slayer.txt): 570 lines
+- [Juggernaut](examples/gametypes/juggernaut.txt): 262 lines
+- [KOTH TU](examples/gametypes/koth_tu.txt): 749 lines
+- [Oddball](examples/gametypes/oddball.txt): 532 lines
+- [Power Slayer](examples/gametypes/power_slayer.txt): 318 lines
+- [Race](examples/gametypes/race.txt): 703 lines
+- [Rally](examples/gametypes/rally.txt): 290 lines
+- [Rocket Hog Race](examples/gametypes/rocket_hog_race.txt): 623 lines
+- [Scarab](examples/gametypes/scarab.txt): 2445 lines
+- [Skeeball](examples/gametypes/skeeball.txt): 229 lines
+- [Slayer](examples/gametypes/slayer.txt): 209 lines
+- [Slayer TU](examples/gametypes/slayer_tu.txt): 394 lines
+- [Speedflag](examples/gametypes/speedflag.txt): 554 lines
+- [Speedpile](examples/gametypes/speedpile.txt): 266 lines
+- [Stockpile](examples/gametypes/stockpile.txt): 423 lines
+- [Territories](examples/gametypes/territories.txt): 680 lines
+
+## Optional
+
+- [README](README.md): where this package came from, its license and how it was built
