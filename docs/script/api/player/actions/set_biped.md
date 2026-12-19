@@ -2,7 +2,7 @@
 title: "player.set_biped"
 section: "Script API reference"
 path: "docs/script/api/player/actions/set_biped.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set_biped.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_biped.html"
 api_kind: "action"
 owner: "player"
 signature: "<player>.set_biped(biped: object)"

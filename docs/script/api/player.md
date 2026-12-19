@@ -2,7 +2,7 @@
 title: "Player"
 section: "Script API reference"
 path: "docs/script/api/player.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player.html"
 api_kind: "type"
 name: "player"
 ---
@@ -20,6 +20,9 @@ This type contains nested variables. There are 8 nested [numbers](number.md), 4 
 [biped](player/properties/biped.md)  
 The player's current biped.
 
+[money](player/properties/money.md)  
+The player's money, to spend on requisitions as part of an unimplemented gameplay system.
+
 [rating](player/properties/rating.md)  
 The player's Arena rating.
 
@@ -31,9 +34,6 @@ The value of a scripted Post-Game Carnage Report stat for this player.
 
 [team](player/properties/team.md)  
 The player's owner team.
-
-[unknown_09](player/properties/unknown_09.md)  
-Unknown. Possibly the player's requisition money.
 
 ## Accessors
 
@@ -77,8 +77,11 @@ Apply a set of player traits to a player for the current tick.
 [force_into_vehicle](player/actions/force_into_vehicle.md)  
 Force a player into a vehicle if any seat is available.
 
-[get_button_time a.k.a. get_button_press_duration](player/actions/get-button-time.md)  
-Get the number of ticks a player has been pressing a button.
+[get_armor_ability a.k.a. try_get_armor_ability](player/actions/get_armor_ability.md)  
+Identify the player's current Armor Ability.
+
+[get_button_press_duration a.k.a. get_button_time](player/actions/get_button_press_duration.md)  
+MCC-exclusive: Detect whether a player is holding a given button down. Intended for debugging purposes only.
 
 [get_crosshair_target](player/actions/get_crosshair_target.md)  
 Identify the object that the player is aiming at, if that object is changing the player's reticle color.
@@ -92,8 +95,11 @@ Get a player's position on the scoreboard.
 [get_spree_count](player/actions/get_spree_count.md)  
 Get the number of players that someone has killed without dying.
 
-[increment_req_money_by](player/actions/increment_req_money_by.md)  
-A development leftover related to a scrapped Requisition system.
+[get_vehicle a.k.a. try_get_vehicle](player/actions/get_vehicle.md)  
+Identify the vehicle that a player is in.
+
+[get_weapon a.k.a. try_get_weapon](player/actions/get_weapon.md)  
+Identify the player's current weapon.
 
 [record_griefer_penalty](player/actions/record_griefer_penalty.md)  
 The specific function of this action is not known. Presumably it has something to do with keeping track of bad behavior in-game.
@@ -110,6 +116,15 @@ Sets a player's current fireteam index.
 [set_loadout_palette](player/actions/set_loadout_palette.md)  
 Sets which loadout palette a player can select loadouts from.
 
+[set_objective_allegiance_icon a.k.a. set_round_card_icon](player/actions/set_objective_allegiance_icon.md)  
+Change the round card's icon.
+
+[set_objective_allegiance_name a.k.a. set_round_card_text](player/actions/set_objective_allegiance_name.md)  
+Change the round card's icon caption.
+
+[set_objective_text a.k.a. set_round_card_title](player/actions/set_objective_text.md)  
+Change the round card's description text.
+
 [set_primary_respawn_object](player/actions/set_primary_respawn_object.md)  
 This function appears to set a player's default respawn object, when co-op spawning is enabled.
 
@@ -119,20 +134,11 @@ A development leftover related to a scrapped Requisition system.
 [set_requisition_palette](player/actions/set_requisition_palette.md)  
 A development leftover related to a scrapped Requisition system.
 
-[set_round_card_icon](player/actions/set_round_card_icon.md)  
-Change the round card's icon.
+[set_respawn_vehicle](player/actions/set_respawn_vehicle.md)  
+MCC-exclusive: Automatically spawn players inside of vehicles, without having to manually create vehicles and force players into them.
 
-[set_round_card_text](player/actions/set_round_card_text.md)  
-Change the round card's icon caption.
-
-[set_round_card_title](player/actions/set_round_card_title.md)  
-Change the round card's description text.
-
-[set_vehicle_spawning_enabled](player/actions/set-vehicle-spawning-enabled.md)  
-Whether to enable/disable vehicle spawning for a player.
-
-[try_get_armor_ability a.k.a. get_armor_ability](player/actions/try_get_armor_ability.md)  
-Identify the player's current Armor Ability.
+[set_vehicle_spawning_enabled](player/actions/set_vehicle_spawning_enabled.md)  
+MCC-exclusive: Although intended to let you control whether players spawn in vehicles or not, this function doesn't appear to actually do anything.
 
 [try_get_death_damage_mod a.k.a. get_death_damage_mod](player/actions/try_get_death_damage_mod.md)  
 Identify the modifier for the damage that killed this player.
@@ -142,9 +148,3 @@ Identify the type of damage that killed this player.
 
 [try_get_killer a.k.a. get_killer](player/actions/try_get_killer.md)  
 Identify the player who killed this player.
-
-[try_get_vehicle a.k.a. get_vehicle](player/actions/try_get_vehicle.md)  
-Identify the vehicle that a player is in.
-
-[try_get_weapon a.k.a. get_weapon](player/actions/try_get_weapon.md)  
-Identify the player's current weapon.

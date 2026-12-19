@@ -2,7 +2,7 @@
 title: "object.attach_to"
 section: "Script API reference"
 path: "docs/script/api/object/actions/attach_to.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/attach_to.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/attach_to.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.attach_to(basis: object, x: vector3:x, y: vector3:y, z: vector3:z, reference_frame)"
@@ -55,10 +55,9 @@ current_object.attach_to(basis, 0, 0, 20, relative)
 
 ### Anchoring
 
-Objects appear to be attached to the nearest node on a basis object's 3D model, with no apparent distance limit. For example, this piece of code would create a skull and anchor that skull to a Wartog's sterring wheel:
+Objects appear to be attached to the nearest node on a basis object's 3D model, with no apparent distance limit. For example, this piece of code would create a skull and anchor that skull to a Warthog's steering wheel:
 
 ``` megalo
-   
 alias some_warthog = ...
 --
 global.object[0] = some_warthog.place_at_me(skull, none, none, 0, 0, 0, none)
@@ -75,13 +74,15 @@ Attaching a vehicle to an object will lock the vehicle in place. The pilot will 
 
 Attached vehicles will not play any entry/exit animations (e.g. a Banshee's canopy opening and closing), but will instantaneously update to any animations' end states when detached (e.g. a Banshee's canopy will instantly snap open or closed as appropriate).
 
-Bipeds in an attached vehicle will lose most animations. Passengers' hands may move slightly (and incorrectly) while reloading their weapon; though they have no reloading or weapon swap animations, appropriate sounds still play, and they cannot fire their animations while the animations would be taking place. Some animations have player model jiggle physics; these jiggle physics remain functional even though the rest of the animation does not.
+Bipeds in an attached vehicle will lose most animations. Passengers' hands may move slightly (and incorrectly) while reloading their weapon; though they have no reloading or weapon swap animations, appropriate sounds still play, and they cannot fire their weapons while the reload animation would be taking place. Some animations have player model jiggle physics; these jiggle physics remain functional even though the rest of the animation does not.
 
 If a Banshee is performing an evasive maneuver at the moment it is attached, the maneuver will end instantly; no such maneuvers can be performed once the vehicle is attached.
 
 ### Other notes
 
-- Armor Abilities equipped by other players are an exception to normal attachment behaviors. If you detach an Armor Ability from a player's back, you can move it around or attach it without unequipping it from that player; however, the Armor Ability will automatically detach itself every frame. (Verified for Armor Abilities worn by Monitors, but not tested for Armor Abilities worn by Spartans and Elites.)
+- If either of the context or `basis` objects are `no_object`, or if both are the same object, then this function does nothing.
+
+- Armor Abilities equipped by players are an exception to normal attachment behaviors. If you detach an Armor Ability from a player's back, you can move it around or attach it without unequipping it from that player; however, the Armor Ability will automatically detach itself every frame. (Verified for Armor Abilities worn by Monitors, but not tested for Armor Abilities worn by Spartans and Elites.)
 
 - Attaching a biped to an object will lock the biped in place. If the biped is controlled by the player, they will be able to turn but not to move, and their first-person legs will desynch from their upper body.
 
@@ -99,7 +100,7 @@ If a Banshee is performing an evasive maneuver at the moment it is attached, the
 
   These are the results of a local, single-player test. The networked behavior is not known.
 
-- If the player is attached to an armor ability, and if this would normally cause them to pick the armor ability up, then they will experience the same anomalies as if they were attached to a weapon that is destroyed on contact. They will not be able to use the armor ability during this time.
+- If the player is attached to an Armor Ability, and if this would normally cause them to pick the Armor Ability up, then they will experience the same anomalies as if they were attached to a weapon that is destroyed on contact. They will not be able to use the Armor Ability during this time.
 
 - If the player is attached to a weapon right as they equip it (e.g. an unarmed player being attached to a weapon, such that they touch the weapon and equip it as they are attached), then they will equip the item normally rather than being attached to it... but they will also be launched with considerable force — possibly enough to break a map's boundaries.
 

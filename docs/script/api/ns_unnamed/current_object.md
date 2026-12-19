@@ -2,7 +2,7 @@
 title: "current_object"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/current_object.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/current_object.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/current_object.html"
 api_kind: "member"
 owner: "unnamed"
 signature: "current_object : object (read-only)"
@@ -21,6 +21,8 @@ Type: [Object](../object.md)
 The current object in a `for each object` or `for each object with label` loop.
 
 This value is read-only.
+
+This value is transient: it will not function properly if used in persistent format strings.
 
 ## See also
 

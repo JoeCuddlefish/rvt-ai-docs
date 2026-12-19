@@ -2,7 +2,7 @@
 title: "object.set_waypoint_text"
 section: "Script API reference"
 path: "docs/script/api/object/actions/set_waypoint_text.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_text.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_text.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_waypoint_text(text: format-string)"
@@ -24,7 +24,7 @@ This function modifies the text of the context object's waypoint.
 ## Arguments
 
 [text](../../format-string.md)  
-The text to use.
+The text to use. This is a [persistent](../../format-string.md#persistent) format string.
 
 ## Example
 
@@ -34,4 +34,4 @@ current_object.set_waypoint_text("VIP #%n", current_object.number[0])
 
 ## Notes
 
-- The text will be truncated to about 15 characters.
+- The text will be truncated to 15 characters.

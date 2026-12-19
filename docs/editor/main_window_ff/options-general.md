@@ -2,7 +2,7 @@
 title: "General Settings"
 section: "Editor: Firefight window"
 path: "docs/editor/main_window_ff/options-general.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window_ff/options-general.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window_ff/options-general.html"
 ---
 
 # General Settings

@@ -2,7 +2,7 @@
 title: "game.round_limit"
 section: "Script API reference"
 path: "docs/script/api/ns_game/round_limit.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/round_limit.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/round_limit.html"
 api_kind: "member"
 owner: "game"
 signature: "game.round_limit : number (read-only)"

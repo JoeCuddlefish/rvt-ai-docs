@@ -2,7 +2,7 @@
 title: "set_scenario_interpolator_state"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/actions/set_scenario_interpolator_state.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/set_scenario_interpolator_state.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/set_scenario_interpolator_state.html"
 api_kind: "action"
 owner: "unnamed"
 signature: "set_scenario_interpolator_state(which: number, state: number)"

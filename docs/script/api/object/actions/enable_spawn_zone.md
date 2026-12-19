@@ -2,7 +2,7 @@
 title: "object.enable_spawn_zone"
 section: "Script API reference"
 path: "docs/script/api/object/actions/enable_spawn_zone.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/enable_spawn_zone.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/enable_spawn_zone.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.enable_spawn_zone(enable: number)"

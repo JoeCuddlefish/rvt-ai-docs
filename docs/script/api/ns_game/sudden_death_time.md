@@ -2,7 +2,7 @@
 title: "game.sudden_death_time"
 section: "Script API reference"
 path: "docs/script/api/ns_game/sudden_death_time.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/sudden_death_time.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/sudden_death_time.html"
 api_kind: "member"
 owner: "game"
 signature: "game.sudden_death_time : number (read-only)"
@@ -24,4 +24,4 @@ This value is read-only.
 
 ## See also
 
-- [game.grace_period_time](grace_period_time.md)
+- [game.grace_period](grace_period.md)

@@ -2,7 +2,7 @@
 title: "Scripted Options"
 section: "Editor: script window"
 path: "docs/editor/script_window/script-options.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/script_window/script-options.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/script_window/script-options.html"
 ---
 
 # Scripted Options

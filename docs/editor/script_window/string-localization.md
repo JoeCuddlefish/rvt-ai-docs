@@ -2,7 +2,7 @@
 title: "String Editing and Localization"
 section: "Editor: script window"
 path: "docs/editor/script_window/string-localization.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/script_window/string-localization.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/script_window/string-localization.html"
 ---
 
 # String Editing and Localization
@@ -11,7 +11,7 @@ When editing strings in a game variant, it is usually possible to provide transl
 
 ## Round card preview
 
-Many gametypes show an instructional "card" at the start of every round. The text shown can be controlled [through scripting](https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set_objective_text.html). However, the text is truncated to a relatively short length, and it isn't automatically word wrapped, so you have to insert line breaks manually.
+Many gametypes show an instructional "card" at the start of every round. The text shown can be controlled [through scripting](../../script/api/player/actions/set_objective_text.md). However, the text is truncated to a relatively short length, and it isn't automatically word wrapped, so you have to insert line breaks manually.
 
 If you have the [Halo: Reach Editing Kit](https://c20.reclaimers.net/hr/hr-ek/) installed through Steam, and if you've properly extracted the bundled assets, then you'll have a copy of Halo: Reach's main fonts on hand. ReachVariantTool will detect this and allow you to open a preview window for the instructional "card," by checking the "Show round card preview" checkbox.
 

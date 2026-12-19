@@ -2,7 +2,7 @@
 title: "team.has_any_players"
 section: "Script API reference"
 path: "docs/script/api/team/conditions/has_any_players.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/team/conditions/has_any_players.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/team/conditions/has_any_players.html"
 api_kind: "condition"
 owner: "team"
 signature: "<team>.has_any_players() [condition: use in `if`]"

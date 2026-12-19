@@ -2,7 +2,7 @@
 title: "Player Set"
 section: "Script API reference"
 path: "docs/script/api/player-set.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player-set.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player-set.html"
 api_kind: "type"
 name: "player-set"
 ---

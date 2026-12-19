@@ -2,7 +2,7 @@
 title: "Variable declarations"
 section: "Scripting language"
 path: "docs/script/declare.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/declare.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/declare.html"
 ---
 
 # Variable declarations
@@ -32,3 +32,7 @@ local
 Variables with this network priority aren't sent over the network at all. This is a good thing to use for temporary variables that are just used to do quick tasks, like computing a number to be stored elsewhere.
 
 Declaring a variable multiple times generates a compiler warning if the declarations don't conflict with each other or contain redundant information (e.g. multiple initial values), or a compiler error otherwise.
+
+## Temporary variables
+
+Temporary variables do not need to be declared, and cannot be given an initial value or a networking priority. Attempting to declare them is a warning, unless you also specify an initial value or networking priority, in which case it's an error.

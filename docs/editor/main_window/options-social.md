@@ -2,7 +2,7 @@
 title: "Social Settings"
 section: "Editor: main window"
 path: "docs/editor/main_window/options-social.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window/options-social.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window/options-social.html"
 ---
 
 # Social Settings

@@ -3,11 +3,12 @@ title: "Commented Game Variants"
 section: "Concepts"
 path: "docs/concepts/game-variants.md"
 source_url: "https://sopitive.github.io/ReachVariantEditor/concepts/game-variants.html"
+supplement: "From the sopitive/ReachVariantEditor fork; not on the official site."
 ---
 
 # Commented Game Variants
 
-The published site loads these scripts with JavaScript, so they're stored here as plain-text files. They are Halo: Reach's built-in gametypes (plus a few community and Bungie-made variants), decompiled and commented by the community. Use them as worked examples of real Megalo code.
+These scripts come from the Commented Game Variants page of the sopitive/ReachVariantEditor fork. That page loads them with JavaScript, so they're stored here as plain-text files. They're commented scripts for Halo: Reach's built-in gametypes and a few other variants. Use them as worked examples of real Megalo code.
 
 See [the gametype index](../../examples/README.md) for the script options, events and API functions each one uses.
 

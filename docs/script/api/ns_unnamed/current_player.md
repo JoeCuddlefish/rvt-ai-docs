@@ -2,7 +2,7 @@
 title: "current_player"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/current_player.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/current_player.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/current_player.html"
 api_kind: "member"
 owner: "unnamed"
 signature: "current_player : player (read-only)"
@@ -22,10 +22,12 @@ The current player in a `for each player` or `for each player randomly` loop.
 
 This value is read-only.
 
+This value is transient: it will not function properly if used in persistent format strings.
+
 ## See also
 
 - [current_object](current_object.md)
 - [current_team](current_team.md)
-- [hud_player](hud_player.md)
 - [hud_target_player](hud_target_player.md)
 - [killer_player](killer_player.md)
+- [local_player](local_player.md)

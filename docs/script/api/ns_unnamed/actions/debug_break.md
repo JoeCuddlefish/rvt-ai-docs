@@ -2,7 +2,7 @@
 title: "debug_break"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/actions/debug_break.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_break.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_break.html"
 api_kind: "action"
 owner: "unnamed"
 signature: "debug_break()"
@@ -13,6 +13,8 @@ aliases: ["break_into_debugger"]
 
 **Signature:** `debug_break()`  
 **Kind:** action on `unnamed`
+
+a.k.a. break_into_debugger
 
 A non-functional debugging tool. In Halo: Reach's debug builds, this probably broke into a debugger.
 

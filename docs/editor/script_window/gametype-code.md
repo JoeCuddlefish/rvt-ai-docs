@@ -2,7 +2,7 @@
 title: "Gametype Code"
 section: "Editor: script window"
 path: "docs/editor/script_window/gametype-code.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/script_window/gametype-code.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/script_window/gametype-code.html"
 ---
 
 # Gametype Code

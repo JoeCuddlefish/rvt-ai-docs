@@ -2,7 +2,7 @@
 title: "object.set_spawn_location_fireteams"
 section: "Script API reference"
 path: "docs/script/api/object/actions/set_spawn_location_fireteams.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_spawn_location_fireteams.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_spawn_location_fireteams.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_spawn_location_fireteams()"
@@ -17,7 +17,9 @@ used_in_gametypes: ["invasion", "invasion_breakpoint", "power_slayer", "slayer_t
 
 **Used in commented gametypes:** [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Power Slayer](../../../../../examples/gametypes/power_slayer.txt), [Slayer TU](../../../../../examples/gametypes/slayer_tu.txt)
 
-This function allows you to limit a spawn location to a specific fireteam. This applies to players that have been [set to use co-op spawning](../../player/actions/set_co_op_spawning.md).
+a.k.a. object.set_fireteam_respawn_filter
+
+This function allows you to limit a spawn location to a specific fireteam. This applies to players that have been [set to use co-op spawning](../../player/actions/set_co_op_spawning.md) .
 
 ## Arguments
 

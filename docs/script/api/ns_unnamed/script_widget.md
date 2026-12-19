@@ -2,7 +2,7 @@
 title: "script_widget[ n ]"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/script_widget.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/script_widget.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/script_widget.html"
 api_kind: "member"
 owner: "unnamed"
 signature: "script_widget[n] : widget (read-only)"

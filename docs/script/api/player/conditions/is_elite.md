@@ -2,7 +2,7 @@
 title: "player.is_elite"
 section: "Script API reference"
 path: "docs/script/api/player/conditions/is_elite.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/conditions/is_elite.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/conditions/is_elite.html"
 api_kind: "condition"
 owner: "player"
 signature: "<player>.is_elite() [condition: use in `if`]"

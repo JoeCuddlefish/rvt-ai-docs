@@ -2,7 +2,7 @@
 title: "object.spawn_sequence"
 section: "Script API reference"
 path: "docs/script/api/object/properties/spawn_sequence.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/properties/spawn_sequence.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/properties/spawn_sequence.html"
 api_kind: "property"
 owner: "object"
 signature: "<object>.spawn_sequence : number (read-only)"
@@ -23,10 +23,10 @@ This value is read-only.
 
 ``` megalo
 for each object with label "koth_hill" do
-   if current_object.spawn_sequence == 1 then
-      --
-      -- ... do something ...
-      --
-   end
+if current_object.spawn_sequence == 1 then
+--
+-- ... do something ...
+--
+end
 end
 ```

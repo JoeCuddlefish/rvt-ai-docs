@@ -2,7 +2,7 @@
 title: "enums.damage_reporting_type"
 section: "Script API reference"
 path: "docs/script/api/ns_enums/damage_reporting_type.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_enums/damage_reporting_type.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_enums/damage_reporting_type.html"
 api_kind: "member"
 owner: "enums"
 signature: "enums.damage_reporting_type : None"

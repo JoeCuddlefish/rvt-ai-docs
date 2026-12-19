@@ -2,7 +2,7 @@
 title: "game.sudden_death_timer"
 section: "Script API reference"
 path: "docs/script/api/ns_game/sudden_death_timer.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/sudden_death_timer.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/sudden_death_timer.html"
 api_kind: "member"
 owner: "game"
 signature: "game.sudden_death_timer : timer"
@@ -18,7 +18,7 @@ used_in_gametypes: ["assault", "ctf_tu", "freeze_tag", "invasion", "invasion_bre
 
 Type: [Timer](../timer.md)
 
-This timer is used for Sudden Death; it is displayed on the HUD when appropriate. Its initial value is the [sudden_death_time](https://sopitive.github.io/ReachVariantEditor/script/api/game/sudden_death_time.html).
+This timer is used for Sudden Death; it is displayed on the HUD when appropriate. Its initial value is the [sudden_death_time](sudden_death_time.md).
 
 Typically, Sudden Death will activate if, at the end of the round, a player is in a position where they can attempt to complete the objective. For example, during CTF, Sudden Death will activate if a player is standing very close to a flag that they can pick up and capture.
 
@@ -68,4 +68,4 @@ end
 
 ## See also
 
-- [game.grace_period_time](grace_period_time.md)
+- [game.grace_period](grace_period.md)

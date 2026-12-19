@@ -2,7 +2,7 @@
 title: "Variant ID"
 section: "Script API reference"
 path: "docs/script/api/variant-string-id.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/variant-string-id.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/variant-string-id.html"
 api_kind: "type"
 name: "variant-string-id"
 ---
@@ -96,7 +96,7 @@ ultra
 A variant name for Elite bipeds; produces Elite Ultra armor.
 
 space  
-A variant name for Elite bipeds; produces Elite Ranger armor.
+A variant name for Elite bipeds and Jetpacks. When used on Elites, it produces Elite Ranger armor. When used on Jetpacks, it produces the white Covenant Jetpacks seen in Campaign.
 
 spec_ops  
 A variant name for Elite bipeds; produces Elite Spec Ops armor.
@@ -121,6 +121,63 @@ A variant name for standard Warthogs only. When applied to a standard Warthog, p
 
 rocket  
 A variant name for standard Warthogs only. When applied to a standard Warthog, produces a Rocket Warthog instead.
+
+none_variant  
+A variant name for standard Warthogs only. When applied to a standard Warthog, produces a Warthog with no turret.
+
+destroyed  
+Produces a destroyed vehicle. Support varies across vehicle types, and in some cases, the "destroyed" effect may only be cosmetic (i.e. the vehicle may be fully operational, and it may be possible to "destroy" it for real).
+
+damaged  
+Produces a damaged vehicle. Support varies across vehicle types; as of this writing, it only works on Pelicans.
+
+no_sideguns  
+A variant name for Falcons; produces a Falcon with no side chainguns.
+
+grenade  
+A variant name for Falcons; produces a Falcon with grenade launchers instead of side chainguns.
+
+multiplayer  
+A variant name for Falcons; produces a Falcon with no main turret, and no extra seats besides the side chainguns.
+
+no_side_turrets  
+A variant name for Phantoms; produces a Phantom with no door guns.
+
+no_turrets  
+A variant name for Phantoms; produces a Phantom with no door guns or main turret.
+
+no_chin_gun  
+A variant name for Phantoms; produces a Phantom with no main turret.
+
+bed_long  
+A variant name for civilian semi trucks. When applied to one, produces a semi truck with a long truck bed.
+
+bed_long_container  
+A variant name for civilian semi trucks. When applied to one, produces a semi truck with a long trailer.
+
+bed_long_tanker  
+A variant name for civilian semi trucks. When applied to one, produces a semi truck with a long tanker.
+
+bed_small  
+A variant name for civilian semi trucks. When applied to one, produces a semi truck with a small truck bed.
+
+bed_small_container  
+A variant name for civilian semi trucks. When applied to one, produces a semi truck with a small trailer.
+
+bed_small_tanker  
+A variant name for civilian semi trucks. When applied to one, produces a semi truck with a small tanker.
+
+plasma_cannon  
+A variant name for Shade turrets; produces a turret that fires plasma rounds (the default).
+
+flak_cannon  
+A variant name for Shade turrets; produces a turret that fires fuel rods.
+
+auto  
+A variant name for Shade turrets; produces a turret with the seat enclosed in a shielded barrier.
+
+noblade  
+A variant name for Energy Swords; produces a sword with no visible blade. The sword otherwise functions as normal.
 
 ## Unknown values
 

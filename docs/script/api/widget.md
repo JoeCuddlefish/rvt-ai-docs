@@ -2,7 +2,7 @@
 title: "HUD Widget"
 section: "Script API reference"
 path: "docs/script/api/widget.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/widget.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/widget.html"
 api_kind: "type"
 name: "widget"
 ---

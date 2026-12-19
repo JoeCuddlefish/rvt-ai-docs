@@ -2,7 +2,7 @@
 title: "player.is_spartan"
 section: "Script API reference"
 path: "docs/script/api/player/conditions/is_spartan.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/conditions/is_spartan.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/conditions/is_spartan.html"
 api_kind: "condition"
 owner: "player"
 signature: "<player>.is_spartan() [condition: use in `if`]"

@@ -2,7 +2,7 @@
 title: "player.frag_grenades"
 section: "Script API reference"
 path: "docs/script/api/player/accessors/frag_grenades.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/accessors/frag_grenades.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/accessors/frag_grenades.html"
 api_kind: "accessor"
 owner: "player"
 signature: "<player>.frag_grenades : number"
@@ -30,10 +30,10 @@ end
 ## See also
 
 - [object.add_weapon](../../object/actions/add_weapon.md)
+- [object.get_carrier](../../object/actions/get_carrier.md)
 - [object.is_in_use](../../object/conditions/is_in_use.md)
 - [object.remove_weapon](../../object/actions/remove_weapon.md)
-- [object.try_get_carrier](../../object/actions/try_get_carrier.md)
 - [player.add_weapon](../actions/add_weapon.md)
+- [player.get_armor_ability](../actions/get_armor_ability.md)
+- [player.get_weapon](../actions/get_weapon.md)
 - [player.plasma_grenades](plasma_grenades.md)
-- [player.try_get_armor_ability](../actions/try_get_armor_ability.md)
-- [player.try_get_weapon](../actions/try_get_weapon.md)

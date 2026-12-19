@@ -2,7 +2,7 @@
 title: "game.show_message_to"
 section: "Script API reference"
 path: "docs/script/api/ns_game/actions/show_message_to.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/actions/show_message_to.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/actions/show_message_to.html"
 api_kind: "action"
 owner: "game"
 signature: "game.show_message_to(who, sound: sound, text: format-string)"
@@ -22,6 +22,8 @@ used_in_gametypes: ["escalation_slayer", "freeze_tag", "headhunter", "invasion_s
 
 **Used in commented gametypes:** [Escalation Slayer](../../../../../examples/gametypes/escalation_slayer.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Headhunter](../../../../../examples/gametypes/headhunter.txt), [Invasion Slayer](../../../../../examples/gametypes/invasion_slayer.txt), [Power Slayer](../../../../../examples/gametypes/power_slayer.txt), [Race](../../../../../examples/gametypes/race.txt), [Rally](../../../../../examples/gametypes/rally.txt), [Rocket Hog Race](../../../../../examples/gametypes/rocket_hog_race.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Skeeball](../../../../../examples/gametypes/skeeball.txt), [Territories](../../../../../examples/gametypes/territories.txt)
 
+a.k.a. game.hud_post_message
+
 Display a message in the kill feed.
 
 ## Arguments
@@ -33,7 +35,7 @@ The [player](../../player.md) or [team](../../team.md) to display the message fo
 An optional sound to play with the message.
 
 [text](../../format-string.md)  
-The text to display.
+The text to display. This format string is non-persistent, so transient variables are allowed.
 
 ## Example
 

@@ -3,8 +3,7 @@ title: "Player Traits"
 section: "Script API reference"
 path: "docs/script/api/player-traits.md"
 source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player-traits.html"
-api_kind: "type"
-name: "widget"
+supplement: "From the sopitive/ReachVariantEditor fork; not on the official site."
 ---
 
 # Player Traits

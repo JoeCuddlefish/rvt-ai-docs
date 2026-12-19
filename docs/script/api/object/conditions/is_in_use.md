@@ -2,7 +2,7 @@
 title: "object.is_in_use"
 section: "Script API reference"
 path: "docs/script/api/object/conditions/is_in_use.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/conditions/is_in_use.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/conditions/is_in_use.html"
 api_kind: "condition"
 owner: "object"
 signature: "<object>.is_in_use() [condition: use in `if`]"
@@ -37,10 +37,10 @@ end
 ## See also
 
 - [object.add_weapon](../actions/add_weapon.md)
+- [object.get_carrier](../actions/get_carrier.md)
 - [object.remove_weapon](../actions/remove_weapon.md)
-- [object.try_get_carrier](../actions/try_get_carrier.md)
 - [player.add_weapon](../../player/actions/add_weapon.md)
 - [player.frag_grenades](../../player/accessors/frag_grenades.md)
+- [player.get_armor_ability](../../player/actions/get_armor_ability.md)
+- [player.get_weapon](../../player/actions/get_weapon.md)
 - [player.plasma_grenades](../../player/accessors/plasma_grenades.md)
-- [player.try_get_armor_ability](../../player/actions/try_get_armor_ability.md)
-- [player.try_get_weapon](../../player/actions/try_get_weapon.md)

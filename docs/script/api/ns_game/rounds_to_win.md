@@ -2,7 +2,7 @@
 title: "game.rounds_to_win"
 section: "Script API reference"
 path: "docs/script/api/ns_game/rounds_to_win.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/rounds_to_win.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/rounds_to_win.html"
 api_kind: "member"
 owner: "game"
 signature: "game.rounds_to_win : number (read-only)"

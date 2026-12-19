@@ -2,7 +2,7 @@
 title: "Main Window"
 section: "Editor: main window"
 path: "docs/editor/main_window/index.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window/index.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window/index.html"
 ---
 
 # Main Window

@@ -2,14 +2,14 @@
 title: "Basic syntax"
 section: "Scripting language"
 path: "docs/script/syntax.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/syntax.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/syntax.html"
 ---
 
 # Basic syntax
 
-Only Bungie and 343 Industries know what Megalo "truly" looks like. However, community reverse-engineers have figured out Megalo's bytecode. This makes it possible for members of the public to design their own script languages which compile to the same bytecode... and this is what has been done for ReachVariantTool.
+Back when ReachVariantTool was made, only Bungie and 343 Industries knew what Megalo truly looked like. However, community reverse-engineers figured out Megalo's bytecode, and this made it possible for members of the public to design their own script languages that compile to the same bytecode. That is what was done for ReachVariantTool. Since then, 343 Industries released MegaloEdit, an official editor for Megalo which uses the same language that Bungie used internally.
 
-The RVT dialect of Megalo, then, is loosely inspired by Lua syntax, though there are quite a few differences such as the use of zero-indexed collections.
+The RVT dialect of Megalo is loosely inspired by Lua syntax, though there are quite a few differences such as the use of zero-indexed collections. It is not compatible with the "true" Megalo language used in MegaloEdit.
 
 ## Literals
 
@@ -63,6 +63,9 @@ Statements in a Megalo script can be divided into three categories: conditions, 
 a = b + c
 
 -- The above is interpreted as two statements: "a = b" and "+ c".
+-- The supported syntax is:
+-- a = b
+-- a += c
 ```
 
 ### Blocks
@@ -76,7 +79,7 @@ enum ... end
 An [user-defined enum definition](enum.md).
 
 for ... do ... end  
-A piece of code which should be executed multiple times in a row, with specific information made available each time.
+A piece of code which should be executed multiple times in a row, with specific information made available each time. [More details here.](for.md)
 
 function ... end  
 A user-defined function which can be "called," or triggered to run, from different parts of the script. [More details here.](function.md)
@@ -84,7 +87,7 @@ A user-defined function which can be "called," or triggered to run, from differe
 if ... altif ... alt ... end  
 A piece of code which should execute if specific conditions are met. [More details here.](if.md)
 
-Top-level blocks (that is, blocks not nested inside of other blocks) can be prefixed with [event name](events.md).
+Top-level blocks (that is, blocks not nested inside of other blocks) can be prefixed with an [event name](events.md).
 
 ### Actions
 

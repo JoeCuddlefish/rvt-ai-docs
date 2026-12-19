@@ -2,7 +2,7 @@
 title: "player.get_fireteam"
 section: "Script API reference"
 path: "docs/script/api/player/actions/get_fireteam.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/get_fireteam.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/get_fireteam.html"
 api_kind: "action"
 owner: "player"
 signature: "<player>.get_fireteam() -> number"

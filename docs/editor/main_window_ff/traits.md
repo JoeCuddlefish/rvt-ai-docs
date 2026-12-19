@@ -2,7 +2,7 @@
 title: "Player Traits"
 section: "Editor: Firefight window"
 path: "docs/editor/main_window_ff/traits.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window_ff/traits.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window_ff/traits.html"
 ---
 
 # Player Traits
@@ -64,6 +64,8 @@ The grenades that the player will spawn with, if they have this set of traits wh
 Grenade Regeneration  
 If enabled, the player will be given one frag grenade and one plasma grenade on every fifth second of the round.
 
+Note that this option has no effect when used in Firefight.
+
 Weapon Pickup  
 Controls whether the player is allowed to pick up weapons, grenades, and Armor Abilities.
 
@@ -90,8 +92,8 @@ Scales the player's Jump Height. The "Unchanged" value is "below" zero.
 Player Gravity  
 Scales the player's gravity.
 
-Unknown  
-Community reverse-engineering efforts identify this as enabling or disabling the ability to double-jump, but testing fails to produce the expected result.
+Double Jump (Unused)  
+This option was intended to control the player's ability to double-jump. However, in testing, it has no effect.
 
 Vehicle Use  
 Controls whether the player can enter vehicles, and which seats they can enter.

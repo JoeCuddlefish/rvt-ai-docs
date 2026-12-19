@@ -2,7 +2,7 @@
 title: "object.has_forge_label"
 section: "Script API reference"
 path: "docs/script/api/object/conditions/has_forge_label.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/conditions/has_forge_label.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/conditions/has_forge_label.html"
 api_kind: "condition"
 owner: "object"
 signature: "<object>.has_forge_label(label: forge-label) [condition: use in `if`]"

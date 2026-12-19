@@ -2,7 +2,7 @@
 title: "enums.orientation"
 section: "Script API reference"
 path: "docs/script/api/ns_enums/orientation.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_enums/orientation.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_enums/orientation.html"
 api_kind: "member"
 owner: "enums"
 signature: "enums.orientation : None"

@@ -2,7 +2,7 @@
 title: "Forge Labels"
 section: "Editor: script window"
 path: "docs/editor/script_window/forge-labels.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/script_window/forge-labels.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/script_window/forge-labels.html"
 ---
 
 # Forge Labels

@@ -2,7 +2,7 @@
 title: "hud_target_object"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/hud_target_object.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/hud_target_object.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/hud_target_object.html"
 api_kind: "member"
 owner: "unnamed"
 signature: "hud_target_object : object (read-only)"
@@ -38,8 +38,7 @@ end
 ## See also
 
 - [current_object](current_object.md)
-- [hud_player](hud_player.md)
-- [hud_player_team](hud_player_team.md)
-- [hud_target_object_team](hud_target_object_team.md)
 - [hud_target_player](hud_target_player.md)
-- [hud_target_player_team](hud_target_player_team.md)
+- [local_player](local_player.md)
+- [local_team](local_team.md)
+- [target_team](target_team.md)

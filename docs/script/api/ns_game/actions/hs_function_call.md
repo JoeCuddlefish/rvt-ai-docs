@@ -2,7 +2,7 @@
 title: "game.hs_function_call"
 section: "Script API reference"
 path: "docs/script/api/ns_game/actions/hs_function_call.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/actions/hs_function_call.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/actions/hs_function_call.html"
 api_kind: "action"
 owner: "game"
 signature: "game.hs_function_call(function ID: variant-string-id)"

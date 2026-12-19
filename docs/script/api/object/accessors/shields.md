@@ -2,7 +2,7 @@
 title: "object.shields"
 section: "Script API reference"
 path: "docs/script/api/object/accessors/shields.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/accessors/shields.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/accessors/shields.html"
 api_kind: "accessor"
 owner: "object"
 signature: "<object>.shields : number"
@@ -23,10 +23,10 @@ This accessor supports read and write access.
 
 ``` megalo
 for each player do
-   global.number[0] = current_player.biped.shields
-   if global.number[0] > 100 then -- the player has overshields
-      current_player.biped.shields /= 2
-   end
+global.number[0] = current_player.biped.shields
+if global.number[0] > 100 then -- the player has overshields
+current_player.biped.shields /= 2
+end
 end
 ```
 

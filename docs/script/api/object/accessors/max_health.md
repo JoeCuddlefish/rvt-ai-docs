@@ -2,7 +2,7 @@
 title: "object.max_health"
 section: "Script API reference"
 path: "docs/script/api/object/accessors/max_health.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/accessors/max_health.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/accessors/max_health.html"
 api_kind: "accessor"
 owner: "object"
 signature: "<object>.max_health : number"
@@ -23,7 +23,7 @@ This accessor supports write access only; you cannot read an existing value.
 
 ``` megalo
 for each player do
-   current_player.biped.max_health = 50
+current_player.biped.max_health = 50
 end
 ```
 

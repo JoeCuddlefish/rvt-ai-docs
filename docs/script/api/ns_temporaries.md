@@ -2,7 +2,7 @@
 title: "temporaries"
 section: "Script API reference"
 path: "docs/script/api/ns_temporaries.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_temporaries.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_temporaries.html"
 api_kind: "namespace"
 name: "temporaries"
 ---

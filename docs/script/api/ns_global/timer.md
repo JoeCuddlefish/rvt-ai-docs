@@ -2,7 +2,7 @@
 title: "global.timer[ n ]"
 section: "Script API reference"
 path: "docs/script/api/ns_global/timer.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_global/timer.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_global/timer.html"
 api_kind: "member"
 owner: "global"
 signature: "global.timer[n] : timer"

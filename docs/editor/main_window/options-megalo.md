@@ -2,7 +2,7 @@
 title: "Script-Specific Settings"
 section: "Editor: main window"
 path: "docs/editor/main_window/options-megalo.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window/options-megalo.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window/options-megalo.html"
 ---
 
 # Script-Specific Settings

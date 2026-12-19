@@ -2,7 +2,7 @@
 title: "widget.set_icon"
 section: "Script API reference"
 path: "docs/script/api/widget/actions/set_icon.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/widget/actions/set_icon.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/widget/actions/set_icon.html"
 api_kind: "action"
 owner: "widget"
 signature: "<widget>.set_icon(icon: widget-icon)"

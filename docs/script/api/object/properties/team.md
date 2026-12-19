@@ -2,7 +2,7 @@
 title: "object.team"
 section: "Script API reference"
 path: "docs/script/api/object/properties/team.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/properties/team.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/properties/team.html"
 api_kind: "property"
 owner: "object"
 signature: "<object>.team : team"
@@ -21,13 +21,13 @@ The object's owner team.
 
 ``` megalo
 for each team do
-   for each object with label "ctf_res_zone" do
-      if current_object.team == current_team then
-         --
-         -- do something
-         --
-      end
-   end
+for each object with label "ctf_res_zone" do
+if current_object.team == current_team then
+--
+-- do something
+--
+end
+end
 end
 ```
 

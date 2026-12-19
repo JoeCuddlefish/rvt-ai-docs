@@ -2,7 +2,7 @@
 title: "temporaries.number[ n ]"
 section: "Script API reference"
 path: "docs/script/api/ns_temporaries/number.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_temporaries/number.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_temporaries/number.html"
 api_kind: "member"
 owner: "temporaries"
 signature: "temporaries.number[n] : number"

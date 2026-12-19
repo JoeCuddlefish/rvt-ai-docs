@@ -2,7 +2,7 @@
 title: "Scripted Traits"
 section: "Editor: script window"
 path: "docs/editor/script_window/script-traits.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/script_window/script-traits.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/script_window/script-traits.html"
 ---
 
 # Scripted Traits

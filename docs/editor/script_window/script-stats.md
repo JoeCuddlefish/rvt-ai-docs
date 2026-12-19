@@ -2,7 +2,7 @@
 title: "Scripted Stats"
 section: "Editor: script window"
 path: "docs/editor/script_window/script-stats.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/script_window/script-stats.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/script_window/script-stats.html"
 ---
 
 # Scripted Stats

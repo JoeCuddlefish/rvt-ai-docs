@@ -2,7 +2,7 @@
 title: "Special string characters"
 section: "Scripting language"
 path: "docs/script/string-special-chars.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/string-special-chars.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/string-special-chars.html"
 ---
 
 # Special string characters

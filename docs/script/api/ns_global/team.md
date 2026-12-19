@@ -2,7 +2,7 @@
 title: "global.team[ n ]"
 section: "Script API reference"
 path: "docs/script/api/ns_global/team.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_global/team.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_global/team.html"
 api_kind: "member"
 owner: "global"
 signature: "global.team[n] : team"

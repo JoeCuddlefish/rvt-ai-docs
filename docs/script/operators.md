@@ -2,7 +2,7 @@
 title: "Operators"
 section: "Scripting language"
 path: "docs/script/operators.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/operators.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/operators.html"
 ---
 
 # Operators

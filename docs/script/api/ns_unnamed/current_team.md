@@ -2,7 +2,7 @@
 title: "current_team"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/current_team.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/current_team.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/current_team.html"
 api_kind: "member"
 owner: "unnamed"
 signature: "current_team : team (read-only)"
@@ -22,12 +22,13 @@ The current team in a `for each team` loop.
 
 This value is read-only.
 
+This value is transient: it will not function properly if used in persistent format strings.
+
 ## See also
 
 - [current_object](current_object.md)
 - [current_player](current_player.md)
-- [hud_player_team](hud_player_team.md)
-- [hud_target_object_team](hud_target_object_team.md)
-- [hud_target_player_team](hud_target_player_team.md)
+- [local_team](local_team.md)
 - [neutral_team](neutral_team.md)
+- [target_team](target_team.md)
 - [team](team.md)

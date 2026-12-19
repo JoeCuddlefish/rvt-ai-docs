@@ -2,7 +2,7 @@
 title: "game.symmetry"
 section: "Script API reference"
 path: "docs/script/api/ns_game/symmetry.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/symmetry.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/symmetry.html"
 api_kind: "member"
 owner: "game"
 signature: "game.symmetry : number"

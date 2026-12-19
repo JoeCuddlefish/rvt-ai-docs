@@ -2,7 +2,7 @@
 title: "Map and Game Settings"
 section: "Editor: main window"
 path: "docs/editor/main_window/options-map.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window/options-map.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window/options-map.html"
 ---
 
 # Map and Game Settings

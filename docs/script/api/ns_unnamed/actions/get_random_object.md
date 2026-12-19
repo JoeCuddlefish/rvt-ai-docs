@@ -2,7 +2,7 @@
 title: "get_random_object"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/actions/get_random_object.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/get_random_object.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/get_random_object.html"
 api_kind: "action"
 owner: "unnamed"
 signature: "get_random_object(label: forge-label, exclude: object) -> object"

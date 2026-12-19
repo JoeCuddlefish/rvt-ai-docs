@@ -2,7 +2,7 @@
 title: "script_option[ n ]"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/script_option.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/script_option.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/script_option.html"
 api_kind: "member"
 owner: "unnamed"
 signature: "script_option[n] : number (read-only)"

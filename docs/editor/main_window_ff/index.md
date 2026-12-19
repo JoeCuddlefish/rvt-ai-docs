@@ -2,7 +2,7 @@
 title: "Main Window"
 section: "Editor: Firefight window"
 path: "docs/editor/main_window_ff/index.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window_ff/index.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window_ff/index.html"
 ---
 
 # Main Window

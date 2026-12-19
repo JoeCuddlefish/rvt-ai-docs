@@ -2,7 +2,7 @@
 title: "object.get_distance_to"
 section: "Script API reference"
 path: "docs/script/api/object/actions/get_distance_to.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/get_distance_to.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/get_distance_to.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.get_distance_to(other: object) -> number"
@@ -39,6 +39,10 @@ if global.number[0] < 10 then
    --
 end
 ```
+
+## Notes
+
+- If this function is called on a non-existent object, or passed a non-existent object as an argument, then it returns zero. In all other cases, the value it returns will be at least 1, because it rounds up.
 
 ## See also
 

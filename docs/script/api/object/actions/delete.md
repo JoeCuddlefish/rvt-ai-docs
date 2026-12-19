@@ -2,7 +2,7 @@
 title: "object.delete"
 section: "Script API reference"
 path: "docs/script/api/object/actions/delete.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/delete.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/delete.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.delete()"
@@ -34,6 +34,8 @@ end
 ```
 
 ## Notes
+
+- If the context object doesn't exist, then this function does nothing. It's safe to call this function without checking whether the object variable you're using is `no_object`.
 
 - Deleting a player's current biped will cause them to instantaneously respawn, without deducting from their pool of lives in limited-life game variants. Continuously deleting their biped over a span of time will cause the screen to hard-cut to black for them, with no HUD widgets visible and no game sounds audible besides some announcer voiceovers.
 

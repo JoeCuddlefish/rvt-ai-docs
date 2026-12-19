@@ -2,7 +2,7 @@
 title: "Firefight"
 section: "Concepts"
 path: "docs/concepts/firefight.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/concepts/firefight.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/concepts/firefight.html"
 ---
 
 # Firefight

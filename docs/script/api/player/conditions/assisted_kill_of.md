@@ -2,7 +2,7 @@
 title: "player.assisted_kill_of"
 section: "Script API reference"
 path: "docs/script/api/player/conditions/assisted_kill_of.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/conditions/assisted_kill_of.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/conditions/assisted_kill_of.html"
 api_kind: "condition"
 owner: "player"
 signature: "<player>.assisted_kill_of(victim: player) [condition: use in `if`]"

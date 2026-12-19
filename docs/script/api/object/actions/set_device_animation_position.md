@@ -2,7 +2,7 @@
 title: "object.set_device_animation_position"
 section: "Script API reference"
 path: "docs/script/api/object/actions/set_device_animation_position.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_device_animation_position.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_device_animation_position.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_device_animation_position(animation: variant-string-id, position: number)"

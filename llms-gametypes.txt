@@ -1,12 +1,12 @@
 # ReachVariantTool commented gametypes (single file)
 
-24 complete Megalo scripts for Halo: Reach gametypes, decompiled and commented by the community. Each script starts with a `<!-- file: PATH -->` line. A summary of each one (script options, events, functions used) comes first.
+24 complete, commented Megalo scripts for Halo: Reach gametypes. Each script starts with a `<!-- file: PATH -->` line. A summary of each one (script options, events, functions used) comes first.
 
 
 <!-- file: examples/README.md -->
 # Commented gametypes (examples)
 
-Halo: Reach's built-in gametypes plus a few Bungie-made and community variants, decompiled and commented by the community. Each file is a complete Megalo script you can read as a worked example. They are taken from the ReachVariantTool documentation site's *Commented Game Variants* page.
+Commented Megalo scripts for Halo: Reach's built-in gametypes and a few other variants. Each file is a complete script you can read as a worked example. They come from the *Commented Game Variants* page of the [sopitive/ReachVariantEditor](https://sopitive.github.io/ReachVariantEditor/concepts/game-variants.html) fork. They were written for older RVT versions, so some may use older function names; `api/api.json` lists those as aliases.
 
 The details below were extracted automatically from each script. Function matching is by name, so a function shared by several types (for example `set_waypoint_icon`) is counted wherever that name is called.
 
@@ -289,7 +289,7 @@ Look up a function to find real gametype code that calls it. Matching is by name
 
 ## Functions not used in any commented gametype
 
-`game.hs_function_call` `debug_print` `debug_break` `debug_set_tracing_enabled` `insert_theater_film_marker` `debug_force_player_view_count` `object.get_device_power` `object.get_device_position` `object.set_device_animation_position` `object.animate_device_position` `object.set_garbage_collection_disabled` `object.set_hidden` `player.is_fireteam_leader` `player.assisted_kill_of` `player.is_spartan` `player.is_monitor` `player.increment_req_money_by` `player.set_req_purchase_modes` `player.set_fireteam` `player.set_requisition_palette` `player.get_crosshair_target` `player.record_griefer_penalty` `player.get_button_time` `player.set_vehicle_spawning_enabled` `player.set_respawn_vehicle` `team.set_vehicle_spawning_enabled` `team.set_respawn_vehicle` `widget.set_meter_params`
+`game.hs_function_call` `debug_print` `debug_break` `debug_set_tracing_enabled` `insert_theater_film_marker` `debug_force_player_view_count` `object.get_device_power` `object.get_device_position` `object.set_device_animation_position` `object.animate_device_position` `object.set_garbage_collection_disabled` `object.set_hidden` `player.is_fireteam_leader` `player.assisted_kill_of` `player.is_spartan` `player.is_monitor` `player.set_req_purchase_modes` `player.set_fireteam` `player.set_requisition_palette` `player.get_crosshair_target` `player.record_griefer_penalty` `player.get_button_press_duration` `player.set_vehicle_spawning_enabled` `player.set_respawn_vehicle` `team.set_vehicle_spawning_enabled` `team.set_respawn_vehicle` `widget.set_meter_params` `game.call_haloscript_function`
 
 
 <!-- file: examples/gametypes/alpha_zombies.txt -->

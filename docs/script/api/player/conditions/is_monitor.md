@@ -2,7 +2,7 @@
 title: "player.is_monitor"
 section: "Script API reference"
 path: "docs/script/api/player/conditions/is_monitor.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/conditions/is_monitor.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/conditions/is_monitor.html"
 api_kind: "condition"
 owner: "player"
 signature: "<player>.is_monitor() [condition: use in `if`]"

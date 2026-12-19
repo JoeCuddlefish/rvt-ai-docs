@@ -2,7 +2,7 @@
 title: "game.powerup_duration_yellow"
 section: "Script API reference"
 path: "docs/script/api/ns_game/powerup_duration_yellow.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/powerup_duration_yellow.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/powerup_duration_yellow.html"
 api_kind: "member"
 owner: "game"
 signature: "game.powerup_duration_yellow : number (read-only)"

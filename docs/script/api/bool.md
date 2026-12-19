@@ -2,7 +2,7 @@
 title: "Bool"
 section: "Script API reference"
 path: "docs/script/api/bool.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/bool.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/bool.html"
 api_kind: "type"
 name: "bool"
 ---

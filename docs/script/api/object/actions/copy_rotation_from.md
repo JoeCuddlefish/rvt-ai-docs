@@ -2,7 +2,7 @@
 title: "object.copy_rotation_from"
 section: "Script API reference"
 path: "docs/script/api/object/actions/copy_rotation_from.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/copy_rotation_from.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/copy_rotation_from.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.copy_rotation_from(other: object, all_axes: bool)"

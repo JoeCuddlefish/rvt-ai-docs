@@ -2,7 +2,7 @@
 title: "player.force_into_vehicle"
 section: "Script API reference"
 path: "docs/script/api/player/actions/force_into_vehicle.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/force_into_vehicle.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/force_into_vehicle.html"
 api_kind: "action"
 owner: "player"
 signature: "<player>.force_into_vehicle(vehicle: object)"
@@ -52,4 +52,4 @@ end
 
 ## See also
 
-- [player.try_get_vehicle](try_get_vehicle.md)
+- [player.get_vehicle](get_vehicle.md)

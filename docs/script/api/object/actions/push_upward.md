@@ -2,7 +2,7 @@
 title: "object.push_upward"
 section: "Script API reference"
 path: "docs/script/api/object/actions/push_upward.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/push_upward.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/push_upward.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.push_upward()"

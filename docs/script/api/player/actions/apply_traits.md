@@ -2,7 +2,7 @@
 title: "player.apply_traits"
 section: "Script API reference"
 path: "docs/script/api/player/actions/apply_traits.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/apply_traits.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/apply_traits.html"
 api_kind: "action"
 owner: "player"
 signature: "<player>.apply_traits(traits: traits)"
@@ -23,7 +23,7 @@ This function applies a set of player traits to the context player until the nex
 
 ## Arguments
 
-[traits](../../ns_unnamed/script_traits.md)  
+[traits](https://davidjcobb.github.io/ReachVariantEditor/script/api/traits.html)  
 The player traits to apply.
 
 ## Example
@@ -42,4 +42,3 @@ end
 ## See also
 
 - [script_traits](../../ns_unnamed/script_traits.md)
-- [traits](../../player-traits.md)

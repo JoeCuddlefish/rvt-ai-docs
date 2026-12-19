@@ -2,7 +2,7 @@
 title: "player.set_requisition_palette"
 section: "Script API reference"
 path: "docs/script/api/player/actions/set_requisition_palette.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set_requisition_palette.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_requisition_palette.html"
 api_kind: "action"
 owner: "player"
 signature: "<player>.set_requisition_palette(palette)"
@@ -25,4 +25,5 @@ The index of a palette to use. Values between 0 and 15, inclusive, are possible,
 
 ## See also
 
-- [player.increment_req_money_by](increment_req_money_by.md)
+- [player.money](../properties/money.md)
+- [player.set_req_purchase_modes](set_req_purchase_modes.md)

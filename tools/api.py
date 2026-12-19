@@ -1,7 +1,7 @@
 import re, os, json, glob, html
 import xml.etree.ElementTree as ET
-SRC="/home/claude/rvedev/native/src/ReachVariantTool/docs/working - help docs/script/api"
-SITE="/home/claude/site"
+SRC="/home/claude/cobb/native/src/ReachVariantTool/docs/working - help docs/script/api"
+SITE="/home/claude/cobbpages"
 def load(f):
     t=open(f,encoding='utf-8').read()
     t=re.sub(r'&(?!amp;|lt;|gt;|quot;|apos;|#)(\w+);',lambda m: html.unescape('&'+m.group(1)+';') if html.unescape('&'+m.group(1)+';')!='&'+m.group(1)+';' else m.group(0),t)

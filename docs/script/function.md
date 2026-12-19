@@ -2,7 +2,7 @@
 title: "User-defined functions"
 section: "Scripting language"
 path: "docs/script/function.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/function.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/function.html"
 ---
 
 # User-defined functions
@@ -31,6 +31,54 @@ my_cool_code()
 my_cool_code()
 my_cool_code()
 my_cool_code()
+```
+
+## Scoping
+
+Like [aliases](alias.md), user-defined functions are block-scoped: they are only available from inside of the block in which they were defined.
+
+``` megalo
+--
+-- Let's loop over every player. If a player is holding an Assault Rifle, replace it 
+-- with a DMR; but if they're already holding a DMR, replace it with an Assault Rifle.
+--
+
+for each player do
+   alias current_weapon = allocate temporary object
+   
+   --
+   -- We need to run the same code for both of the player's weapons, so let's define 
+   -- a helper function so that we can avoid copying and pasting.
+   --
+   
+   function swap_weapon()
+      alias swapped_weapon = allocate temporary object
+      
+      swapped_weapon = no_object
+      if current_weapon.is_of_type(assault_rifle) then
+         swapped_weapon = current_player.place_at_me(dmr)
+      end
+      if current_weapon.is_of_type(dmr) then
+         swapped_weapon = current_player.place_at_me(assault_rifle)
+      end
+      current_weapon.delete()
+      current_player.add_weapon(swapped_weapon)
+   end
+   
+   current_weapon = current_player.get_weapon(secondary)
+   swap_weapon()
+   
+   current_weapon = current_player.get_weapon(primary)
+   swap_weapon()
+
+end
+
+--
+-- The `swap_weapon()` function was defined inside of the loop. Now that we're outside 
+-- of the loop, the function has gone "out of scope;" we can't call it anymore. This is 
+-- useful for organizing code: if a function is only used in a small part of your script, 
+-- then it's best to keep it near that part of your script.
+--
 ```
 
 ## Recursion
@@ -72,6 +120,6 @@ Megalo doesn't have the ability to loop over a numeric range; however, as shown 
 
 ## Availability
 
-User-defined functions are supported by Megalo's bytecode — that is, the format that Megalo is compiled into. However, they did not exist in Bungie's actual design for the Megalo language. Nobody outside of Bungie and 343 Industries has ever seen Megalo in its "true" form, but in the past, Bungie described the language as being similar to BASIC, with no loops, functions, or other jumps. Nested blocks are compiled as disconnected units, with the outer block "calling" the inner block; user-defined functions are just blocks that are called from (or "nested under") multiple places.
+User-defined functions are supported by Megalo's bytecode — that is, the format that Megalo is compiled into. However, they did not exist in Bungie's actual design for the Megalo language. Bungie originally described Megalo as being similar to BASIC, with no loops, functions, or other jumps; the goal was to avoid constructs that could lead to infinite loops or similar softlocks. 343 Industries released an official editor, MegaloEdit, and this description is certainly accurate: the language's only real form of control flow is conditions and nested blocks. Nested blocks are compiled as disconnected units, with the outer block "calling" the inner block; user-defined functions are just blocks that are called from (or "nested under") multiple places.
 
 As such, you won't see user-defined functions in official content, and other community-made tools made for Halo: Reach may fail to handle them properly. As far as I am aware, user-defined functions are entirely new to ReachVariantTool.

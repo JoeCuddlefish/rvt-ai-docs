@@ -2,7 +2,7 @@
 title: "game.dead_players_can_talk"
 section: "Script API reference"
 path: "docs/script/api/ns_game/dead_players_can_talk.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/dead_players_can_talk.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/dead_players_can_talk.html"
 api_kind: "member"
 owner: "game"
 signature: "game.dead_players_can_talk : number (read-only)"

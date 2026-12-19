@@ -2,7 +2,7 @@
 title: "killed_object"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/killed_object.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/killed_object.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/killed_object.html"
 api_kind: "member"
 owner: "unnamed"
 signature: "killed_object : object (read-only)"
@@ -21,6 +21,8 @@ Type: [Object](../object.md)
 During an [object death event](../../events.md), this is the killed object.
 
 This value is read-only.
+
+This value is transient: it will not function properly if used in persistent format strings.
 
 ## See also
 

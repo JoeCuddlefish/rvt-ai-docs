@@ -2,7 +2,7 @@
 title: "game.friendly_fire"
 section: "Script API reference"
 path: "docs/script/api/ns_game/friendly_fire.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/friendly_fire.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/friendly_fire.html"
 api_kind: "member"
 owner: "game"
 signature: "game.friendly_fire : number (read-only)"

@@ -2,7 +2,7 @@
 title: "team.set_co_op_spawning"
 section: "Script API reference"
 path: "docs/script/api/team/actions/set_co_op_spawning.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/team/actions/set_co_op_spawning.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/team/actions/set_co_op_spawning.html"
 api_kind: "action"
 owner: "team"
 signature: "<team>.set_co_op_spawning(enable: bool)"

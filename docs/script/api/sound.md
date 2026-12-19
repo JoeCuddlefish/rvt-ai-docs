@@ -2,7 +2,7 @@
 title: "Sound"
 section: "Script API reference"
 path: "docs/script/api/sound.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/sound.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/sound.html"
 api_kind: "type"
 name: "sound"
 ---
@@ -253,10 +253,10 @@ An unused voiceover for the Spartans, apparently meant to be played at the start
 inv_spire_vo_spartan_win  
 Voiceover for the Spartans played upon winning Phase 3. “Outstanding, Spartans. We have the package. Let's move.”
 
-inv_boneyard_vo_spartan_p3_loss  
+inv_boneyard_vo_spartan_p4_start  
 An unused voiceover for the Spartans, apparently meant to be played at the start of a fourth phase, in which the Covenant must wait for evac. “Phantom on approach; do not let them get that core on board, Spartans!”
 
-inv_spire_vo_covenant_p3_loss  
+inv_spire_vo_covenant_p4_start  
 An unused voiceover for the Covenant, apparently meant to be played at the start of a fourth phase, in which the Spartans must wait for evac. “Damn! The humans have sent for air transport! Do not let them escape!”
 
 inv_cue_covenant_win_big  
@@ -283,8 +283,9 @@ A brief musical cue, suitable for a Spartan-Offense Phase 2 victory.
 boneyard_generator_power_down  
 A sound effect originally intended to indicate a generator on Boneyard powering down; it is instead used as the "goal scored" sound effect in Skeeball.
 
+reinforcements  
 firefight_lives_added  
-Announcer dialogue for Firefight: when reinforcements are being sent.
+In the original Xbox 360 version of Halo: Reach, this sound name is expected to be announcer dialogue for Firefight played when players are awarded more lives. In the current Master Chief Collection version of Halo: Reach, this sound name should play Firefight's "Reinforcements" announcer dialogue. You can refer to the sound by either name, but which sound plays will depend on where and how your game variant is being played.
 
 timer_beep  
 The beep used for the respawn timer.

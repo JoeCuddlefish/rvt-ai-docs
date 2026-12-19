@@ -2,7 +2,7 @@
 title: "object.set_progress_bar"
 section: "Script API reference"
 path: "docs/script/api/object/actions/set_progress_bar.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_progress_bar.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_progress_bar.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_progress_bar(timer, who: player-set)"
@@ -20,7 +20,7 @@ used_in_gametypes: ["assault", "ctf_tu", "freeze_tag", "invasion", "invasion_bre
 
 **Used in commented gametypes:** [Assault](../../../../../examples/gametypes/assault.txt), [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Invasion Slayer](../../../../../examples/gametypes/invasion_slayer.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Speedflag](../../../../../examples/gametypes/speedflag.txt), [Territories](../../../../../examples/gametypes/territories.txt)
 
-Set whether an object displays a progress bar, and who should be able to see it.
+Objects can be made to display a progress bar whenever players stand inside of their [shape](set_shape.md). This function turns this behavior on or off, and also controls which players are allowed to see the progress bar.
 
 ## Arguments
 

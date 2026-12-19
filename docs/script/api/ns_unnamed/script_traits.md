@@ -2,7 +2,7 @@
 title: "script_traits[ n ]"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/script_traits.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/script_traits.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/script_traits.html"
 api_kind: "member"
 owner: "unnamed"
 signature: "script_traits[n] : player-traits (read-only)"
@@ -25,4 +25,3 @@ These values are read-only.
 ## See also
 
 - [player.apply_traits](../player/actions/apply_traits.md)
-- [traits](../player-traits.md)

@@ -2,7 +2,7 @@
 title: "Team"
 section: "Script API reference"
 path: "docs/script/api/team.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/team.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/team.html"
 api_kind: "type"
 name: "team"
 ---
@@ -41,3 +41,9 @@ Control whether a team uses co-op spawning.
 
 [set_primary_respawn_object](team/actions/set_primary_respawn_object.md)  
 This function appears to set a team's default respawn object, when co-op spawning is enabled.
+
+[set_respawn_vehicle](team/actions/set_respawn_vehicle.md)  
+MCC-exclusive: Automatically spawn players inside of vehicles, without having to manually create vehicles and force players into them.
+
+[set_vehicle_spawning_enabled](team/actions/set_vehicle_spawning_enabled.md)  
+MCC-exclusive: Although intended to let you control whether players spawn in vehicles or not, this function doesn't appear to actually do anything.

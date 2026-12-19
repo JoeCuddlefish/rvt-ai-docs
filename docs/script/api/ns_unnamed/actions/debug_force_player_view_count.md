@@ -2,7 +2,7 @@
 title: "debug_force_player_view_count"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/actions/debug_force_player_view_count.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_force_player_view_count.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_force_player_view_count.html"
 api_kind: "action"
 owner: "unnamed"
 signature: "debug_force_player_view_count(number: number)"

@@ -2,7 +2,7 @@
 title: "player.try_get_killer"
 section: "Script API reference"
 path: "docs/script/api/player/actions/try_get_killer.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/try_get_killer.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/try_get_killer.html"
 api_kind: "action"
 owner: "player"
 signature: "<player>.try_get_killer() -> player"
@@ -20,9 +20,12 @@ used_in_gametypes: ["alpha_zombies", "assault", "ctf_tu", "escalation_slayer", "
 
 a.k.a. player.get_killer
 
-When called on a player who is dead, this function returns the player that killed them, if any.
+When called on a player on the exact frame that that player died, this function returns the identity of their killer, if any. If the player died by their own hand, then they themselves are the return value.
 
-When Bungie and 343i use this function, they often manually clear the player variable they are assigning to before calling the function. That functionality is automated in this Megalo dialect: calling the function with the name `get_killer` will compile in an assignment to `no_player` before the call, while calling the function with the name `try_get_killer` will not.
+When called on any other frame, *even while the player is dead*, this function does not return a value:
+
+- If you call `get_killer`, ReachVariantTool will silently compile in an assignment to `no_player` before the call. (Bungie and 343i do the same thing by hand.) This ensures that if you call the function at the wrong time, the variable you assign its return value to will be set to `no_player`.
+- If you call `try_get_killer`, then ReachVariantTool does not compile in this failsafe. If you call `try_get_killer` at the wrong time, then the function will not return a value: the variable that you attempt to assign it to will remain unchanged.
 
 This function returns [player](../../player.md). Calling this function without storing its return value in a variable is an error.
 

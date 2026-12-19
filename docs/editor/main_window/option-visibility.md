@@ -2,7 +2,7 @@
 title: "Option Visibility"
 section: "Editor: main window"
 path: "docs/editor/main_window/option-visibility.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window/option-visibility.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window/option-visibility.html"
 ---
 
 # Option Visibility

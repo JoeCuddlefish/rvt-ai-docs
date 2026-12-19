@@ -2,7 +2,7 @@
 title: "player.rating"
 section: "Script API reference"
 path: "docs/script/api/player/properties/rating.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/properties/rating.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/properties/rating.html"
 api_kind: "property"
 owner: "player"
 signature: "<player>.rating : number (read-only)"

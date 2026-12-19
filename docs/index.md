@@ -2,7 +2,7 @@
 title: "Index"
 section: "Overview"
 path: "docs/index.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/index.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/index.html"
 ---
 
 # Index

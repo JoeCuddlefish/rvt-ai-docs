@@ -2,7 +2,7 @@
 title: "debug_set_tracing_enabled"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/actions/debug_set_tracing_enabled.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_set_tracing_enabled.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_set_tracing_enabled.html"
 api_kind: "action"
 owner: "unnamed"
 signature: "debug_set_tracing_enabled(enable: bool)"
@@ -16,6 +16,8 @@ aliases: ["debugging_enable_tracing"]
 
 **Arguments (structured):**
 - `enable` (bool)
+
+a.k.a. debugging_enable_tracing
 
 A non-functional debugging tool. In Halo: Reach's debug builds, this probably set whether tracing was enabled.
 

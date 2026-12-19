@@ -2,7 +2,7 @@
 title: "player.score"
 section: "Script API reference"
 path: "docs/script/api/player/properties/score.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/properties/score.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/properties/score.html"
 api_kind: "property"
 owner: "player"
 signature: "<player>.score : number"
@@ -16,6 +16,8 @@ signature: "<player>.score : number"
 Type: [Number](../../number.md)
 
 The player's current score. The value is capped at 30,000; attempting to increase it past 30,000 will simply set it to 30,000.
+
+Player scores cannot hold values outside the range \[-32,768, 32,767\].
 
 ## Example
 

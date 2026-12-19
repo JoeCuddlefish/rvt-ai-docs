@@ -2,7 +2,7 @@
 title: "game.proximity_voice"
 section: "Script API reference"
 path: "docs/script/api/ns_game/proximity_voice.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/proximity_voice.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/proximity_voice.html"
 api_kind: "member"
 owner: "game"
 signature: "game.proximity_voice : number (read-only)"

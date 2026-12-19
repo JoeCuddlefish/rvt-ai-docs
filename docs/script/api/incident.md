@@ -2,7 +2,7 @@
 title: "Incident"
 section: "Script API reference"
 path: "docs/script/api/incident.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/incident.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/incident.html"
 api_kind: "type"
 name: "incident"
 ---
@@ -13,9 +13,25 @@ This type represents events that can occur in a match. You can ["send" incidents
 
 *Halo: The Master Chief Collection* may respond to incidents in its own ways, which may not be evident through examination of *Halo: Reach*'s game files. 343 Industries seems to be mindful of this; for example, when a Freeze Tag round begins its Neutral Flag phase, 343i imitates the effect of the `announce_ctf_start` incident (by manually writing a message to the kill feed and playing the announcer sound) instead of sending it directly. In general, if an incident that seems purely cosmetic also seems to have been intended for a particular purpose, it may be best to use it primarily for that purpose.
 
-Internally, incidents and their effects are defined within each \*.MAP file. The `ingd` (incident globals definition) tags define the incidents themselves. When an incident has an event name listed, that name is one of the "Engine Events" listed in the map's `gegl` (game engine globals) tag. Some incidents only exist to facilitate "spree" medals; for example, the `wingman_spawn` incident doesn't do anything in and of itself, but the `wingman_5x`, `wingman_10x`, and `wingman_15x` incidents all trigger automatically when `wingman_spawn` has occurred a certain number of times.
+## Under the hood
 
-## All incidents
+Internally, incidents and their effects are defined within each \*.MAP file, in the `incident_globals_definition` (`ingd`) tags; each tag is a list of incident definitions. Each incident in that list defines a name and a variety of other properties, including the game modes, lobby types, and Campaign/Firefight difficulties the incident is disallowed from. The actual *behaviors* of the incidents, however, are defined elsewhere. Incidents can define any number of responses, and each response can specify the internal name of a "game engine event," medal, achievement, or Haloscript file; responses can also limit what game/lobby/difficulties they're allowed in (so incidents blacklist, and responses can optionally whitelist).
+
+When a response specifies a game engine event name, the event itself is defined in the `gegl` tag. Each event can specify a variety of properties including kill feed messages and announcer voiceovers to play. Medals, in turn, are defined in the `gmeg` tag.
+
+The `ingd` (incident globals definition) tags define the incidents themselves. When an incident has an event name listed, that name is one of the "Engine Events" listed in the map's `gegl` (game engine globals) tag. Some incidents only exist to facilitate "spree" medals; for example, the `wingman_spawn` incident doesn't do anything in and of itself, but the `wingman_5x`, `wingman_10x`, and `wingman_15x` incidents all trigger automatically when `wingman_spawn` has occurred a certain number of times.
+
+Incidents can be set to trigger automatically in response to other incidents occurring a given number of times. For example, `multikill_x5` is set to occur if `kill` occurs five times, resetting the count if four seconds (the standard multi-kill delay) pass without a `kill`. In turn, `multikill_x5` is set to send the `multikill_x5` game engine event (which shows kill feed messages and announcer voiceovers) and award the `medal_multikill_5` medal (which is basically just a medal graphic and associated stat-tracking in the Post-Game Carnage Report).
+
+## Firefight incidents
+
+There are two `ingd` lists: one for Multiplayer and one for Firefight. When you refer to an incident in Megalo, what gets compiled into the gametype is the index of an incident in the Multiplayer list. If a gametype specifies an index that extends past the end of the Multiplayer list, then the gametype will index into the Firefight list. To give an example: as of this writing, the highest defined Multiplayer incident is 391, so "incident 392" is actually Firefight's "incident 0."
+
+This means that you can use Firefight-exclusive incidents in Megalo. However, the vast majority of these incidents were configured to only have any effect in Firefight. The two known exceptions are `survival_5_ai_remaining` and `survival_2_ai_remaining`, which play the "Five enemies remaining" and "Two enemies remaining!" announcer lines. These work in Custom Games.
+
+There is one problem with using Firefight incidents: Bungie and 343 Industries treat the game's two incident lists as separate, even if the underlying game engine doesn't. During *Halo: Reach*'s development, Bungie added incidents onto the end of the multiplayer incident list, displacing the Firefight incidents. 343 Industries have done the same in the *Master Chief Collection* build of the game, adding two incidents (unused and apparently intended for the "pre-game" play session in the Custom Game Browser) to the end of the multiplayer list. If 343i ever adds more multiplayer incidents, then any gametypes that try to access Firefight incidents will, in effect, have the Firefight list shifted out from under them, and they'll access Firefight incidents other than the ones they meant to access.
+
+## All multiplayer incidents
 
 kill  
 The cause player has killed the target player.
@@ -766,6 +782,9 @@ No description available.
 bone_cv_ph1_intro  
 No description available.
 
+bone_cv_ph1_victory  
+No description available.
+
 bone_cv_ph2_defeat  
 No description available.
 
@@ -950,6 +969,9 @@ This incident ID is unused.
 This incident ID is unused.
 
 multikill_comm  
+A Campaign- and Matchmaking-exclusive incident tied to the Commendations system in the game's original Xbox 360 release.
+
+headshot_comm  
 A Campaign- and Matchmaking-exclusive incident tied to the Commendations system in the game's original Xbox 360 release.
 
 spree_comm  
@@ -1140,3 +1162,389 @@ Sending this achievement awards the Offensive Driver Achievement (from the Noble
 
 *\[unused\]*  
 This incident ID is unused.
+
+dlc_achieve_11  
+No description available.
+
+dlc_achieve_12  
+No description available.
+
+dlc_achieve_13  
+No description available.
+
+dlc_achieve_14  
+No description available.
+
+dlc_achieve_15  
+No description available.
+
+dlc_achieve_16  
+No description available.
+
+dlc_achieve_17  
+No description available.
+
+dlc_achieve_18  
+No description available.
+
+dlc_achieve_19  
+No description available.
+
+dlc_achieve_20  
+No description available.
+
+dlc_achieve_21  
+No description available.
+
+*\[unused\]*  
+This incident ID is unused.
+
+racer_achieve  
+No description available.
+
+dj_achieve  
+No description available.
+
+madrigal_achieve  
+No description available.
+
+pelican_phantom_achieve  
+No description available.
+
+errera_achieve  
+No description available.
+
+moa_burgers_achieve  
+No description available.
+
+secret_balcony_achieve  
+No description available.
+
+teddy_bear_achieve  
+No description available.
+
+hidden_banshees_achieve  
+No description available.
+
+tribute_room_achieve  
+No description available.
+
+bxr_mining_achieve  
+No description available.
+
+pre_game_start  
+Added in the *Halo: The Master Chief Collection* build of *Halo: Reach*. Apparently unused. Plays a "Training" announcer voiceover in the style of other gametype intro voice lines. Based on its name, it may have been intended for the Custom Game Browser.
+
+pre_game_over  
+Added in the *Halo: The Master Chief Collection* build of *Halo: Reach*. Apparently unused. Based on its name, it may have been intended for the Custom Game Browser.
+
+## Firefight incidents
+
+survival_welcome  
+No description available.
+
+survival_new_set  
+No description available.
+
+survival_end_set  
+No description available.
+
+survival_new_round  
+No description available.
+
+survival_end_round  
+No description available.
+
+survival_new_wave  
+No description available.
+
+survival_end_wave  
+No description available.
+
+survival_bonus_round  
+No description available.
+
+survival_bonus_lives_awarded  
+No description available.
+
+survival_bonus_round_over  
+No description available.
+
+survival_awarded_lives  
+No description available.
+
+survival_awarded_weapon  
+No description available.
+
+survival_awarded_equipment  
+No description available.
+
+sur_cla_unsc_start  
+No description available.
+
+sur_cla_unsc_fail  
+No description available.
+
+sur_gen_unsc_start  
+No description available.
+
+sur_gen_unsc_fail  
+No description available.
+
+sur_gen_unsc_win  
+No description available.
+
+sur_unsc_timeout  
+No description available.
+
+sur_cla_cov_start  
+No description available.
+
+sur_cla_cov_fail  
+No description available.
+
+sur_gen_cov_start  
+No description available.
+
+sur_gen_cov_fail  
+No description available.
+
+sur_cov_win  
+No description available.
+
+sur_cov_timeout  
+No description available.
+
+gen_alpha_locked  
+Triggers the kill feed messages and announcer voiceovers for when Generator A is locked down by the defenders.
+
+gen_bravo_locked  
+Triggers the kill feed messages and announcer voiceovers for when Generator B is locked down by the defenders.
+
+gen_charlie_locked  
+Triggers the kill feed messages and announcer voiceovers for when Generator C is locked down by the defenders.
+
+survival_generator_destroyed  
+No description available.
+
+survival_round_over  
+No description available.
+
+survival_obj_complete  
+No description available.
+
+survival_obj_failed  
+No description available.
+
+survival_out_of_lives  
+No description available.
+
+survival_generator_lost  
+No description available.
+
+survival_alpha_under_attack  
+No description available.
+
+survival_bravo_under_attack  
+No description available.
+
+survival_charlie_under_attack  
+No description available.
+
+survival_spartans_win  
+No description available.
+
+survival_elites_win  
+No description available.
+
+survival_sudden_death_over  
+No description available.
+
+*\[unused\]*  
+This incident ID is unused.
+
+hero  
+Incident for the Hero medal.
+
+survival_last_man_standing  
+Plays the Firefight "Last man standing" voiceover (not to be confused with the Infection one) and shows the associated kill feed message, for the cause team.
+
+survival_skull_thunderstorm  
+Used to announce activation of the Thunderstorm skull.
+
+survival_skull_famine  
+Used to announce activation of the Famine skull.
+
+survival_skull_tilt  
+Used to announce activation of the Tilt skull.
+
+survival_skull_mythic  
+Used to announce activation of the Mythic skull.
+
+survival_skull_catch  
+Used to announce activation of the Catch skull.
+
+survival_skull_black_eye  
+Used to announce activation of the Black Eye skull.
+
+survival_skull_tough_luck  
+Used to announce activation of the Tough Luck skull.
+
+survival_skull_iron  
+Used to announce activation of the Iron skull.
+
+survival_skull_assassin  
+No description available.
+
+survival_skull_fog  
+Used to announce activation of the Fog skull.
+
+survival_skull_blind  
+No description available.
+
+survival_skull_superman  
+Intended to announce the activation of a skull (Cowbell?), but there's no kill feed message or announcer voiceover hooked up to the incident response.
+
+survival_skull_grunt_birthday_party  
+Used to announce activation of the Grunt Birthday Party skull. There is a kill feed message, but no voiceover.
+
+survival_skull_iwhbyd  
+Intended to announce the activation of the IWHBYD skull, but there's no kill feed message or announcer voiceover hooked up to the incident response.
+
+survival_skull_blue  
+Used to announce activation of the Blue skull defined by a custom Firefight game variant.
+
+survival_skull_yellow  
+Used to announce activation of the Yellow skull defined by a custom Firefight game variant.
+
+survival_skull_red  
+Used to announce activation of the Red skull defined by a custom Firefight game variant.
+
+survival_skulls_multiple  
+Plays the "Skulls on" announcer voiceover.
+
+survival_skull_single  
+Plays the "Skull on" announcer voiceover.
+
+survival_5_lives_left  
+Displays a kill feed message and plays an announcer voiceover telling the cause team that they have five lives left.
+
+survival_1_life_left  
+Displays a kill feed message and plays an announcer voiceover telling the cause team that they have one life left.
+
+survival_0_lives_left  
+Displays a kill feed message and plays an announcer voiceover telling the cause team that they have no lives left.
+
+survival_game_over  
+No description available.
+
+survival_5_ai_remaining  
+Displays a kill feed message and plays the "Five enemies remaining" voiceover for the cause team.
+
+survival_2_ai_remaining  
+Displays a kill feed message and plays the "Two enemies remaining" voiceover for the cause team.
+
+survival_1_ai_remaining  
+Displays a kill feed message and plays the "Last enemy" voiceover for the cause team.
+
+survival_reinforcements  
+Triggers the "Reinforcements" announcer voiceover.
+
+survival_skull_all  
+Unknown. This may have been meant to play a voiceover along the lines of, "All skulls on," but it specifies a non-existent game engine event (`survival_skull_all`).
+
+survival_skull_activation_finished  
+Bungie experimented with recording "bunched" announceover voiceovers for skull combinations, e.g. "Tilt and Famine on," but they quickly abandoned this idea, leaving only a few such voiceovers in the game files. They eventually settled for having the announcer read out the skulls one by one in separate voice lines, and then say, "on." This incident is responsible for triggering the "on" voiceover.
+
+survival_incredible_round  
+Unknown. The incident specifies a non-existent game engine event (`survival_incredible_round`).
+
+survival_superb_set  
+Unknown. The incident specifies a non-existent game engine event (`survival_superb_set`).
+
+survival_bonus_information  
+Unknown. The incident's game engine event specifies the cause team as its audience, but there's no kill feed text, sound, or anything else for the cause team to be an audience *to.*
+
+survival_next_round_timer  
+No description available.
+
+survival_next_set_timer  
+No description available.
+
+survival_bonus_skull_all  
+No description available.
+
+survival_10_in_a_row  
+No description available.
+
+survival_20_in_a_row  
+No description available.
+
+survival_30_in_a_row  
+No description available.
+
+survival_40_in_a_row  
+No description available.
+
+survival_50_in_a_row  
+No description available.
+
+survival_100_in_a_row  
+No description available.
+
+survival_500_in_a_row  
+No description available.
+
+survival_1000_in_a_row  
+No description available.
+
+survival_10_aura  
+Unknown. The incident is set to trigger automatically when a player causes 11 or more `kill` incidents without dying, but the incident doesn't define any responses.
+
+survival_20_aura  
+Unknown. The incident is set to trigger automatically when a player causes 21 or more `kill` incidents without dying, but the incident doesn't define any responses.
+
+survival_30_aura  
+Unknown. The incident is set to trigger automatically when a player causes 31 or more `kill` incidents without dying, but the incident doesn't define any responses.
+
+survival_40_aura  
+Unknown. The incident is set to trigger automatically when a player causes 41 or more `kill` incidents without dying, but the incident doesn't define any responses.
+
+survival_50_aura  
+Unknown. The incident is set to trigger automatically when a player causes 51 or more `kill` incidents without dying, but the incident doesn't define any responses.
+
+survival_100_aura  
+Unknown. The incident is set to trigger automatically when a player causes 101 or more `kill` incidents without dying, but the incident doesn't define any responses.
+
+survival_500_aura  
+Unknown. The incident is set to trigger automatically when a player causes 501 or more `kill` incidents without dying, but the incident doesn't define any responses.
+
+survival_1000_aura  
+Unknown. The incident is set to trigger automatically when a player causes 1001 or more `kill` incidents without dying, but the incident doesn't define any responses.
+
+team_generator_kill  
+Unknown. The incident has no data: it isn't automatically triggered, has no restrictions, and defines no responses.
+
+sur_airstrike_refill  
+Based on inspection of the incident data, this would play a Target Locator "ready" sound effect for the cause team.
+
+*\[unused\]*  
+This incident ID is unused.
+
+*\[unused\]*  
+This incident ID is unused.
+
+survival_mm_game_complete  
+The incident's response is limited to matchmade Firefight games, but the response doesn't do anything visible. The incident may be used internally.
+
+score_silver  
+Apparently linked to the Firestarter achievement, for getting 50,000 points in a Firefight game.
+
+score_gold  
+Apparently linked to the Blaze of Glory achievement, for getting 100,000 points in a Firefight game.
+
+score_onyx  
+Apparently linked to the Heat in the Pipe achievement, for getting 1,000,000 points in a Firefight game.
+
+mm_score_achieve  
+Apparently linked to the Score Attack achievement, for getting 15,000 points in Firefight Matchmaking.

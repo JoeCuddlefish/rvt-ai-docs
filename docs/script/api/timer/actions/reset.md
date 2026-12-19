@@ -2,7 +2,7 @@
 title: "timer.reset"
 section: "Script API reference"
 path: "docs/script/api/timer/actions/reset.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/timer/actions/reset.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/timer/actions/reset.html"
 api_kind: "action"
 owner: "timer"
 signature: "<timer>.reset()"

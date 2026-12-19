@@ -1,6 +1,6 @@
 # Commented gametypes (examples)
 
-Halo: Reach's built-in gametypes plus a few Bungie-made and community variants, decompiled and commented by the community. Each file is a complete Megalo script you can read as a worked example. They are taken from the ReachVariantTool documentation site's *Commented Game Variants* page.
+Commented Megalo scripts for Halo: Reach's built-in gametypes and a few other variants. Each file is a complete script you can read as a worked example. They come from the *Commented Game Variants* page of the [sopitive/ReachVariantEditor](https://sopitive.github.io/ReachVariantEditor/concepts/game-variants.html) fork. They were written for older RVT versions, so some may use older function names; `api/api.json` lists those as aliases.
 
 The details below were extracted automatically from each script. Function matching is by name, so a function shared by several types (for example `set_waypoint_icon`) is counted wherever that name is called.
 

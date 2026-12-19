@@ -2,7 +2,7 @@
 title: "object.get_device_position"
 section: "Script API reference"
 path: "docs/script/api/object/actions/get_device_position.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/get_device_position.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/get_device_position.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.get_device_position() -> number"

@@ -2,7 +2,7 @@
 title: "game.fireteams_enabled"
 section: "Script API reference"
 path: "docs/script/api/ns_game/fireteams_enabled.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/fireteams_enabled.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/fireteams_enabled.html"
 api_kind: "member"
 owner: "game"
 signature: "game.fireteams_enabled : number (read-only)"

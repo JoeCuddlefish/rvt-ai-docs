@@ -2,7 +2,7 @@
 title: "Player Rating Parameters"
 section: "Editor: script window"
 path: "docs/editor/script_window/player-rating-parameters.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/script_window/player-rating-parameters.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/script_window/player-rating-parameters.html"
 ---
 
 # Player Rating Parameters

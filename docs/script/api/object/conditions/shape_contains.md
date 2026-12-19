@@ -2,7 +2,7 @@
 title: "object.shape_contains"
 section: "Script API reference"
 path: "docs/script/api/object/conditions/shape_contains.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/conditions/shape_contains.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/conditions/shape_contains.html"
 api_kind: "condition"
 owner: "object"
 signature: "<object>.shape_contains(other: object) [condition: use in `if`]"

@@ -2,7 +2,7 @@
 title: "Object Type"
 section: "Script API reference"
 path: "docs/script/api/object-type.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object-type.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object-type.html"
 api_kind: "type"
 name: "object-type"
 ---
@@ -14,10 +14,10 @@ This type represents kinds of objects that can exist in the game world. It is ro
 ## All types (unsorted)
 
 `spartan` (Spartan Biped)  
-A Spartan biped. Use a [variant ID](https://sopitive.github.io/ReachVariantEditor/script/apivariant-string-id.html) to control the armor permutation.
+A Spartan biped. Use a [variant ID](variant-string-id.md) to control the armor permutation.
 
 `elite` (Elite Biped)  
-An Elite biped. Use a [variant ID](https://sopitive.github.io/ReachVariantEditor/script/apivariant-string-id.html) to control the armor permutation.
+An Elite biped. Use a [variant ID](variant-string-id.md) to control the armor permutation.
 
 `monitor` (Monitor Biped)  
 A Monitor biped. It spawns with a default weapon that behaves exactly like a Focus Rifle, but is invisible.
@@ -116,7 +116,7 @@ This value is not used by the engine and will not spawn or match any object. A d
 This value is not used by the engine and will not spawn or match any object. A development leftover from Halo 3: a large cannon capable of firing homing missiles at vehicles.
 
 `warthog` (Warthog)  
-A Warthog. Use a [variant ID](https://sopitive.github.io/ReachVariantEditor/script/apivariant-string-id.html) to select a specific variety of Warthog to spawn.
+A Warthog. Use a [variant ID](variant-string-id.md) to select a specific variety of Warthog to spawn.
 
 `ghost` (Ghost)  
 A single-occupant Covenant vehicle capable of strafing and rapid boosting. It has two mounted plasma cannons.
@@ -185,13 +185,13 @@ A truck with two front seats and a large truck bed. This is the first land vehic
 A Covenant weapon that fires a weak particle beam.
 
 `territory_static`  
-This value is not used by the engine and will not spawn or match any object. A leftover from some point in development before Forge labels were designed and implemented. In Halo 3, a tag with this name was equivalent to a marker with Halo: Reach's `TERR_OBJECT` label.
+A leftover from some point in development before Forge labels were designed and implemented. In Halo 3, a tag with this name was equivalent to a marker with Halo: Reach's `TERR_OBJECT` label. Curiously enough, it's defined on Powerhouse, and it reuses the Flag Stand model.
 
 `ctf_flag_return_area`  
-This value is not used by the engine and will not spawn or match any object. A leftover from some point in development before Forge labels were designed and implemented. In Halo 3, a tag with this name marked where flags needed to be delivered; Halo: Reach's Capture the Flag combines both the flag spawn point and the flag return point into a single `CTF_FLAG_RETURN` label.
+A leftover from some point in development before Forge labels were designed and implemented. In Halo 3, a tag with this name marked where flags needed to be delivered; Halo: Reach's Capture the Flag combines both the flag spawn point and the flag return point into a single `CTF_FLAG_RETURN` label. Curiously enough, this object is defined on Powerhouse, and it reuses the Capture Plate model.
 
 `ctf_flag_spawn_point`  
-This value is not used by the engine and will not spawn or match any object. A leftover from some point in development before Forge labels were designed and implemented. In Halo 3, a tag with this name marked where flags spawned; Halo: Reach's Capture the Flag combines both the flag spawn point and the flag return point into a single `CTF_FLAG_RETURN` label.
+A leftover from some point in development before Forge labels were designed and implemented. In Halo 3, a tag with this name marked where flags spawned; Halo: Reach's Capture the Flag combines both the flag spawn point and the flag return point into a single `CTF_FLAG_RETURN` label. Curiously enough, this object is defined on Powerhouse, and fittingly enough, it reuses the Flag Stand model.
 
 `respawn_zone` (Respawn Zone)  
 A respawn zone marker, of the same variety as those placeable in Forge.
@@ -215,7 +215,7 @@ This value is not used by the engine and will not spawn or match any object. A d
 This value is not used by the engine and will not spawn or match any object. A development leftover. This may be from development work on Invasion that was done before the Forge label system was implemented.
 
 `oddball_ball_spawn_point`  
-This value is not used by the engine and will not spawn or match any object. A leftover from some point in development before Forge labels were designed and implemented. In Halo 3, a tag with this name was equivalent to a marker with Halo: Reach's `ODDBALL_BALL` label.
+A leftover from some point in development before Forge labels were designed and implemented. In Halo 3, a tag with this name was equivalent to a marker with Halo: Reach's `ODDBALL_BALL` label. Curiously enough, this object is defined on Powerhouse, and looks identical to a Capture Plate.
 
 `plasma_launcher` (Plasma Launcher)  
 A Covenant weapon which can lock onto targets and fire up to four armed plasma grenades after charging up. These grenades home in on targets.
@@ -227,7 +227,7 @@ A small human power source, shaped like a rectangular prism, sized 0.25 x 0.25 x
 This value is not used by the engine and will not spawn or match any object. Unknown. This *is not* a Generator Defense generator; those use the internal name "generator_x_large".
 
 `cov_shield_generator`  
-This value is not used by the engine and will not spawn or match any object. Unknown.
+This value is not used by the engine and will not spawn or match any object.
 
 `initial_spawn_point` (Initial Spawn Point)  
 A respawn point that is only used to spawn players in for the first time, at the start of a round.
@@ -419,19 +419,19 @@ A UNSC data core, used as the "capture the flag" objective in Invasion: Boneyard
 Analysis of this object's map tag is inconclusive but suggests that it influences spawning when a shape is set on it.
 
 `teleporter_sender`  
-This value is not used by the engine and will not spawn or match any object. Testing indicates that this does not correspond to the Sender-Node Teleporters placeable in Forge.
+This is a *Halo 3* sender-node teleporter, available as a development leftover and only defined on Boardwalk. Its default shape is a cylinder with radius 0.4, top 1, bottom 0.25. These teleporters spawn on channel Alpha and are interoperable with *Halo: Reach*-style teleporters placed in Forge, but there is no way to change the channel via script.
 
 `teleporter_receiver`  
-This value is not used by the engine and will not spawn or match any object. Testing indicates that this does not correspond to the Receiver-Node Teleporters placeable in Forge.
+This is a *Halo 3* receiver-node teleporter, available as a development leftover and only defined on Boardwalk. Its default shape is a cylinder with radius 0.4, top 1, bottom 0.25. These teleporters spawn on channel Alpha and are interoperable with *Halo: Reach*-style teleporters placed in Forge, but there is no way to change the channel via script.
 
 `teleporter_2way`  
-This value is not used by the engine and will not spawn or match any object. Testing indicates that this does not correspond to the Two-Way-Node Teleporters placeable in Forge.
+This value is not used by the engine and will not spawn or match any object. This would've been similar to `teleporter_sender` and `teleporter_receiver` — there is a leftover *Halo 3* two-way-node teleporter in the game, available on Boardwalk — but Bungie mistyped the name when entering it into the Megalo object type list, so it isn't spawnable.
 
 `data_core_beam`  
 A device machine.
 
 `phantom_overwatch` (Phantom, Overwatch)  
-This value is not used by the engine and will not spawn or match any object. A device machine with the Phantom model, suitable for scripted animation.
+This value is not used by the engine and will not spawn or match any object.
 
 `longsword` (Longsword)  
 A relatively low-detail static model of a Longsword bomber. The tag is defined on Boneyard.
@@ -446,13 +446,13 @@ A non-animated Phantom.
 A non-animated Pelican.
 
 `phantom` (Phantom, Vehicle)  
-A drivable Phantom. Cannot be driven by default in an unmodified map due to seat and/or animation limitations.
+A Phantom. It's meant to be drivable, but only the Plasma Cannons on the side doors are operable by players, even with the "force into vehicle" script action.
 
-`pelican` (Pelican)  
-A pelican device machine suitible for scripted animations. Appears to only be spawnable on Spire.
+`pelican` (Pelican, Device)  
+A device machine with the Pelican model, suitable for scripted animation. It is used on Spire.
 
 `armory_shelf`  
-This value is not used by the engine and will not spawn or match any object.
+This value is not used by the engine and will not spawn or match any object. The object is defined on the "The Package" campaign level.
 
 `covenant_resupply_capsule`  
 This value is not used by the engine and will not spawn or match any object.
@@ -461,7 +461,7 @@ This value is not used by the engine and will not spawn or match any object.
 An unfinished asset available on Boneyard. It is a small, untextured (i.e. flat grey) cylinder with an upward taper, about the diameter of a player model. It has no collision and no apparent function.
 
 `invisible_marker`  
-This value is not used by the engine and will not spawn or match any object.
+Defined on Penance, Powerhouse, Reflection, Sword Base, and Zealot. It resembles a flag stand when viewed in the HREK, but is defined to be invisible outside of Forge.
 
 `respawn_zone_weak` (Respawn Zone, Weak)  
 A respawn zone with a weak influence, of the same variety as those placeable in Forge.
@@ -470,6 +470,7 @@ A respawn zone with a weak influence, of the same variety as those placeable in 
 A respawn zone with a weak negative influence, of the same variety as those placeable in Forge.
 
 `phantom_device` (Phantom, Device)  
+A device machine with the Phantom model, suitable for scripted animation. It is used on Boneyard and Breakpoint.
 
 `resupply_capsule`  
 A drop pod for a single weapon, like those seen in Firefight; as of this writing, the object is only available on Anchor 9. Unfortunately, the pod is sealed, and there doesn't seem to be any way to open it. Its tag data suggests that it opens when it reaches 0% health, implying that Firefight opens it by using scripts to "kill" it; however, attempting to do the same with Megalo scripts produces no result.

@@ -2,7 +2,7 @@
 title: "object.kill"
 section: "Script API reference"
 path: "docs/script/api/object/actions/kill.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/kill.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/kill.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.kill(silent: bool)"

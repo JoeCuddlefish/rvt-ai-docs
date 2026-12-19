@@ -2,7 +2,7 @@
 title: "Metadata"
 section: "Editor: Firefight window"
 path: "docs/editor/main_window_ff/metadata.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window_ff/metadata.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window_ff/metadata.html"
 ---
 
 # Metadata

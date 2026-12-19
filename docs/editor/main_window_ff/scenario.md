@@ -2,7 +2,7 @@
 title: "Firefight Settings"
 section: "Editor: Firefight window"
 path: "docs/editor/main_window_ff/scenario.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window_ff/scenario.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window_ff/scenario.html"
 ---
 
 # Firefight Settings
@@ -34,14 +34,14 @@ Controls whether Spartans lose the match if they lose all generators, or just on
 Generator Spawn Locations  
 Controls which of a map's three generator spawn locations are used, when fewer than three generators are present.
 
-Unknown A  
-Unknown. Possibly unused.
+Force Reach Beta PvP ("Network Test 1")  
+This setting was made available in the Master Chief Collection's mid-July 2023 update. When enabled, it turns on all of the unique features for the Halo: Reach Beta's "Network Test 1" Generator Defense mode: all NPC AI are disabled, so the mode becomes exclusively PvP, and some other changes (e.g. to Health Pack spawning) are made as well.
 
 Unknown B  
 Unknown. Possibly unused.
 
-Unknown C  
-Unknown. Possibly unused. The default value is 10000; it may be a quantity of points.
+Bonus Target  
+Unused. A quantity of points. This value is exposed to the HaloScript code that powers Firefight (`survival_mode_get_bonus_target`), but the script doesn't actually use it.
 
 Unknown D  
 Unknown. Possibly unused.

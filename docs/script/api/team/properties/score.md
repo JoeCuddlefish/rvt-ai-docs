@@ -2,7 +2,7 @@
 title: "team.score"
 section: "Script API reference"
 path: "docs/script/api/team/properties/score.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/team/properties/score.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/team/properties/score.html"
 api_kind: "property"
 owner: "team"
 signature: "<team>.score : number"
@@ -18,6 +18,8 @@ Type: [Number](../../number.md)
 This property provides access to a team's score. Note that a team's score *is not* the total score of its players. Rather, both players and teams are entities that are able to "have points."
 
 Suppose a match has two teams, Red and Blue, and no one (players or teams) has any points. If you set each team's score to 1, and then set a Red Team player's score to 1, then Red Team will be in the lead.
+
+Team scores cannot hold values outside the range \[-32,768, 32,767\].
 
 ## Example
 

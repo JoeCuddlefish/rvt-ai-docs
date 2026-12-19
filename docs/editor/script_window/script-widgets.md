@@ -2,7 +2,7 @@
 title: "Scripted HUD Widgets"
 section: "Editor: script window"
 path: "docs/editor/script_window/script-widgets.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/script_window/script-widgets.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/script_window/script-widgets.html"
 ---
 
 # Scripted HUD Widgets

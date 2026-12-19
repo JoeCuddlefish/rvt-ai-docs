@@ -2,7 +2,7 @@
 title: "team.set_primary_respawn_object"
 section: "Script API reference"
 path: "docs/script/api/team/actions/set_primary_respawn_object.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/team/actions/set_primary_respawn_object.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/team/actions/set_primary_respawn_object.html"
 api_kind: "action"
 owner: "team"
 signature: "<team>.set_primary_respawn_object(respawn: object)"

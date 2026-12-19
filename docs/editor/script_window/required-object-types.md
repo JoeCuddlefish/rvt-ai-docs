@@ -2,7 +2,7 @@
 title: "Required Object Types"
 section: "Editor: script window"
 path: "docs/editor/script_window/required-object-types.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/script_window/required-object-types.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/script_window/required-object-types.html"
 ---
 
 # Required Object Types

@@ -2,7 +2,7 @@
 title: "Metadata Strings"
 section: "Editor: script window"
 path: "docs/editor/script_window/meta-strings.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/script_window/meta-strings.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/script_window/meta-strings.html"
 ---
 
 # Metadata Strings

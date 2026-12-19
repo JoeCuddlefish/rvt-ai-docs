@@ -2,7 +2,7 @@
 title: "team.has_alliance_status"
 section: "Script API reference"
 path: "docs/script/api/team/conditions/has_alliance_status.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/team/conditions/has_alliance_status.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/team/conditions/has_alliance_status.html"
 api_kind: "condition"
 owner: "team"
 signature: "<team>.has_alliance_status(other: team, status) [condition: use in `if`]"

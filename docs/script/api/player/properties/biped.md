@@ -2,7 +2,7 @@
 title: "player.biped"
 section: "Script API reference"
 path: "docs/script/api/player/properties/biped.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/properties/biped.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/properties/biped.html"
 api_kind: "property"
 owner: "player"
 signature: "<player>.biped : object (read-only)"

@@ -2,7 +2,7 @@
 title: "object.set_shape_visibility"
 section: "Script API reference"
 path: "docs/script/api/object/actions/set_shape_visibility.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_shape_visibility.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_shape_visibility.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_shape_visibility(who: player-set)"

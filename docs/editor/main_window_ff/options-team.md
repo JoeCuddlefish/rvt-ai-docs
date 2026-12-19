@@ -2,7 +2,7 @@
 title: "Team Settings"
 section: "Editor: Firefight window"
 path: "docs/editor/main_window_ff/options-team.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window_ff/options-team.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window_ff/options-team.html"
 ---
 
 # Team Settings
@@ -12,9 +12,11 @@ The **team settings** page allows you to edit settings related to team scoring a
 The fields available to edit are as follows:
 
 Team Scoring Method  
-Unknown. This may be related to the oldest Halo games' options to control how a team's score was computed from the scores of its players, but testing is pending. *Halo: Reach* official files seem to use the value 0.
+Control whether a team's score is the sum of its members' scores, or equal to the highest or lowest score among them.
 
 Designator Switch Type  
-This option controls how teams are remapped across rounds, but the meanings of its values are unknown.
+This option controls how teams are remapped across rounds.
 
-After each round in a match, teams will swap places; for example, in offense/defense game variants with two teams, each team will take turns playing the "defense" role.
+After each round in a match, teams will swap places; for example, in offense/defense game variants with two teams, each team will take turns playing the "defense" role. The game engine takes care of this behavior by remapping teams internally: the gametype script always treats "Red Team" (or `team[0]` internally) as Defense, and the game engine just lies about which team *is* "Red Team."
+
+This option, then, determines whether and how that remapping actually occurs.

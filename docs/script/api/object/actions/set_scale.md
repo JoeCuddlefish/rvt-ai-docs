@@ -2,7 +2,7 @@
 title: "object.set_scale"
 section: "Script API reference"
 path: "docs/script/api/object/actions/set_scale.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_scale.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_scale.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_scale(scale: number)"
@@ -26,7 +26,7 @@ This function applies to the object's visuals and to hit detection against bulle
 ## Arguments
 
 [scale](../../number.md)  
-The scale to apply to this object, with the value 100 representing normal (100%) size.
+The scale to apply to this object, with the value 100 representing normal (100%) size. Values must be greater than zero to have any effect.
 
 ## Example
 

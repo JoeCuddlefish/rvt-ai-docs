@@ -2,7 +2,7 @@
 title: "global.object[ n ]"
 section: "Script API reference"
 path: "docs/script/api/ns_global/object.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_global/object.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_global/object.html"
 api_kind: "member"
 owner: "global"
 signature: "global.object[n] : object"

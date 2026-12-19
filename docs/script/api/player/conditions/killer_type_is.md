@@ -2,7 +2,7 @@
 title: "player.killer_type_is"
 section: "Script API reference"
 path: "docs/script/api/player/conditions/killer_type_is.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/conditions/killer_type_is.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/conditions/killer_type_is.html"
 api_kind: "condition"
 owner: "player"
 signature: "<player>.killer_type_is(types) [condition: use in `if`]"

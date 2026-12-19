@@ -2,7 +2,7 @@
 title: "object.set_hidden"
 section: "Script API reference"
 path: "docs/script/api/object/actions/set_hidden.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_hidden.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_hidden.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_hidden(should_hide: bool) -> number"
@@ -41,6 +41,16 @@ Indicates whether the object should be hidden (true) or visible (false).
 
 ``` megalo
 for each object with label "hide" do
-    current_object.set_hidden(true)
+   current_object.set_hidden(true)
 end
 ```
+
+## Notes
+
+- Hiding an object will also hide all of the other objects attached to them. Calling `set_hidden(false)` on the attached objects will not override this and make them visible again, at least while they're still attached.
+
+  The reverse is not true: attaching a hidden object to a non-hidden object will not un-hide the former.
+
+- Objects' "hidden" states are tracked independently. If you attach a hidden object to another, non-hidden object, and then hide and unhide the parent object, the child object remains hidden.
+
+- If an object is hidden because it is attached to an invisible object, such as a Hill Marker, then calling `set_hidden(false)` on the attached object will not override this and reveal the object.

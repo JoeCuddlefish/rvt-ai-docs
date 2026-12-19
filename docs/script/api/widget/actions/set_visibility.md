@@ -2,7 +2,7 @@
 title: "widget.set_visibility"
 section: "Script API reference"
 path: "docs/script/api/widget/actions/set_visibility.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/widget/actions/set_visibility.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/widget/actions/set_visibility.html"
 api_kind: "action"
 owner: "widget"
 signature: "<widget>.set_visibility(who: player, visible: bool)"

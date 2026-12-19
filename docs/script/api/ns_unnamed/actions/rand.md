@@ -2,7 +2,7 @@
 title: "rand"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/actions/rand.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/rand.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/rand.html"
 api_kind: "action"
 owner: "unnamed"
 signature: "rand(cap: number) -> number"

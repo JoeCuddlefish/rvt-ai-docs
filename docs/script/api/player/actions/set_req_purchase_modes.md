@@ -2,7 +2,7 @@
 title: "player.set_req_purchase_modes"
 section: "Script API reference"
 path: "docs/script/api/player/actions/set_req_purchase_modes.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set_req_purchase_modes.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_req_purchase_modes.html"
 api_kind: "action"
 owner: "player"
 signature: "<player>.set_req_purchase_modes(modes, enable: number)"
@@ -39,14 +39,18 @@ Unknown.
 dead_equipment  
 Unknown.
 
+[enable](../../number.md)  
+A value controlling whether to enable or disable these purchases.
+
 ## Example
 
 ``` megalo
 for each player do
-   current_player.set_req_purchase_modes(alive_weapons | alive_equipment | alive_vehicles | dead_weapons | dead_equipment)
+   current_player.set_req_purchase_modes(alive_weapons | alive_equipment | alive_vehicles | dead_weapons | dead_equipment, 1)
 end
 ```
 
 ## See also
 
-- [player.increment_req_money_by](increment_req_money_by.md)
+- [player.money](../properties/money.md)
+- [player.set_requisition_palette](set_requisition_palette.md)

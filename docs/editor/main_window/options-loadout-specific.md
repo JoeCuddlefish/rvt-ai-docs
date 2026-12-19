@@ -2,7 +2,7 @@
 title: "Loadout Tier"
 section: "Editor: main window"
 path: "docs/editor/main_window/options-loadout-specific.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window/options-loadout-specific.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window/options-loadout-specific.html"
 ---
 
 # Loadout Tier

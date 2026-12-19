@@ -2,7 +2,7 @@
 title: "no_player"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/no_player.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/no_player.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/no_player.html"
 api_kind: "member"
 owner: "unnamed"
 signature: "no_player : object"

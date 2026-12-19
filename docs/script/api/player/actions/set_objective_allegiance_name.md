@@ -1,8 +1,8 @@
 ---
-title: "player.set_round_card_text"
+title: "player.set_objective_allegiance_name"
 section: "Script API reference"
-path: "docs/script/api/player/actions/set_round_card_text.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set_round_card_text.html"
+path: "docs/script/api/player/actions/set_objective_allegiance_name.md"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_objective_allegiance_name.html"
 api_kind: "action"
 owner: "player"
 signature: "<player>.set_objective_allegiance_name(text: format-string)"
@@ -10,7 +10,7 @@ aliases: ["set_round_card_text"]
 used_in_gametypes: ["assault", "ctf_tu", "invasion", "invasion_breakpoint", "speedflag", "territories"]
 ---
 
-# player.set_round_card_text
+# player.set_objective_allegiance_name
 
 **Signature:** `<player>.set_objective_allegiance_name(text: format-string)`  
 **Kind:** action on `player`
@@ -20,12 +20,16 @@ used_in_gametypes: ["assault", "ctf_tu", "invasion", "invasion_breakpoint", "spe
 
 **Used in commented gametypes:** [Assault](../../../../../examples/gametypes/assault.txt), [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Speedflag](../../../../../examples/gametypes/speedflag.txt), [Territories](../../../../../examples/gametypes/territories.txt)
 
-This function sets the text of the caption below the round card's icon. If the text passed in differs from that used in the previous frame, then this function will also trigger display of the round card.
+a.k.a. player.set_round_card_text
+
+Typically, at the start of a round in most game modes, the player sees a small informational popup with a brief blurb describing their objective; this is unofficially called the "round card." The round card can also display an icon and name, usually used if the player is allied with some in-game faction; this function changes that name.
+
+If the text passed in differs from that used in the previous frame, then this function will also trigger display of the round card.
 
 ## Arguments
 
 [text](../../format-string.md)  
-A string literal or an integer constant denoting a string index, optionally followed by up to two variables passed as additional arguments, which will be substituted into the string when it is displayed.
+The icon caption text to display. This is a [persistent](../../format-string.md#persistent) format string.
 
 ## Example
 
@@ -47,7 +51,11 @@ for each player do
 end
 ```
 
+## Notes
+
+- The alternate name for this function, `set_round_card_text`, originates from the oldest versions of ReachVariantTool. It is unintuitive and considered deprecated.
+
 ## See also
 
-- [player.set_round_card_icon](set_round_card_icon.md)
-- [player.set_round_card_title](set_round_card_title.md)
+- [player.set_objective_allegiance_icon](set_objective_allegiance_icon.md)
+- [player.set_objective_text](set_objective_text.md)

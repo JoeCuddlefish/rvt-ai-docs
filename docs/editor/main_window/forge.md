@@ -2,7 +2,7 @@
 title: "Forge Settings"
 section: "Editor: main window"
 path: "docs/editor/main_window/forge.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window/forge.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window/forge.html"
 ---
 
 # Forge Settings

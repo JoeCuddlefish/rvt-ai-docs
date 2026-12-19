@@ -2,7 +2,7 @@
 title: "no_team"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/no_team.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/no_team.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/no_team.html"
 api_kind: "member"
 owner: "unnamed"
 signature: "no_team : object"

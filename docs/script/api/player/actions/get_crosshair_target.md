@@ -2,7 +2,7 @@
 title: "player.get_crosshair_target"
 section: "Script API reference"
 path: "docs/script/api/player/actions/get_crosshair_target.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/get_crosshair_target.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/get_crosshair_target.html"
 api_kind: "action"
 owner: "player"
 signature: "<player>.get_crosshair_target() -> object"

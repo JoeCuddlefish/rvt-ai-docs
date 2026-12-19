@@ -2,7 +2,7 @@
 title: "Respawn Settings"
 section: "Editor: Firefight window"
 path: "docs/editor/main_window_ff/options-respawn.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window_ff/options-respawn.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window_ff/options-respawn.html"
 ---
 
 # Respawn Settings

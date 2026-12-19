@@ -2,7 +2,7 @@
 title: "Bonus Wave Settings"
 section: "Editor: Firefight window"
 path: "docs/editor/main_window_ff/bonus-wave.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window_ff/bonus-wave.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window_ff/bonus-wave.html"
 ---
 
 # Bonus Wave Settings

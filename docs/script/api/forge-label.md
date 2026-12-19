@@ -2,7 +2,7 @@
 title: "Forge Label"
 section: "Script API reference"
 path: "docs/script/api/forge-label.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/forge-label.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/forge-label.html"
 api_kind: "type"
 name: "forge-label"
 ---

@@ -2,7 +2,7 @@
 title: "Coordinates"
 section: "Concepts"
 path: "docs/concepts/coordinates.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/concepts/coordinates.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/concepts/coordinates.html"
 ---
 
 # Coordinates

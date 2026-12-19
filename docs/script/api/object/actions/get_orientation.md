@@ -2,7 +2,7 @@
 title: "object.get_orientation"
 section: "Script API reference"
 path: "docs/script/api/object/actions/get_orientation.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/get_orientation.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/get_orientation.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.get_orientation() -> number"

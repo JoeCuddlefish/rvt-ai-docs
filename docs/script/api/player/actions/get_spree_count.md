@@ -2,7 +2,7 @@
 title: "player.get_spree_count"
 section: "Script API reference"
 path: "docs/script/api/player/actions/get_spree_count.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/get_spree_count.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/get_spree_count.html"
 api_kind: "action"
 owner: "player"
 signature: "<player>.get_spree_count() -> number"

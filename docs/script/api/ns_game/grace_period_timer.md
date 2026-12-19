@@ -2,7 +2,7 @@
 title: "game.grace_period_timer"
 section: "Script API reference"
 path: "docs/script/api/ns_game/grace_period_timer.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/grace_period_timer.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/grace_period_timer.html"
 api_kind: "member"
 owner: "game"
 signature: "game.grace_period_timer : timer"
@@ -64,4 +64,4 @@ end
 
 ## See also
 
-- [game.grace_period_time](grace_period_time.md)
+- [game.grace_period](grace_period.md)

@@ -2,7 +2,7 @@
 title: "object.set_shape"
 section: "Script API reference"
 path: "docs/script/api/object/actions/set_shape.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_shape.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_shape.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_shape(type, dimensions...: number)"
@@ -20,6 +20,8 @@ used_in_gametypes: ["assault", "ctf_tu", "freeze_tag", "headhunter", "invasion",
 - `dimensions...` (number)
 
 **Used in commented gametypes:** [Assault](../../../../../examples/gametypes/assault.txt), [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Headhunter](../../../../../examples/gametypes/headhunter.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Oddball](../../../../../examples/gametypes/oddball.txt), [Race](../../../../../examples/gametypes/race.txt), [Rally](../../../../../examples/gametypes/rally.txt), [Rocket Hog Race](../../../../../examples/gametypes/rocket_hog_race.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Speedflag](../../../../../examples/gametypes/speedflag.txt), [Speedpile](../../../../../examples/gametypes/speedpile.txt), [Stockpile](../../../../../examples/gametypes/stockpile.txt)
+
+a.k.a. object.set_boundary
 
 This function allows you to change an object's shape boundary. Shape boundaries can be set in Forge and changed at run-time by a gametype script. Scripts can make boundaries visible to some or all players, and test whether objects or players are inside of the boundaries.
 
@@ -41,7 +43,7 @@ box
 The object will have a shape with four dimensions: a width, length, top, and bottom.
 
 [dimensions...](../../number.md)  
-Zero or more dimensions for the shape, as appropriate for the given type. A value of 10 represents one Forge unit.
+Zero or more dimensions for the shape, as appropriate for the given type. A value of 10 represents one Forge unit. All dimensions are validated by the game engine: negative numbers are forced to zero, and values are capped to a maximum of 2000 (or 200 Forge units).
 
 ## Example
 
@@ -59,6 +61,10 @@ for each object with label "use_box" do
    current_object.set_shape(box, 10, 10, 10, 10)
 end
 ```
+
+## Notes
+
+- If the context object doesn't exist, then this function does nothing. It's safe to call this function without checking whether the object variable you're using is `no_object`.
 
 ## See also
 

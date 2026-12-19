@@ -2,7 +2,7 @@
 title: "Timer"
 section: "Script API reference"
 path: "docs/script/api/timer.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/timer.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/timer.html"
 api_kind: "type"
 name: "timer"
 ---

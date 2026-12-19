@@ -2,7 +2,7 @@
 title: "game.loadout_cam_time"
 section: "Script API reference"
 path: "docs/script/api/ns_game/loadout_cam_time.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/loadout_cam_time.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/loadout_cam_time.html"
 api_kind: "member"
 owner: "game"
 signature: "game.loadout_cam_time : number (read-only)"

@@ -2,7 +2,7 @@
 title: "Team Configuration"
 section: "Editor: Firefight window"
 path: "docs/editor/main_window_ff/options-team-specific.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window_ff/options-team-specific.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window_ff/options-team-specific.html"
 ---
 
 # Team Configuration
@@ -33,8 +33,6 @@ Fireteam Count
 Determines the number of "fireteams" on this team.
 
 Initial Designator  
-Determines how this team definition is mapped to the list of teams in-game. Valid designators range from 1 to 8. The values chosen for all enabled teams should not leave any gaps.
-
 After each round in a match, teams will swap places; for example, in offense/defense game variants with two teams, each team will take turns playing the "defense" role. The game engine takes care of this behavior by remapping teams internally: the gametype script always treats "Red Team" (or `team[0]` internally) as Defense, and the game engine just lies about which team *is* "Red Team."
 
-This option, then, determines a team's initial identity. Which team is "Red Team," or `team[0]`, or "1," in the first round?
+This option, then, determines a team's initial identity. "Which team is 'Red Team,' or `team[0]`, in the first round?"

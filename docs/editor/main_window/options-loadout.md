@@ -2,7 +2,7 @@
 title: "Loadout Settings"
 section: "Editor: main window"
 path: "docs/editor/main_window/options-loadout.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window/options-loadout.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window/options-loadout.html"
 ---
 
 # Loadout Settings

@@ -2,7 +2,7 @@
 title: "game.play_sound_for"
 section: "Script API reference"
 path: "docs/script/api/ns_game/actions/play_sound_for.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/actions/play_sound_for.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/actions/play_sound_for.html"
 api_kind: "action"
 owner: "game"
 signature: "game.play_sound_for(who, sound: sound, immediate: bool)"

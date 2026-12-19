@@ -2,7 +2,7 @@
 title: "object.is_out_of_bounds"
 section: "Script API reference"
 path: "docs/script/api/object/conditions/is_out_of_bounds.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/conditions/is_out_of_bounds.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/conditions/is_out_of_bounds.html"
 api_kind: "condition"
 owner: "object"
 signature: "<object>.is_out_of_bounds() [condition: use in `if`]"
@@ -30,3 +30,7 @@ for each object do
    end
 end
 ```
+
+## Notes
+
+- If the context object does not exist, then this condition returns false.

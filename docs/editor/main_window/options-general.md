@@ -2,7 +2,7 @@
 title: "General Settings"
 section: "Editor: main window"
 path: "docs/editor/main_window/options-general.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window/options-general.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window/options-general.html"
 ---
 
 # General Settings
@@ -22,6 +22,9 @@ A non-functional leftover from *Halo 2*. In the past, this option let you contro
 
 Teams Enabled  
 Controls whether teams are enabled.
+
+Fireteams Enabled  
+Controls whether teams are divided into fireteams. When fireteams are enabled, Bro Spawning will only allow players to spawn on top of a fireteam member; otherwise, Bro Spawning will allow players to spawn on any teammate.
 
 Player Species  
 Determines whether players play as Spartans or Elites. The available values are:

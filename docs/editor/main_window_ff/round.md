@@ -2,7 +2,7 @@
 title: "Round Settings"
 section: "Editor: Firefight window"
 path: "docs/editor/main_window_ff/round.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window_ff/round.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window_ff/round.html"
 ---
 
 # Round Settings
@@ -13,8 +13,14 @@ The **round settings** page allows you to control which skulls are enabled durin
 
 Skulls are special gameplay modifiers that can be switched on and off. A Firefight round can use any of the game's original Campaign skulls, as well as any or all of three [custom skulls](custom-skull.md) with user-configurable effects.
 
+Assassin  
+An unused skull that has no name or description in-game, and no readily apparent effect.
+
 Black Eye  
 Players can only recharge their shields by meleeing and assassinating enemies.
+
+Blind  
+Players have no HUD or first-person view model.
 
 Catch  
 Enemies throw grenades twice as often, and drop two grenades when killed.
@@ -172,7 +178,7 @@ Jackal Snipers
 Squads of Jackals with Needle Rifles and Focus Rifles, but no shields.
 
 None  
-An empty squad. This effectively means that [the wave will be skipped](https://sopitive.github.io/ReachVariantEditor/editor/main_window_ff/concepts/firefight.html#match-flow-details).
+An empty squad. This effectively means that [the wave will be skipped](../../concepts/firefight.md#match-flow-details).
 
 Skirmishers  
 Squads of Skirmishers.

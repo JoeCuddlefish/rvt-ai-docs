@@ -2,7 +2,7 @@
 title: "neutral_team"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/neutral_team.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/neutral_team.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/neutral_team.html"
 api_kind: "member"
 owner: "unnamed"
 signature: "neutral_team : team (read-only)"
@@ -25,7 +25,6 @@ This value is read-only.
 ## See also
 
 - [current_team](current_team.md)
-- [hud_player_team](hud_player_team.md)
-- [hud_target_object_team](hud_target_object_team.md)
-- [hud_target_player_team](hud_target_player_team.md)
+- [local_team](local_team.md)
+- [target_team](target_team.md)
 - [team](team.md)

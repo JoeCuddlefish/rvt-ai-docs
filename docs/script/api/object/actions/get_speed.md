@@ -2,7 +2,7 @@
 title: "object.get_speed"
 section: "Script API reference"
 path: "docs/script/api/object/actions/get_speed.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/get_speed.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/get_speed.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.get_speed() -> number"

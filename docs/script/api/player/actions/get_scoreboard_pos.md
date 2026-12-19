@@ -2,7 +2,7 @@
 title: "player.get_scoreboard_pos"
 section: "Script API reference"
 path: "docs/script/api/player/actions/get_scoreboard_pos.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/get_scoreboard_pos.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/get_scoreboard_pos.html"
 api_kind: "action"
 owner: "player"
 signature: "<player>.get_scoreboard_pos() -> number"

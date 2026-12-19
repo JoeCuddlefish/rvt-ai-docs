@@ -2,7 +2,7 @@
 title: "timer.set_rate"
 section: "Script API reference"
 path: "docs/script/api/timer/actions/set_rate.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/timer/actions/set_rate.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/timer/actions/set_rate.html"
 api_kind: "action"
 owner: "timer"
 signature: "<timer>.set_rate(rate)"
@@ -49,8 +49,8 @@ The rate and direction at which the timer should advance. Positive values will m
 -- start of a round, by "sending an incident" a few seconds after 
 -- script processing begins.
 --
-alias announced_start = player.number[0]
-alias announced_timer = player.timer[0]
+alias announced_start = allocate player.number
+alias announced_timer = allocate player.timer
 declare player.announced_timer = 5
 --
 for each player do

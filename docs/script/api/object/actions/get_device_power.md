@@ -2,7 +2,7 @@
 title: "object.get_device_power"
 section: "Script API reference"
 path: "docs/script/api/object/actions/get_device_power.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/get_device_power.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/get_device_power.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.get_device_power() -> number"

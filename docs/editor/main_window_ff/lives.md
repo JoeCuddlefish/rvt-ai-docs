@@ -2,7 +2,7 @@
 title: "Player Lives"
 section: "Editor: Firefight window"
 path: "docs/editor/main_window_ff/lives.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window_ff/lives.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window_ff/lives.html"
 ---
 
 # Player Lives

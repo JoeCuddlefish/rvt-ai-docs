@@ -2,7 +2,7 @@
 title: "send_incident"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/actions/send_incident__int.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/send_incident__int.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/send_incident__int.html"
 api_kind: "action"
 owner: "unnamed"
 signature: "send_incident(None: incident, cause, target, detail: number)"

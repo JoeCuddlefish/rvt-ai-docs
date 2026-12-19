@@ -2,7 +2,7 @@
 title: "debug_print"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/actions/debug_print.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_print.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_print.html"
 api_kind: "action"
 owner: "unnamed"
 signature: "debug_print(text: format-string)"
@@ -21,7 +21,7 @@ A non-functional debugging tool. In Halo: Reach's debug builds, this probably wr
 ## Arguments
 
 [text](../../format-string.md)  
-The text to print.
+The text to print. This is a [non-persistent](../../format-string.md#persistent) format string.
 
 ## Example
 

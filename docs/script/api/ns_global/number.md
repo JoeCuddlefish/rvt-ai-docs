@@ -2,7 +2,7 @@
 title: "global.number[ n ]"
 section: "Script API reference"
 path: "docs/script/api/ns_global/number.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_global/number.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_global/number.html"
 api_kind: "member"
 owner: "global"
 signature: "global.number[n] : number"

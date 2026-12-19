@@ -2,7 +2,7 @@
 title: "object.set_garbage_collection_disabled"
 section: "Script API reference"
 path: "docs/script/api/object/actions/set_garbage_collection_disabled.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_garbage_collection_disabled.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_garbage_collection_disabled.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_garbage_collection_disabled(disable: number)"
@@ -34,7 +34,7 @@ declare object.expire_timer = 60
 -- pretend this is a Forge label with no name, targeted to Rocket Launchers:
 alias all_rockets  = 1
 
--- Let's say we want to prevent dropped Rocket Launchers from 
+-- Let's say we want to prevent dropped Rocket Launchers from
 -- despawning for a full minute.
 
 for each object with label all_rockets do

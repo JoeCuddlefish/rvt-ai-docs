@@ -2,7 +2,7 @@
 title: "game.respawn_traits_time"
 section: "Script API reference"
 path: "docs/script/api/ns_game/respawn_traits_time.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/respawn_traits_time.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/respawn_traits_time.html"
 api_kind: "member"
 owner: "game"
 signature: "game.respawn_traits_time : number (read-only)"

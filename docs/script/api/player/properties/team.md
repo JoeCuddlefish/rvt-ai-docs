@@ -2,7 +2,7 @@
 title: "player.team"
 section: "Script API reference"
 path: "docs/script/api/player/properties/team.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/properties/team.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/properties/team.html"
 api_kind: "property"
 owner: "player"
 signature: "<player>.team : team"

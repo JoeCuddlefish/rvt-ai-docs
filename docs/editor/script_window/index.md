@@ -2,7 +2,7 @@
 title: "Script Editor"
 section: "Editor: script window"
 path: "docs/editor/script_window/index.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/script_window/index.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/script_window/index.html"
 ---
 
 # Script Editor

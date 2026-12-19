@@ -2,7 +2,7 @@
 title: "game.current_round"
 section: "Script API reference"
 path: "docs/script/api/ns_game/current_round.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/current_round.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/current_round.html"
 api_kind: "member"
 owner: "game"
 signature: "game.current_round : number"

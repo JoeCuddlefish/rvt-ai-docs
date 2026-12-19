@@ -2,7 +2,7 @@
 title: "game"
 section: "Script API reference"
 path: "docs/script/api/ns_game.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game.html"
 api_kind: "namespace"
 name: "game"
 ---
@@ -34,7 +34,7 @@ Whether fireteams are enabled.
 [friendly_fire](ns_game/friendly_fire.md)  
 Whether Friendly Fire is enabled.
 
-[grace_period_time](ns_game/grace_period_time.md)  
+[grace_period](ns_game/grace_period.md)  
 The amount of Grace Period time.
 
 [grace_period_timer](ns_game/grace_period_timer.md)  

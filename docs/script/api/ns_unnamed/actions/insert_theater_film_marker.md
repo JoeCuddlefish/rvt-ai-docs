@@ -2,7 +2,7 @@
 title: "insert_theater_film_marker"
 section: "Script API reference"
 path: "docs/script/api/ns_unnamed/actions/insert_theater_film_marker.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/insert_theater_film_marker.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/insert_theater_film_marker.html"
 api_kind: "action"
 owner: "unnamed"
 signature: "insert_theater_film_marker(offset: number, label: format-string)"
@@ -18,12 +18,14 @@ aliases: ["saved_film_insert_marker"]
 - `offset` (number)
 - `label` (format-string)
 
+a.k.a. saved_film_insert_marker
+
 Unknown.
 
 ## Arguments
 
-[number](../../number.md)  
+[offset](../../number.md)  
 Unknown.
 
-[text](../../format-string.md)  
-Unknown.
+[label](../../format-string.md)  
+The exact purpose of this argument is unknown. It is a [non-persistent](../../format-string.md#persistent) format string.

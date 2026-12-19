@@ -2,7 +2,7 @@
 title: "Engine Icon"
 section: "Script API reference"
 path: "docs/script/api/engine-icon.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/engine-icon.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/engine-icon.html"
 api_kind: "type"
 name: "engine-icon"
 ---

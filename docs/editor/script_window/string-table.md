@@ -2,7 +2,7 @@
 title: "All Other Strings"
 section: "Editor: script window"
 path: "docs/editor/script_window/string-table.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/script_window/string-table.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/script_window/string-table.html"
 ---
 
 # All Other Strings

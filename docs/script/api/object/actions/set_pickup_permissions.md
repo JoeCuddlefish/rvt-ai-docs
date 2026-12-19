@@ -2,7 +2,7 @@
 title: "object.set_pickup_permissions"
 section: "Script API reference"
 path: "docs/script/api/object/actions/set_pickup_permissions.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_pickup_permissions.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_pickup_permissions.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_pickup_permissions(who: player-set)"
@@ -48,7 +48,7 @@ end
 ## See also
 
 - [object.add_weapon](add_weapon.md)
+- [object.get_carrier](get_carrier.md)
 - [object.remove_weapon](remove_weapon.md)
 - [object.set_weapon_pickup_priority](set_weapon_pickup_priority.md)
-- [object.try_get_carrier](try_get_carrier.md)
-- [player.try_get_weapon](../../player/actions/try_get_weapon.md)
+- [player.get_weapon](../../player/actions/get_weapon.md)

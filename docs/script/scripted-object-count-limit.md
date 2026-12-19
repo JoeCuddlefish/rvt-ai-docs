@@ -2,14 +2,14 @@
 title: "Scripted object count limit"
 section: "Scripting language"
 path: "docs/script/scripted-object-count-limit.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/scripted-object-count-limit.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/scripted-object-count-limit.html"
 ---
 
 # Scripted object count limit
 
 Objects are capable of having variables attached to them — numbers, timers, and references to teams, players, and other objects. However, the game needs someplace to actually store the values of these variables.
 
-In practice, the game only makes enough room for 512 objects' worth of scripted object data (256 on Xbox 360). This data includes nested variables, but also includes a variety of properties and options that can be set on objects via scripts. If there already exist 512 objects (256 on Xbox 360) with scripted object data, any attempt to set any of this data on a 512th object (257th on Xbox 360) will silently fail.
+In practice, the game only makes enough room for 512 objects' worth of scripted object data (256 on Xbox 360). This data includes nested variables, but also includes a variety of properties and options that can be set on objects via scripts. If there already exist 512 objects (256 on Xbox 360) with scripted object data, any attempt to set any of this data on a 513th object (257th on Xbox 360) will silently fail.
 
 The following operations may create scripted object data for an object, depending on what objects they're called on. This list is based on reverse-engineering of the game executable, and should be considered best-effort, not definitive.
 

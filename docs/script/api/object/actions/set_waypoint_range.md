@@ -2,7 +2,7 @@
 title: "object.set_waypoint_range"
 section: "Script API reference"
 path: "docs/script/api/object/actions/set_waypoint_range.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_range.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_range.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_waypoint_range(min: number, max: number)"
@@ -25,10 +25,10 @@ Change the distances at which waypoints are visible.
 ## Arguments
 
 [min](../../number.md)  
-A number between -1 and 100, inclusive. A value of 1 represents one Forge unit. The player will not be able to see the waypoint unless they are further away than this distance.
+The minimum distance at which the player is able to see the waypoint: they cannot see it if they get any closer. Positive values are limited to 100. All values below zero are treated as a sentinel value.
 
 [max](../../number.md)  
-A number between -1 and 100, inclusive. A value of 1 represents one Forge unit. The player will not be able to see the waypoint unless they are closer than this distance.
+The maximum distance at which the player is able to see the waypoint: they cannot see it if they're any further away. Positive values are limited to 100. All values below zero are treated as a sentinel value.
 
 ## Example
 
@@ -39,6 +39,8 @@ end
 ```
 
 ## Notes
+
+- If the context object doesn't exist, then this function does nothing. It's safe to call this function without checking whether the object variable you're using is `no_object`.
 
 - Most Megalo functions that work with distances use a value of 1 to represent *one tenth* of a Forge unit. However, this function uses a value of 1 to represent *one entire* Forge unit. Be mindful of the difference when using this function together with the others.
 

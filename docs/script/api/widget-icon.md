@@ -2,7 +2,7 @@
 title: "HUD Widget Icon"
 section: "Script API reference"
 path: "docs/script/api/widget-icon.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/widget-icon.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/widget-icon.html"
 api_kind: "type"
 name: "widget-icon"
 ---
@@ -75,10 +75,10 @@ swirl
 A swirl icon — the same icon used for what is called "Insane" in legacy Reach and "Action Sack" in MCC.
 
 bunker  
-...
+A drawing of a small pillbox bunker, with stylized zoom lines around it.
 
 health_pack  
-...
+A small plus-sign inscribed in a hexagon.
 
 castle_defense  
 A filled-in shield shape, with the silhouette of a castle tower cut out of the middle.
@@ -87,7 +87,7 @@ return
 An arrow pointing bottom-left. The tail of the arrow bends to the left and then around the arrow, forming a box which encloses the arrow.
 
 shapes  
-Infinity symbol. The same icon for the pregame gametype.
+Line art of 3D geometric shapes.
 
 cartographer  
 The insignia for the Silent Cartographer.
@@ -105,10 +105,10 @@ attack
 A rounded diamond shape, inside of which is a downward-pointing arrow. Beneath the arrow, between it and the diamond, is a bent line following the diamond's shape.
 
 defend  
-...
+A shield with a diagonal crossbar, all wrapped in a circle.
 
 ordnance  
-...
+Line-art of a 3D cube, wrapped in a broader outline.
 
 circle  
 A downward-pointing triangle outline with a small circle drawn inside.
@@ -117,16 +117,13 @@ recon
 A rounded rectangle, with a targeting reticle drawn inside: four corners of a non-rounded rectangle, and a plus symbol at the center.
 
 recover  
-...
+An upward-pointing triangle. Inside of this is an arrow pointing top-left; the "tail" of the arrow bends to form a circle wrapping around the arrow.
 
 ammo  
-...
+Three bullets lined up horizontally in a row, inside a square.
 
 skull  
 A skull icon, of the variety seen in Campaign and Firefight.
 
 forge  
 The icon for Forge: a hammer (more like a gavel, actually) slamming down onto an anvil, emitting stylized sparks.
-
-unnamed  
-Line art of 3D geometric shapes.

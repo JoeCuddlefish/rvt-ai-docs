@@ -2,7 +2,7 @@
 title: "object.health"
 section: "Script API reference"
 path: "docs/script/api/object/accessors/health.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/accessors/health.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/accessors/health.html"
 api_kind: "accessor"
 owner: "object"
 signature: "<object>.health : number"
@@ -23,10 +23,10 @@ This accessor supports read and write access.
 
 ``` megalo
 for each player do
-   global.number[0] = current_player.biped.health
-   if global.number[0] <= 50 then
-      current_player.biped.health *= 2
-   end
+global.number[0] = current_player.biped.health
+if global.number[0] <= 50 then
+current_player.biped.health *= 2
+end
 end
 ```
 

@@ -2,7 +2,7 @@
 title: "timer.is_zero"
 section: "Script API reference"
 path: "docs/script/api/timer/conditions/is_zero.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/timer/conditions/is_zero.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/timer/conditions/is_zero.html"
 api_kind: "condition"
 owner: "timer"
 signature: "<timer>.is_zero() [condition: use in `if`]"

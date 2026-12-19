@@ -2,7 +2,7 @@
 title: "For-loops"
 section: "Scripting language"
 path: "docs/script/for.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/for.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/for.html"
 ---
 
 # For-loops

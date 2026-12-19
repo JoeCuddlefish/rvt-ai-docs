@@ -2,7 +2,7 @@
 title: "game.round_time_limit"
 section: "Script API reference"
 path: "docs/script/api/ns_game/round_time_limit.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/round_time_limit.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/round_time_limit.html"
 api_kind: "member"
 owner: "game"
 signature: "game.round_time_limit : number (read-only)"
@@ -32,8 +32,8 @@ end
 
 ## Notes
 
-- The round does not automatically end when the round time limit is reached. Refer to the [round_timer](https://sopitive.github.io/ReachVariantEditor/script/api/unnamed/members/round_timer.html) documentation for more information.
+- The round does not automatically end when the round time limit is reached. Refer to the [round_timer](round_timer.md) documentation for more information.
 
 ## See also
 
-- [game.grace_period_time](grace_period_time.md)
+- [game.grace_period](grace_period.md)

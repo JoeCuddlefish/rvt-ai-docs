@@ -2,7 +2,7 @@
 title: "game.respawn_growth"
 section: "Script API reference"
 path: "docs/script/api/ns_game/respawn_growth.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/respawn_growth.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/respawn_growth.html"
 api_kind: "member"
 owner: "game"
 signature: "game.respawn_growth : number (read-only)"

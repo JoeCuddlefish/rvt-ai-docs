@@ -2,7 +2,7 @@
 title: "temporaries.player[ n ]"
 section: "Script API reference"
 path: "docs/script/api/ns_temporaries/player.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_temporaries/player.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_temporaries/player.html"
 api_kind: "member"
 owner: "temporaries"
 signature: "temporaries.player[n] : player"

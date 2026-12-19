@@ -2,7 +2,7 @@
 title: "object.set_waypoint_visibility"
 section: "Script API reference"
 path: "docs/script/api/object/actions/set_waypoint_visibility.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_visibility.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_visibility.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_waypoint_visibility(who: player-set)"
@@ -30,11 +30,13 @@ A group of players.
 
 ``` megalo
 for each object with label "race_flag" do
-   current_object.set_waypoint_visibility(everyone)
+current_object.set_waypoint_visibility(everyone)
 end
 ```
 
 ## Notes
+
+- If the context object doesn't exist, then this function does nothing. It's safe to call this function without checking whether the object variable you're using is `no_object`.
 
 - Testing suggests that weapons cannot show waypoints if they are being carried by bipeds.
 

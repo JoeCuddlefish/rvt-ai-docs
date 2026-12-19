@@ -2,7 +2,7 @@
 title: "Bipeds and items"
 section: "Concepts"
 path: "docs/concepts/bipeds-and-items.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/concepts/bipeds-and-items.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/concepts/bipeds-and-items.html"
 ---
 
 # Bipeds and items

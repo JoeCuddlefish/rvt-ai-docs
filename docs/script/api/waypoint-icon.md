@@ -2,7 +2,7 @@
 title: "Waypoint Icon"
 section: "Script API reference"
 path: "docs/script/api/waypoint-icon.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/waypoint-icon.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/waypoint-icon.html"
 api_kind: "type"
 name: "waypoint-icon"
 ---
@@ -81,16 +81,19 @@ supply_air_drop
 A small box suspended from a parachute.
 
 supply_ammo  
-Three bullets lined up horizontally in a row.
+Three bullets lined up horizontally in a row, inside a square.
 
 arrow  
 An arrow pointing top-left. The "tail" of the arrow bends to form a circle wrapping around the arrow.
 
 defend  
-An icon indicating that a location should be defended.
+An icon indicating that a location should be defended: the outline of a shield, with a diagonal line crossing its interior.
 
 ordnance  
-An icon indicating that a power weapon or vehicle is available.
+An icon indicating that a location should be attacked or acquired: a downward-pointing arrow and, beneath it, a downward chevron that it points into.
+
+attack  
+Compiles to the same icon as `ordnance`.
 
 inward  
 Inward-pointing triangular arrows, not unlike those displayed and animated when a player is waiting to respawn on you during co-op spawning.

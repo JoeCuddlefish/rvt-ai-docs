@@ -2,7 +2,7 @@
 title: "Inline blocks"
 section: "Scripting language"
 path: "docs/script/inline.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/inline.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/inline.html"
 ---
 
 # Inline blocks
@@ -35,12 +35,11 @@ What this new feature does is take some of the data that triggers normally conta
 
 In order to inline a block in ReachVariantTool, prefix it with an inline specifier:
 
-                
-    inline: do
-       -- ...
-    end
-                
-            
+``` megalo
+inline: do
+   -- ...
+end
+```
 
 You can only inline `do`, `if`, `altif`, and `alt` blocks, and you cannot inline a block that is an [event handler](events.md). This is because `for` blocks and event handler blocks require extra information that's only stored in real triggers, not inlined ones.
 

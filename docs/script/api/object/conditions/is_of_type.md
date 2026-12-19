@@ -2,7 +2,7 @@
 title: "object.is_of_type"
 section: "Script API reference"
 path: "docs/script/api/object/conditions/is_of_type.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/conditions/is_of_type.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/conditions/is_of_type.html"
 api_kind: "condition"
 owner: "object"
 signature: "<object>.is_of_type(type: object-type) [condition: use in `if`]"
@@ -44,5 +44,7 @@ end
 ```
 
 ## Notes
+
+- If the context object does not exist, then this condition returns false.
 
 - Holograms do not test as being of type `spartan` or `elite`.

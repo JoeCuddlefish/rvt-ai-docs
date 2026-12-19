@@ -2,7 +2,7 @@
 title: "Events"
 section: "Scripting language"
 path: "docs/script/events.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/events.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/events.html"
 ---
 
 # Events

@@ -2,7 +2,7 @@
 title: "object.set_waypoint_priority"
 section: "Script API reference"
 path: "docs/script/api/object/actions/set_waypoint_priority.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_priority.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_priority.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_waypoint_priority(priority)"
@@ -45,6 +45,10 @@ for each object with label 2 do -- let's pretend this is all landmines
    current_object.set_waypoint_priority(low)
 end
 ```
+
+## Notes
+
+- If the context object doesn't exist, then this function does nothing. It's safe to call this function without checking whether the object variable you're using is `no_object`.
 
 ## See also
 

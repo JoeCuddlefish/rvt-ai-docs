@@ -139,8 +139,7 @@
    "friendly": "Player Traits",
    "blurb": "A script-defined set of player traits.",
    "is_variable": null,
-   "scope": null,
-   "doc": "docs/script/api/player-traits.md"
+   "scope": null
   },
   {
    "name": "player",
@@ -242,7 +241,7 @@
    "owner": "enums",
    "owner_kind": "namespace",
    "doc": "docs/script/api/ns_enums/damage_reporting_modifier.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_enums/damage_reporting_modifier.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_enums/damage_reporting_modifier.html"
   },
   {
    "name": "damage_reporting_type",
@@ -258,7 +257,7 @@
    "owner": "enums",
    "owner_kind": "namespace",
    "doc": "docs/script/api/ns_enums/damage_reporting_type.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_enums/damage_reporting_type.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_enums/damage_reporting_type.html"
   },
   {
    "name": "orientation",
@@ -274,7 +273,7 @@
    "owner": "enums",
    "owner_kind": "namespace",
    "doc": "docs/script/api/ns_enums/orientation.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_enums/orientation.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_enums/orientation.html"
   },
   {
    "name": "betrayal_booting",
@@ -291,7 +290,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/betrayal_booting.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/betrayal_booting.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/betrayal_booting.html"
   },
   {
    "name": "betrayal_penalty",
@@ -308,7 +307,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/betrayal_penalty.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/betrayal_penalty.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/betrayal_penalty.html"
   },
   {
    "name": "current_round",
@@ -328,7 +327,7 @@
     "freeze_tag"
    ],
    "doc": "docs/script/api/ns_game/current_round.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/current_round.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/current_round.html"
   },
   {
    "name": "dead_players_can_talk",
@@ -345,7 +344,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/dead_players_can_talk.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/dead_players_can_talk.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/dead_players_can_talk.html"
   },
   {
    "name": "dont_team_restrict_chat",
@@ -362,7 +361,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/dont_team_restrict_chat.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/dont_team_restrict_chat.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/dont_team_restrict_chat.html"
   },
   {
    "name": "fireteams_enabled",
@@ -379,7 +378,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/fireteams_enabled.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/fireteams_enabled.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/fireteams_enabled.html"
   },
   {
    "name": "friendly_fire",
@@ -396,11 +395,11 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/friendly_fire.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/friendly_fire.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/friendly_fire.html"
   },
   {
-   "name": "grace_period_time",
-   "alias": null,
+   "name": "grace_period",
+   "alias": "grace_period_time",
    "kind": "member",
    "type": "number",
    "read_only": true,
@@ -408,12 +407,12 @@
    "transient": false,
    "none_value": false,
    "blurb": "The amount of Grace Period time.",
-   "signature": "game.grace_period_time : number (read-only)",
+   "signature": "game.grace_period : number (read-only)",
    "owner": "game",
    "owner_kind": "namespace",
    "used_in_gametypes": [],
-   "doc": "docs/script/api/ns_game/grace_period_time.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/grace_period_time.html"
+   "doc": "docs/script/api/ns_game/grace_period.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/grace_period.html"
   },
   {
    "name": "grace_period_timer",
@@ -438,7 +437,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_game/grace_period_timer.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/grace_period_timer.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/grace_period_timer.html"
   },
   {
    "name": "grenades_enabled",
@@ -455,7 +454,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/grenades_enabled.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/grenades_enabled.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/grenades_enabled.html"
   },
   {
    "name": "indestructible_vehicles",
@@ -472,7 +471,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/indestructible_vehicles.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/indestructible_vehicles.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/indestructible_vehicles.html"
   },
   {
    "name": "lives_per_round",
@@ -489,7 +488,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/lives_per_round.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/lives_per_round.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/lives_per_round.html"
   },
   {
    "name": "loadout_cam_time",
@@ -512,7 +511,7 @@
     "koth_tu"
    ],
    "doc": "docs/script/api/ns_game/loadout_cam_time.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/loadout_cam_time.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/loadout_cam_time.html"
   },
   {
    "name": "perfection_enabled",
@@ -529,7 +528,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/perfection_enabled.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/perfection_enabled.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/perfection_enabled.html"
   },
   {
    "name": "powerup_duration_red",
@@ -546,7 +545,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/powerup_duration_red.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/powerup_duration_red.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/powerup_duration_red.html"
   },
   {
    "name": "powerup_duration_blue",
@@ -563,7 +562,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/powerup_duration_blue.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/powerup_duration_blue.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/powerup_duration_blue.html"
   },
   {
    "name": "powerup_duration_yellow",
@@ -580,7 +579,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/powerup_duration_yellow.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/powerup_duration_yellow.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/powerup_duration_yellow.html"
   },
   {
    "name": "proximity_voice",
@@ -597,7 +596,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/proximity_voice.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/proximity_voice.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/proximity_voice.html"
   },
   {
    "name": "respawn_growth",
@@ -614,7 +613,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/respawn_growth.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/respawn_growth.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/respawn_growth.html"
   },
   {
    "name": "respawn_time",
@@ -631,7 +630,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/respawn_time.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/respawn_time.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/respawn_time.html"
   },
   {
    "name": "respawn_traits_time",
@@ -648,7 +647,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/respawn_traits_time.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/respawn_traits_time.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/respawn_traits_time.html"
   },
   {
    "name": "round_limit",
@@ -669,7 +668,7 @@
     "speedflag"
    ],
    "doc": "docs/script/api/ns_game/round_limit.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/round_limit.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/round_limit.html"
   },
   {
    "name": "round_timer",
@@ -710,7 +709,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_game/round_timer.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/round_timer.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/round_timer.html"
   },
   {
    "name": "round_time_limit",
@@ -747,7 +746,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_game/round_time_limit.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/round_time_limit.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/round_time_limit.html"
   },
   {
    "name": "rounds_to_win",
@@ -764,7 +763,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/rounds_to_win.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/rounds_to_win.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/rounds_to_win.html"
   },
   {
    "name": "sudden_death_time",
@@ -789,7 +788,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_game/sudden_death_time.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/sudden_death_time.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/sudden_death_time.html"
   },
   {
    "name": "sudden_death_timer",
@@ -814,7 +813,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_game/sudden_death_timer.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/sudden_death_timer.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/sudden_death_timer.html"
   },
   {
    "name": "suicide_penalty",
@@ -831,7 +830,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/suicide_penalty.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/suicide_penalty.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/suicide_penalty.html"
   },
   {
    "name": "score_to_win",
@@ -867,7 +866,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_game/score_to_win.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/score_to_win.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/score_to_win.html"
   },
   {
    "name": "symmetry",
@@ -894,7 +893,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_game/symmetry.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/symmetry.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/symmetry.html"
   },
   {
    "name": "symmetry_get",
@@ -911,7 +910,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/symmetry_get.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/symmetry_get.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/symmetry_get.html"
   },
   {
    "name": "team_lives_per_round",
@@ -928,7 +927,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/team_lives_per_round.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/team_lives_per_round.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/team_lives_per_round.html"
   },
   {
    "name": "teams_enabled",
@@ -954,7 +953,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_game/teams_enabled.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/teams_enabled.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/teams_enabled.html"
   },
   {
    "name": "show_message_to",
@@ -1000,7 +999,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_game/actions/show_message_to.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/actions/show_message_to.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/actions/show_message_to.html"
   },
   {
    "name": "end_round",
@@ -1042,7 +1041,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_game/actions/end_round.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/actions/end_round.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/actions/end_round.html"
   },
   {
    "name": "play_sound_for",
@@ -1083,7 +1082,7 @@
     "scarab"
    ],
    "doc": "docs/script/api/ns_game/actions/play_sound_for.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/actions/play_sound_for.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/actions/play_sound_for.html"
   },
   {
    "name": "hs_function_call",
@@ -1107,7 +1106,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_game/actions/hs_function_call.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/actions/hs_function_call.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/actions/hs_function_call.html"
   },
   {
    "name": "number",
@@ -1123,7 +1122,7 @@
    "owner": "global",
    "owner_kind": "namespace",
    "doc": "docs/script/api/ns_global/number.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_global/number.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_global/number.html"
   },
   {
    "name": "object",
@@ -1139,7 +1138,7 @@
    "owner": "global",
    "owner_kind": "namespace",
    "doc": "docs/script/api/ns_global/object.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_global/object.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_global/object.html"
   },
   {
    "name": "player",
@@ -1155,7 +1154,7 @@
    "owner": "global",
    "owner_kind": "namespace",
    "doc": "docs/script/api/ns_global/player.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_global/player.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_global/player.html"
   },
   {
    "name": "team",
@@ -1171,7 +1170,7 @@
    "owner": "global",
    "owner_kind": "namespace",
    "doc": "docs/script/api/ns_global/team.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_global/team.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_global/team.html"
   },
   {
    "name": "timer",
@@ -1187,7 +1186,7 @@
    "owner": "global",
    "owner_kind": "namespace",
    "doc": "docs/script/api/ns_global/timer.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_global/timer.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_global/timer.html"
   },
   {
    "name": "number",
@@ -1203,7 +1202,7 @@
    "owner": "temporaries",
    "owner_kind": "namespace",
    "doc": "docs/script/api/ns_temporaries/number.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_temporaries/number.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_temporaries/number.html"
   },
   {
    "name": "object",
@@ -1219,7 +1218,7 @@
    "owner": "temporaries",
    "owner_kind": "namespace",
    "doc": "docs/script/api/ns_temporaries/object.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_temporaries/object.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_temporaries/object.html"
   },
   {
    "name": "player",
@@ -1235,7 +1234,7 @@
    "owner": "temporaries",
    "owner_kind": "namespace",
    "doc": "docs/script/api/ns_temporaries/player.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_temporaries/player.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_temporaries/player.html"
   },
   {
    "name": "team",
@@ -1251,7 +1250,7 @@
    "owner": "temporaries",
    "owner_kind": "namespace",
    "doc": "docs/script/api/ns_temporaries/team.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_temporaries/team.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_temporaries/team.html"
   },
   {
    "name": "no_object",
@@ -1293,7 +1292,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_unnamed/no_object.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/no_object.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/no_object.html"
   },
   {
    "name": "no_player",
@@ -1335,7 +1334,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_unnamed/no_player.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/no_player.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/no_player.html"
   },
   {
    "name": "no_team",
@@ -1360,7 +1359,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_unnamed/no_team.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/no_team.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/no_team.html"
   },
   {
    "name": "no_widget",
@@ -1377,7 +1376,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_unnamed/no_widget.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/no_widget.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/no_widget.html"
   },
   {
    "name": "current_object",
@@ -1418,7 +1417,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_unnamed/current_object.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/current_object.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/current_object.html"
   },
   {
    "name": "current_player",
@@ -1460,7 +1459,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_unnamed/current_player.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/current_player.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/current_player.html"
   },
   {
    "name": "player",
@@ -1476,7 +1475,7 @@
    "owner": "unnamed",
    "owner_kind": "namespace",
    "doc": "docs/script/api/ns_unnamed/player.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/player.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/player.html"
   },
   {
    "name": "current_team",
@@ -1508,7 +1507,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_unnamed/current_team.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/current_team.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/current_team.html"
   },
   {
    "name": "neutral_team",
@@ -1540,7 +1539,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_unnamed/neutral_team.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/neutral_team.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/neutral_team.html"
   },
   {
    "name": "team",
@@ -1556,7 +1555,7 @@
    "owner": "unnamed",
    "owner_kind": "namespace",
    "doc": "docs/script/api/ns_unnamed/team.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/team.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/team.html"
   },
   {
    "name": "hud_target_object",
@@ -1575,7 +1574,7 @@
     "scarab"
    ],
    "doc": "docs/script/api/ns_unnamed/hud_target_object.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/hud_target_object.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/hud_target_object.html"
   },
   {
    "name": "hud_target_player",
@@ -1592,7 +1591,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_unnamed/hud_target_player.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/hud_target_player.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/hud_target_player.html"
   },
   {
    "name": "local_player",
@@ -1608,8 +1607,8 @@
    "owner": "unnamed",
    "owner_kind": "namespace",
    "used_in_gametypes": [],
-   "doc": "docs/script/api/ns_unnamed/hud_player.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/hud_player.html"
+   "doc": "docs/script/api/ns_unnamed/local_player.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/local_player.html"
   },
   {
    "name": "local_team",
@@ -1625,12 +1624,12 @@
    "owner": "unnamed",
    "owner_kind": "namespace",
    "used_in_gametypes": [],
-   "doc": "docs/script/api/ns_unnamed/hud_player_team.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/hud_player_team.html"
+   "doc": "docs/script/api/ns_unnamed/local_team.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/local_team.html"
   },
   {
-   "name": "hud_target_player_team",
-   "alias": "hud_target_team, target_team",
+   "name": "target_team",
+   "alias": "hud_target_team",
    "kind": "member",
    "type": "team",
    "read_only": true,
@@ -1638,12 +1637,12 @@
    "transient": false,
    "none_value": false,
    "blurb": "If there is a hud_target_player, then this is the team that that player is on. Otherwise, it's the team of the target object. This value can be passed to HUD widgets as part of a format string to display information about the team.",
-   "signature": "hud_target_player_team : team (read-only)",
+   "signature": "target_team : team (read-only)",
    "owner": "unnamed",
    "owner_kind": "namespace",
    "used_in_gametypes": [],
-   "doc": "docs/script/api/ns_unnamed/hud_target_player_team.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/hud_target_player_team.html"
+   "doc": "docs/script/api/ns_unnamed/target_team.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/target_team.html"
   },
   {
    "name": "script_option",
@@ -1684,7 +1683,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_unnamed/script_option.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/script_option.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/script_option.html"
   },
   {
    "name": "script_widget",
@@ -1718,7 +1717,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_unnamed/script_widget.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/script_widget.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/script_widget.html"
   },
   {
    "name": "script_traits",
@@ -1755,7 +1754,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_unnamed/script_traits.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/script_traits.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/script_traits.html"
   },
   {
    "name": "killed_object",
@@ -1776,7 +1775,7 @@
     "speedpile"
    ],
    "doc": "docs/script/api/ns_unnamed/killed_object.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/killed_object.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/killed_object.html"
   },
   {
    "name": "killer_object",
@@ -1793,7 +1792,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_unnamed/killer_object.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/killer_object.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/killer_object.html"
   },
   {
    "name": "killer_player",
@@ -1810,7 +1809,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_unnamed/killer_player.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/killer_player.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/killer_player.html"
   },
   {
    "name": "death_event_damage_type",
@@ -1827,7 +1826,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_unnamed/death_event_damage_type.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/death_event_damage_type.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/death_event_damage_type.html"
   },
   {
    "name": "debug_print",
@@ -1851,7 +1850,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_unnamed/actions/debug_print.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_print.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_print.html"
   },
   {
    "name": "rand",
@@ -1886,7 +1885,7 @@
     "slayer_tu"
    ],
    "doc": "docs/script/api/ns_unnamed/actions/rand.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/rand.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/rand.html"
   },
   {
    "name": "debug_break",
@@ -1904,7 +1903,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_unnamed/actions/debug_break.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_break.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_break.html"
   },
   {
    "name": "debug_set_tracing_enabled",
@@ -1928,7 +1927,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_unnamed/actions/debug_set_tracing_enabled.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_set_tracing_enabled.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_set_tracing_enabled.html"
   },
   {
    "name": "send_incident",
@@ -1986,7 +1985,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_unnamed/actions/send_incident.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/send_incident.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/send_incident.html"
   },
   {
    "name": "send_incident",
@@ -2049,7 +2048,7 @@
     "territories"
    ],
    "doc": "docs/script/api/ns_unnamed/actions/send_incident__int.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/send_incident__int.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/send_incident__int.html"
   },
   {
    "name": "insert_theater_film_marker",
@@ -2078,7 +2077,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_unnamed/actions/insert_theater_film_marker.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/insert_theater_film_marker.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/insert_theater_film_marker.html"
   },
   {
    "name": "debug_force_player_view_count",
@@ -2102,7 +2101,7 @@
    "owner_kind": "namespace",
    "used_in_gametypes": [],
    "doc": "docs/script/api/ns_unnamed/actions/debug_force_player_view_count.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_force_player_view_count.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/debug_force_player_view_count.html"
   },
   {
    "name": "set_scenario_interpolator_state",
@@ -2135,7 +2134,7 @@
     "scarab"
    ],
    "doc": "docs/script/api/ns_unnamed/actions/set_scenario_interpolator_state.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/set_scenario_interpolator_state.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/set_scenario_interpolator_state.html"
   },
   {
    "name": "get_random_object",
@@ -2177,7 +2176,7 @@
     "stockpile"
    ],
    "doc": "docs/script/api/ns_unnamed/actions/get_random_object.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/get_random_object.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnamed/actions/get_random_object.html"
   },
   {
    "name": "spawn_sequence",
@@ -2190,7 +2189,7 @@
    "owner": "object",
    "owner_kind": "type",
    "doc": "docs/script/api/object/properties/spawn_sequence.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/properties/spawn_sequence.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/properties/spawn_sequence.html"
   },
   {
    "name": "team",
@@ -2203,7 +2202,7 @@
    "owner": "object",
    "owner_kind": "type",
    "doc": "docs/script/api/object/properties/team.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/properties/team.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/properties/team.html"
   },
   {
    "name": "shields",
@@ -2214,7 +2213,7 @@
    "owner": "object",
    "owner_kind": "type",
    "doc": "docs/script/api/object/accessors/shields.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/accessors/shields.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/accessors/shields.html"
   },
   {
    "name": "health",
@@ -2225,7 +2224,7 @@
    "owner": "object",
    "owner_kind": "type",
    "doc": "docs/script/api/object/accessors/health.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/accessors/health.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/accessors/health.html"
   },
   {
    "name": "max_shields",
@@ -2236,7 +2235,7 @@
    "owner": "object",
    "owner_kind": "type",
    "doc": "docs/script/api/object/accessors/max_shields.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/accessors/max_shields.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/accessors/max_shields.html"
   },
   {
    "name": "max_health",
@@ -2247,7 +2246,7 @@
    "owner": "object",
    "owner_kind": "type",
    "doc": "docs/script/api/object/accessors/max_health.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/accessors/max_health.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/accessors/max_health.html"
   },
   {
    "name": "shape_contains",
@@ -2291,7 +2290,7 @@
     "territories"
    ],
    "doc": "docs/script/api/object/conditions/shape_contains.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/conditions/shape_contains.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/conditions/shape_contains.html"
   },
   {
    "name": "is_of_type",
@@ -2326,7 +2325,7 @@
     "territories"
    ],
    "doc": "docs/script/api/object/conditions/is_of_type.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/conditions/is_of_type.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/conditions/is_of_type.html"
   },
   {
    "name": "is_out_of_bounds",
@@ -2358,7 +2357,7 @@
     "stockpile"
    ],
    "doc": "docs/script/api/object/conditions/is_out_of_bounds.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/conditions/is_out_of_bounds.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/conditions/is_out_of_bounds.html"
   },
   {
    "name": "has_forge_label",
@@ -2391,7 +2390,7 @@
     "territories"
    ],
    "doc": "docs/script/api/object/conditions/has_forge_label.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/conditions/has_forge_label.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/conditions/has_forge_label.html"
   },
   {
    "name": "is_in_use",
@@ -2419,7 +2418,7 @@
     "territories"
    ],
    "doc": "docs/script/api/object/conditions/is_in_use.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/conditions/is_in_use.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/conditions/is_in_use.html"
   },
   {
    "name": "place_at_me",
@@ -2496,7 +2495,7 @@
     "territories"
    ],
    "doc": "docs/script/api/object/actions/place_at_me.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/place_at_me.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/place_at_me.html"
   },
   {
    "name": "delete",
@@ -2538,7 +2537,7 @@
     "territories"
    ],
    "doc": "docs/script/api/object/actions/delete.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/delete.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/delete.html"
   },
   {
    "name": "set_waypoint_visibility",
@@ -2582,7 +2581,7 @@
     "territories"
    ],
    "doc": "docs/script/api/object/actions/set_waypoint_visibility.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_visibility.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_visibility.html"
   },
   {
    "name": "set_waypoint_icon",
@@ -2627,7 +2626,7 @@
     "territories"
    ],
    "doc": "docs/script/api/object/actions/set_waypoint_icon.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_icon.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_icon.html"
   },
   {
    "name": "set_waypoint_priority",
@@ -2672,7 +2671,7 @@
     "territories"
    ],
    "doc": "docs/script/api/object/actions/set_waypoint_priority.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_priority.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_priority.html"
   },
   {
    "name": "set_waypoint_timer",
@@ -2705,7 +2704,7 @@
     "stockpile"
    ],
    "doc": "docs/script/api/object/actions/set_waypoint_timer.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_timer.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_timer.html"
   },
   {
    "name": "set_waypoint_range",
@@ -2738,7 +2737,7 @@
     "rocket_hog_race"
    ],
    "doc": "docs/script/api/object/actions/set_waypoint_range.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_range.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_range.html"
   },
   {
    "name": "set_shape",
@@ -2782,7 +2781,7 @@
     "stockpile"
    ],
    "doc": "docs/script/api/object/actions/set_shape.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_shape.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_shape.html"
   },
   {
    "name": "set_pickup_permissions",
@@ -2822,7 +2821,7 @@
     "territories"
    ],
    "doc": "docs/script/api/object/actions/set_pickup_permissions.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_pickup_permissions.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_pickup_permissions.html"
   },
   {
    "name": "set_spawn_location_permissions",
@@ -2853,7 +2852,7 @@
     "slayer_tu"
    ],
    "doc": "docs/script/api/object/actions/set_spawn_location_permissions.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_spawn_location_permissions.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_spawn_location_permissions.html"
   },
   {
    "name": "set_spawn_location_fireteams",
@@ -2876,7 +2875,7 @@
     "slayer_tu"
    ],
    "doc": "docs/script/api/object/actions/set_spawn_location_fireteams.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_spawn_location_fireteams.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_spawn_location_fireteams.html"
   },
   {
    "name": "set_progress_bar",
@@ -2897,7 +2896,7 @@
      "description": null
     }
    ],
-   "blurb": "Set whether an object displays a progress bar, and who should be able to see it.",
+   "blurb": "Set whether an object displays a progress bar to certain players when they're inside of the object's shape volume, and sets which players are eligible to see it.",
    "example": "for each object with label \"koth_hill\" do\n   current_object.set_progress_bar(3, everyone)\nend\n\nalias capture_timer = object.timer[0]\nfor each object with label \"territory\" do\n   for each player do\n      current_object.set_progress_bar(object.capture_timer, mod_player, current_player, 1)\n   end\nend\n\nfor each object with label \"ignore_me\" do\n   current_object.set_progress_bar(none, everyone)\nend",
    "related": null,
    "signature": "<object>.set_progress_bar(timer, who: player-set)",
@@ -2915,7 +2914,7 @@
     "territories"
    ],
    "doc": "docs/script/api/object/actions/set_progress_bar.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_progress_bar.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_progress_bar.html"
   },
   {
    "name": "get_carrier",
@@ -2941,8 +2940,8 @@
     "oddball",
     "stockpile"
    ],
-   "doc": "docs/script/api/object/actions/try_get_carrier.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/try_get_carrier.html"
+   "doc": "docs/script/api/object/actions/get_carrier.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/get_carrier.html"
   },
   {
    "name": "set_shape_visibility",
@@ -2984,7 +2983,7 @@
     "territories"
    ],
    "doc": "docs/script/api/object/actions/set_shape_visibility.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_shape_visibility.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_shape_visibility.html"
   },
   {
    "name": "kill",
@@ -3018,7 +3017,7 @@
     "scarab"
    ],
    "doc": "docs/script/api/object/actions/kill.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/kill.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/kill.html"
   },
   {
    "name": "set_invincibility",
@@ -3055,7 +3054,7 @@
     "stockpile"
    ],
    "doc": "docs/script/api/object/actions/set_invincibility.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_invincibility.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_invincibility.html"
   },
   {
    "name": "get_orientation",
@@ -3075,7 +3074,7 @@
     "rocket_hog_race"
    ],
    "doc": "docs/script/api/object/actions/get_orientation.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/get_orientation.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/get_orientation.html"
   },
   {
    "name": "get_speed",
@@ -3099,7 +3098,7 @@
     "skeeball"
    ],
    "doc": "docs/script/api/object/actions/get_speed.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/get_speed.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/get_speed.html"
   },
   {
    "name": "attach_to",
@@ -3156,7 +3155,7 @@
     "territories"
    ],
    "doc": "docs/script/api/object/actions/attach_to.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/attach_to.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/attach_to.html"
   },
   {
    "name": "detach",
@@ -3181,7 +3180,7 @@
     "speedpile"
    ],
    "doc": "docs/script/api/object/actions/detach.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/detach.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/detach.html"
   },
   {
    "name": "set_weapon_pickup_priority",
@@ -3213,7 +3212,7 @@
     "stockpile"
    ],
    "doc": "docs/script/api/object/actions/set_weapon_pickup_priority.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_weapon_pickup_priority.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_weapon_pickup_priority.html"
   },
   {
    "name": "push_upward",
@@ -3235,7 +3234,7 @@
     "skeeball"
    ],
    "doc": "docs/script/api/object/actions/push_upward.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/push_upward.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/push_upward.html"
   },
   {
    "name": "set_scale",
@@ -3265,7 +3264,7 @@
     "speedpile"
    ],
    "doc": "docs/script/api/object/actions/set_scale.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_scale.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_scale.html"
   },
   {
    "name": "set_waypoint_text",
@@ -3295,7 +3294,7 @@
     "scarab"
    ],
    "doc": "docs/script/api/object/actions/set_waypoint_text.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_text.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_waypoint_text.html"
   },
   {
    "name": "get_distance_to",
@@ -3333,7 +3332,7 @@
     "stockpile"
    ],
    "doc": "docs/script/api/object/actions/get_distance_to.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/get_distance_to.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/get_distance_to.html"
   },
   {
    "name": "set_device_power",
@@ -3359,7 +3358,7 @@
     "invasion"
    ],
    "doc": "docs/script/api/object/actions/set_device_power.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_device_power.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_device_power.html"
   },
   {
    "name": "get_device_power",
@@ -3377,7 +3376,7 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/object/actions/get_device_power.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/get_device_power.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/get_device_power.html"
   },
   {
    "name": "set_device_position",
@@ -3405,7 +3404,7 @@
     "invasion_slayer"
    ],
    "doc": "docs/script/api/object/actions/set_device_position.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_device_position.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_device_position.html"
   },
   {
    "name": "get_device_position",
@@ -3423,7 +3422,7 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/object/actions/get_device_position.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/get_device_position.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/get_device_position.html"
   },
   {
    "name": "set_device_animation_position",
@@ -3452,7 +3451,7 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/object/actions/set_device_animation_position.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_device_animation_position.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_device_animation_position.html"
   },
   {
    "name": "animate_device_position",
@@ -3491,7 +3490,7 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/object/actions/animate_device_position.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/animate_device_position.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/animate_device_position.html"
   },
   {
    "name": "set_device_actual_position",
@@ -3517,7 +3516,7 @@
     "invasion_breakpoint"
    ],
    "doc": "docs/script/api/object/actions/set_device_actual_position.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_device_actual_position.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_device_actual_position.html"
   },
   {
    "name": "enable_spawn_zone",
@@ -3546,7 +3545,7 @@
     "speedflag"
    ],
    "doc": "docs/script/api/object/actions/enable_spawn_zone.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/enable_spawn_zone.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/enable_spawn_zone.html"
   },
   {
    "name": "set_garbage_collection_disabled",
@@ -3570,7 +3569,7 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/object/actions/set_garbage_collection_disabled.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_garbage_collection_disabled.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_garbage_collection_disabled.html"
   },
   {
    "name": "place_between_me_and",
@@ -3593,7 +3592,7 @@
     {
      "name": "radius",
      "type": "number",
-     "description": "Unknown. A value of 10 is equal to 1 Forge unit. Testing has not revealed any obvious effect. A value of 0 seems safe."
+     "description": "The created object will have a cylinder shape, and this controls the radius. A value of 10 represents one Forge unit. If the radius is zero or negative, then the game will use 10 instead. Radii are clamped to the range [0, 200]."
     }
    ],
    "blurb": "Spawn a new object between this object and another.",
@@ -3606,7 +3605,7 @@
     "scarab"
    ],
    "doc": "docs/script/api/object/actions/place_between_me_and.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/place_between_me_and.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/place_between_me_and.html"
   },
   {
    "name": "copy_rotation_from",
@@ -3639,7 +3638,7 @@
     "speedpile"
    ],
    "doc": "docs/script/api/object/actions/copy_rotation_from.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/copy_rotation_from.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/copy_rotation_from.html"
   },
   {
    "name": "face_toward",
@@ -3671,7 +3670,7 @@
     }
    ],
    "blurb": "Rotate one object to face another.",
-   "example": "-- make all WATCHING_YOU objects face toward the nearest player\nfor each object with label \"watching_you\" do\n   alias nearest_player   = allocate temporary player\n   alias nearest_distance = allocate temporary number\n   nearest_player   = no_player\n   nearest_distance = 30000\n\n   for each player do\n      if current_player.biped != no_object then\n         alias current_vehicle  = allocate temporary object\n         alias current_distance = allocate temporary number\n\n         current_vehicle = no_object\n         current_vehicle = current_player.try_get_vehicle()\n         if current_vehicle != current_object then\n            --\n            -- We don't want to apply this effect to vehicles the player is in, as it \n            -- will turn those vehicles into inoperable beyblades.\n\n            current_distance = current_object.get_distance_to(current_player.biped)\n            if current_distance < nearest_distance then\n               nearest_distance = current_distance\n               nearest_player   = current_player\n            end\n         end\n      end\n   end\n\n   if nearest_player != no_player then\n      current_object.face_toward(nearest_player.biped, 0, 0, 0)\n   end\nend\n\n-- make all SPIN_YAW objects rotate on the yaw axis by one degree every frame\n-- (60deg per second)\nfor each object with label \"spin_yaw\" do\n   current_object.face_toward(current_object, 115, -2, 0)\nend\n\n-- make all SPIN_ROLL objects rotate on the roll axis by one degree every frame\n-- (60deg per second)\n--\n-- This one is harder because we need to use object attachment and invisible Hill \n-- Markers to compose the rotations we want. The naive approach would be to spawn \n-- disposable Hill Markers, rotate them as needed, and then immediately delete \n-- them all. However, if we try that, then it seems like they get deleted *before* \n-- the rotations actually take effect, and there seem to be negative effects on \n-- game stability as well (as if the map is overloaded). Instead, we need to \n-- keep our Hill Markers around and reuse them.\n--\nalias roll_global_basis      = allocate global.object\nalias unrotated_global_basis = allocate global.object\nif roll_global_basis == no_object then\n   --\n   -- There are two rotation values that we really need:\n   --\n   --  - An object that isn't rotated\n   --\n   --  - An object that is nose-down, but otherwise not rotated\n   --\n   -- The former is the default rotation for any newly-created objects. The latter \n   -- can be accomplished by exploiting some jank in `object.place_between_me_and`: \n   -- it happens if you spawn something between an object and itself. We'll create \n   -- two objects with these rotations, then, and keep them around so that our \n   -- other Hill Markers can `copy_rotation_from` them.\n   --\n   for each object do\n      if roll_global_basis == no_object then\n         roll_global_basis      = current_object.place_between_me_and(current_object, hill_marker, 0)\n         unrotated_global_basis = roll_global_basis.place_at_me(hill_marker, none, none, 0, 0, 0, none)\n      end\n   end\nend\n--\nfor each object with label \"spin_roll\" do\n   alias my_roll_marker = allocate object.object\n   alias my_yaw_adjust  = allocate object.object\n   alias my_yaw_to_roll = allocate object.object\n\n   alias roll_marker = current_object.my_roll_marker\n   alias yaw_adjust  = current_object.my_yaw_adjust\n   alias yaw_to_roll = current_object.my_yaw_to_roll\n   if roll_marker == no_object then\n      roll_marker = current_object.place_at_me(hill_marker, none, none, 0, 0, 0, none)\n      yaw_adjust  = current_object.place_at_me(hill_marker, none, none, 0, 0, 0, none)\n      yaw_to_roll = current_object.place_at_me(hill_marker, none, none, 0, 0, 0, none)\n   end\n\n   --\n   -- First, we exploit some jank with `object.place_between_me_and`. It's possible \n   -- to spawn an object that's pointing nose-down but otherwise not rotated. We've \n   -- already created that kind of object, so let's now copy its rotation.\n   --\n   roll_marker.copy_rotation_from(roll_global_basis, true)\n\n   --\n   -- We can exploit `face_toward` jank to rotate objects about their local yaw \n   -- axis. We'll use another marker for that; let's first reset its rotation.\n   --\n   yaw_adjust.copy_rotation_from(unrotated_global_basis, true)\n\n   --\n   -- We attach our nose-down object to our yaw-adjustment marker. Then, we adjust \n   -- the latter's yaw-rotation. From the point of view of our nose-down object, \n   -- this is a roll rotation.\n   --\n   -- Imagine taking a Warthog, turning it nose-down, and placing it on top of a \n   -- turntable. Now imagine you're in the driver's seat. As the turntable rotates, \n   -- from your point of view, you're doing a barrel roll... a barrel ROLL. Get it?\n   --\n   roll_marker.attach_to(yaw_adjust, 0, 0, 0, relative)\n   yaw_adjust.face_toward(yaw_adjust, 115, -2, 0)\n   roll_marker.detach()\n\n   --\n   -- Now, we've got to match our roll marker to the current_object's rotation, \n   -- but without losing the roll adjustment we just made. To do that, we'll \n   -- use another nose-down object, called `yaw_to_roll`.\n   --\n   yaw_to_roll.copy_rotation_from(roll_global_basis, true)\n\n   --\n   -- There's only a slight difference between the rotation of roll_marker and \n   -- the rotation of yaw_to_roll. If we attach roll_marker to yaw_to_roll, and \n   -- then have yaw_to_roll copy current_object's rotation, then there will only \n   -- be that *same* slight difference between the rotation of roll_marker and \n   -- the rotation of current_object. That difference, of course, is the roll \n   -- adjustment we want to perform.\n   --\n   roll_marker.attach_to(yaw_to_roll, 0, 0, 0, relative)\n   yaw_to_roll.copy_rotation_from(current_object, true)\n   roll_marker.detach()\n\n   -- Move `roll_marker` to the current object.\n   roll_marker.attach_to(current_object, 0, 0, 0, relative)\n   roll_marker.detach()\n\n   -- Rotate the current object to match `roll_marker`.\n   current_object.copy_rotation_from(roll_marker, true)\nend",
+   "example": "-- make all WATCHING_YOU objects face toward the nearest player\nfor each object with label \"watching_you\" do\n   alias nearest_player   = allocate temporary player\n   alias nearest_distance = allocate temporary number\n   nearest_player   = no_player\n   nearest_distance = 30000\n\n   for each player do\n      if current_player.biped != no_object then\n         alias current_vehicle  = allocate temporary object\n         alias current_distance = allocate temporary number\n\n         current_vehicle = no_object\n         current_vehicle = current_player.get_vehicle()\n         if current_vehicle != current_object then\n            --\n            -- We don't want to apply this effect to vehicles the player is in, as it \n            -- will turn those vehicles into inoperable beyblades. They'll try to turn \n            -- toward the player, but because the player is attached to whatever vehicle \n            -- they're riding in, they'll be displaced by the turning, which makes the \n            -- vehicle want to turn some more next frame; and so on, non-stop, until \n            -- the player exits the vehicle. Let's avoid that edge-case.\n\n            current_distance = current_object.get_distance_to(current_player.biped)\n            if current_distance < nearest_distance then\n               nearest_distance = current_distance\n               nearest_player   = current_player\n            end\n         end\n      end\n   end\n\n   if nearest_player != no_player then\n      current_object.face_toward(nearest_player.biped, 0, 0, 0)\n   end\nend\n\n-- make all SPIN_YAW objects rotate on the yaw axis by one degree every frame\n-- (60deg per second)\nfor each object with label \"spin_yaw\" do\n   current_object.face_toward(current_object, 115, -2, 0)\nend\n\n-- make all SPIN_ROLL objects rotate on the roll axis by one degree every frame\n-- (60deg per second)\n--\n-- This one is harder because we need to use object attachment and invisible Hill \n-- Markers to compose the rotations we want. The naive approach would be to spawn \n-- disposable Hill Markers, rotate them as needed, and then immediately delete \n-- them all. However, if we try that, then it seems like they get deleted *before* \n-- the rotations actually take effect, and there seem to be negative effects on \n-- game stability as well (as if the map is overloaded). Instead, we need to \n-- keep our Hill Markers around and reuse them.\n--\nalias roll_global_basis      = allocate global.object\nalias unrotated_global_basis = allocate global.object\nalias roll_1deg_reference    = allocate global.object\nalias helper_marker_1        = allocate global.object\nalias helper_marker_2        = allocate global.object\nif roll_global_basis == no_object then\n   --\n   -- There are two rotation values that we really need:\n   --\n   --  - An object that isn't rotated\n   --\n   --  - An object that is nose-down, but otherwise not rotated\n   --\n   -- The former is the default rotation for any newly-created objects. The latter \n   -- can be accomplished by exploiting some jank in `object.place_between_me_and`: \n   -- it happens if you spawn something between an object and itself. We'll create \n   -- two objects with these rotations, then, and keep them around so that our \n   -- other Hill Markers can `copy_rotation_from` them.\n   --\n   for each object do\n      if roll_global_basis == no_object then\n         roll_global_basis      = current_object.place_between_me_and(current_object, hill_marker, 0)\n         unrotated_global_basis = roll_global_basis.place_at_me(hill_marker, none, none, 0, 0, 0, none)\n\n         -- These are recyclable markers that each SPIN_ROLL object can use to set \n         -- up a roll rotation by 1 degree. We'll also use them here, when setting \n         -- up the 1-degree rotation reference.\n         helper_marker_1 = unrotated_global_basis.place_at_me(hill_marker, none, none, 0, 0, 0, none)\n         helper_marker_2 = unrotated_global_basis.place_at_me(hill_marker, none, none, 0, 0, 0, none)\n\n         -- When we're done, this will be an object whose rotation is exactly one \n         -- yaw-degree off from `roll_global_basis`. Right now, it starts off with \n         -- the same rotation as `roll_global_basis`: exactly nose-down, local up \n         -- coinciding with the world positive X-axis.\n         roll_1deg_reference = roll_global_basis.place_at_me(hill_marker, none, none, 0, 0, 0, none)\n         roll_1deg_reference.copy_rotation_from(roll_global_basis, true)\n\n         -- Let's briefly use a more intuitive name for our helper marker.\n         alias yaw_adjust = helper_marker_1\n\n         yaw_adjust.copy_rotation_from(unrotated_global_basis, true)\n\n         -- Now, we'll attach our 1-degree reference to the `yaw_adjust` marker, and \n         -- then rotate the `yaw_adjust` marker by one degree on the yaw axis. From \n         -- the point of view of our nose-down object, this is a roll rotation.\n         -- \n         -- Imagine taking a Warthog, turning it nose-down, and placing it on top of a \n         -- turntable. Now imagine you're in the driver's seat. As the turntable rotates, \n         -- from your point of view, you're doing a barrel roll... a barrel ROLL. Get it?\n         -- \n         roll_1deg_reference.attach_to(yaw_adjust, 0, 0, 0, relative)\n         yaw_adjust.face_toward(yaw_adjust, 115, -2, 0)\n\n         roll_1deg_reference.detach()\n         --\n         -- And now the 1-degree reference is set up! When we actually use it, we'll go \n         -- into more detail about how it works.\n         --\n      end\n   end\nend\n--\nfor each object with label \"spin_roll\" do\n   alias roll_marker = helper_marker_1\n   alias yaw_to_roll = helper_marker_2\n\n   --\n   -- Let's recycle our helper markers from above. We'll have them copy the rotations \n   -- we set up before, so we can continue where we left off. (We don't want to use \n   -- the actual rotation markers from earlier, because we need them \"fresh\" for each \n   -- SPIN_ROLL object we want to spin. Think of the earlier trigger like having Halo: \n   -- Reach press Ctrl + C on some rotations, and now we're having it press Ctrl + V.)\n   --\n\n   roll_marker.copy_rotation_from(roll_1deg_reference, true)\n   yaw_to_roll.copy_rotation_from(roll_global_basis, true)\n\n   --\n   -- So now, there's only a slight difference between the rotation of roll_marker \n   -- and the rotation of yaw_to_roll: specifically, one degree, along the world's \n   -- yaw axis. Remember what I said above: from the perspective of roll_marker, \n   -- that's going to be one degree of roll, not yaw. So how do we turn one degree \n   -- of marker-relative roll into one degree of current_object-relative roll?\n   --\n   -- If we attach roll_marker to yaw_to_roll, and then have yaw_to_roll copy the \n   -- rotation of current_object, then there will only be that *same* slight angle \n   -- difference between roll_marker and current_object -- and that difference will \n   -- represent one degree of roll relative to current_object.\n   --\n\n   roll_marker.attach_to(yaw_to_roll, 0, 0, 0, relative)\n   yaw_to_roll.copy_rotation_from(current_object, true)\n   roll_marker.detach()\n\n   -- Rotate the current object to match `roll_marker`.\n   current_object.copy_rotation_from(roll_marker, true)\nend",
    "related": null,
    "signature": "<object>.face_toward(other: object, x: vector3:x, y: vector3:y, z: vector3:z)",
    "owner": "object",
@@ -3680,7 +3679,7 @@
     "scarab"
    ],
    "doc": "docs/script/api/object/actions/face_toward.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/face_toward.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/face_toward.html"
   },
   {
    "name": "add_weapon",
@@ -3713,7 +3712,7 @@
     "juggernaut"
    ],
    "doc": "docs/script/api/object/actions/add_weapon.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/add_weapon.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/add_weapon.html"
   },
   {
    "name": "remove_weapon",
@@ -3747,7 +3746,7 @@
     "scarab"
    ],
    "doc": "docs/script/api/object/actions/remove_weapon.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/remove_weapon.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/remove_weapon.html"
   },
   {
    "name": "apply_shape_color_from_player_member",
@@ -3773,7 +3772,7 @@
     "koth_tu"
    ],
    "doc": "docs/script/api/object/actions/apply_shape_color_from_player_member.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/apply_shape_color_from_player_member.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/apply_shape_color_from_player_member.html"
   },
   {
    "name": "set_hidden",
@@ -3797,7 +3796,7 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/object/actions/set_hidden.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/set_hidden.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/set_hidden.html"
   },
   {
    "name": "biped",
@@ -3810,7 +3809,7 @@
    "owner": "player",
    "owner_kind": "type",
    "doc": "docs/script/api/player/properties/biped.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/properties/biped.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/properties/biped.html"
   },
   {
    "name": "rating",
@@ -3823,7 +3822,7 @@
    "owner": "player",
    "owner_kind": "type",
    "doc": "docs/script/api/player/properties/rating.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/properties/rating.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/properties/rating.html"
   },
   {
    "name": "score",
@@ -3836,7 +3835,7 @@
    "owner": "player",
    "owner_kind": "type",
    "doc": "docs/script/api/player/properties/score.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/properties/score.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/properties/score.html"
   },
   {
    "name": "script_stat",
@@ -3849,7 +3848,7 @@
    "owner": "player",
    "owner_kind": "type",
    "doc": "docs/script/api/player/properties/script_stat.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/properties/script_stat.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/properties/script_stat.html"
   },
   {
    "name": "team",
@@ -3862,21 +3861,21 @@
    "owner": "player",
    "owner_kind": "type",
    "doc": "docs/script/api/player/properties/team.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/properties/team.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/properties/team.html"
   },
   {
-   "name": "unknown_09",
+   "name": "money",
    "kind": "property",
    "type": "number",
    "read_only": false,
    "indexed": false,
-   "blurb": "The player's money, to spend on requisitings as part of an unimplemented gameplay system.",
-   "signature": "<player>.unknown_09 : number",
+   "blurb": "The player's money, to spend on requisitions as part of an unimplemented gameplay system.",
+   "signature": "<player>.money : number",
    "owner": "player",
    "owner_kind": "type",
-   "alias": "money",
-   "doc": "docs/script/api/player/properties/unknown_09.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/properties/unknown_09.html"
+   "alias": "unknown_09",
+   "doc": "docs/script/api/player/properties/money.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/properties/money.html"
   },
   {
    "name": "frag_grenades",
@@ -3887,7 +3886,7 @@
    "owner": "player",
    "owner_kind": "type",
    "doc": "docs/script/api/player/accessors/frag_grenades.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/accessors/frag_grenades.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/accessors/frag_grenades.html"
   },
   {
    "name": "plasma_grenades",
@@ -3898,7 +3897,7 @@
    "owner": "player",
    "owner_kind": "type",
    "doc": "docs/script/api/player/accessors/plasma_grenades.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/accessors/plasma_grenades.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/accessors/plasma_grenades.html"
   },
   {
    "name": "killer_type_is",
@@ -3944,7 +3943,7 @@
     "territories"
    ],
    "doc": "docs/script/api/player/conditions/killer_type_is.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/conditions/killer_type_is.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/conditions/killer_type_is.html"
   },
   {
    "name": "is_fireteam_leader",
@@ -3962,7 +3961,7 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/player/conditions/is_fireteam_leader.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/conditions/is_fireteam_leader.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/conditions/is_fireteam_leader.html"
   },
   {
    "name": "assisted_kill_of",
@@ -3986,7 +3985,7 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/player/conditions/assisted_kill_of.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/conditions/assisted_kill_of.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/conditions/assisted_kill_of.html"
   },
   {
    "name": "is_not_respawning",
@@ -4007,7 +4006,7 @@
     "juggernaut"
    ],
    "doc": "docs/script/api/player/conditions/is_not_respawning.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/conditions/is_not_respawning.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/conditions/is_not_respawning.html"
   },
   {
    "name": "is_spartan",
@@ -4025,7 +4024,7 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/player/conditions/is_spartan.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/conditions/is_spartan.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/conditions/is_spartan.html"
   },
   {
    "name": "is_elite",
@@ -4062,7 +4061,7 @@
     "territories"
    ],
    "doc": "docs/script/api/player/conditions/is_elite.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/conditions/is_elite.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/conditions/is_elite.html"
   },
   {
    "name": "is_monitor",
@@ -4080,7 +4079,7 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/player/conditions/is_monitor.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/conditions/is_monitor.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/conditions/is_monitor.html"
   },
   {
    "name": "apply_traits",
@@ -4124,7 +4123,7 @@
     "territories"
    ],
    "doc": "docs/script/api/player/actions/apply_traits.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/apply_traits.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/apply_traits.html"
   },
   {
    "name": "try_get_killer",
@@ -4161,7 +4160,7 @@
     "territories"
    ],
    "doc": "docs/script/api/player/actions/try_get_killer.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/try_get_killer.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/try_get_killer.html"
   },
   {
    "name": "try_get_death_damage_type",
@@ -4184,7 +4183,7 @@
     "slayer_tu"
    ],
    "doc": "docs/script/api/player/actions/try_get_death_damage_type.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/try_get_death_damage_type.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/try_get_death_damage_type.html"
   },
   {
    "name": "try_get_death_damage_mod",
@@ -4215,7 +4214,7 @@
     "territories"
    ],
    "doc": "docs/script/api/player/actions/try_get_death_damage_mod.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/try_get_death_damage_mod.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/try_get_death_damage_mod.html"
   },
   {
    "name": "get_scoreboard_pos",
@@ -4245,7 +4244,7 @@
     "stockpile"
    ],
    "doc": "docs/script/api/player/actions/get_scoreboard_pos.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/get_scoreboard_pos.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/get_scoreboard_pos.html"
   },
   {
    "name": "get_spree_count",
@@ -4268,31 +4267,7 @@
     "slayer_tu"
    ],
    "doc": "docs/script/api/player/actions/get_spree_count.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/get_spree_count.html"
-  },
-  {
-   "name": "increment_req_money_by",
-   "alias": null,
-   "kind": "action",
-   "opcode_id": "38",
-   "overload": null,
-   "returns": null,
-   "args": [
-    {
-     "name": "money",
-     "type": "number",
-     "description": "The amount of money to add."
-    }
-   ],
-   "blurb": "A development leftover related to a scrapped Requisition system.",
-   "example": "for each player do\n   current_player.increment_req_money_by(9001)\nend",
-   "related": null,
-   "signature": "<player>.increment_req_money_by(money: number)",
-   "owner": "player",
-   "owner_kind": "type",
-   "used_in_gametypes": [],
-   "doc": "docs/script/api/player/actions/increment_req_money_by.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/increment_req_money_by.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/get_spree_count.html"
   },
   {
    "name": "set_req_purchase_modes",
@@ -4321,7 +4296,7 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/player/actions/set_req_purchase_modes.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set_req_purchase_modes.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_req_purchase_modes.html"
   },
   {
    "name": "get_vehicle",
@@ -4351,8 +4326,8 @@
     "slayer_tu",
     "territories"
    ],
-   "doc": "docs/script/api/player/actions/try_get_vehicle.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/try_get_vehicle.html"
+   "doc": "docs/script/api/player/actions/get_vehicle.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/get_vehicle.html"
   },
   {
    "name": "force_into_vehicle",
@@ -4381,7 +4356,7 @@
     "scarab"
    ],
    "doc": "docs/script/api/player/actions/force_into_vehicle.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/force_into_vehicle.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/force_into_vehicle.html"
   },
   {
    "name": "set_biped",
@@ -4407,7 +4382,7 @@
     "scarab"
    ],
    "doc": "docs/script/api/player/actions/set_biped.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set_biped.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_biped.html"
   },
   {
    "name": "set_objective_text",
@@ -4454,8 +4429,8 @@
     "stockpile",
     "territories"
    ],
-   "doc": "docs/script/api/player/actions/set_round_card_title.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set_round_card_title.html"
+   "doc": "docs/script/api/player/actions/set_objective_text.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_objective_text.html"
   },
   {
    "name": "set_objective_allegiance_name",
@@ -4485,8 +4460,8 @@
     "speedflag",
     "territories"
    ],
-   "doc": "docs/script/api/player/actions/set_round_card_text.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set_round_card_text.html"
+   "doc": "docs/script/api/player/actions/set_objective_allegiance_name.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_objective_allegiance_name.html"
   },
   {
    "name": "set_objective_allegiance_icon",
@@ -4516,8 +4491,8 @@
     "speedflag",
     "territories"
    ],
-   "doc": "docs/script/api/player/actions/set_round_card_icon.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set_round_card_icon.html"
+   "doc": "docs/script/api/player/actions/set_objective_allegiance_icon.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_objective_allegiance_icon.html"
   },
   {
    "name": "set_primary_respawn_object",
@@ -4549,7 +4524,7 @@
     "slayer_tu"
    ],
    "doc": "docs/script/api/player/actions/set_primary_respawn_object.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set_primary_respawn_object.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_primary_respawn_object.html"
   },
   {
    "name": "get_fireteam",
@@ -4571,7 +4546,7 @@
     "invasion_slayer"
    ],
    "doc": "docs/script/api/player/actions/get_fireteam.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/get_fireteam.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/get_fireteam.html"
   },
   {
    "name": "set_fireteam",
@@ -4595,7 +4570,7 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/player/actions/set_fireteam.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set_fireteam.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_fireteam.html"
   },
   {
    "name": "set_requisition_palette",
@@ -4619,7 +4594,7 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/player/actions/set_requisition_palette.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set_requisition_palette.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_requisition_palette.html"
   },
   {
    "name": "set_loadout_palette",
@@ -4665,7 +4640,7 @@
     "territories"
    ],
    "doc": "docs/script/api/player/actions/set_loadout_palette.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set_loadout_palette.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_loadout_palette.html"
   },
   {
    "name": "get_weapon",
@@ -4695,8 +4670,8 @@
     "juggernaut",
     "stockpile"
    ],
-   "doc": "docs/script/api/player/actions/try_get_weapon.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/try_get_weapon.html"
+   "doc": "docs/script/api/player/actions/get_weapon.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/get_weapon.html"
   },
   {
    "name": "get_armor_ability",
@@ -4723,8 +4698,8 @@
     "slayer_tu",
     "territories"
    ],
-   "doc": "docs/script/api/player/actions/try_get_armor_ability.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/try_get_armor_ability.html"
+   "doc": "docs/script/api/player/actions/get_armor_ability.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/get_armor_ability.html"
   },
   {
    "name": "get_crosshair_target",
@@ -4742,7 +4717,7 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/player/actions/get_crosshair_target.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/get_crosshair_target.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/get_crosshair_target.html"
   },
   {
    "name": "add_weapon",
@@ -4770,7 +4745,7 @@
     "juggernaut"
    ],
    "doc": "docs/script/api/player/actions/add_weapon.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/add_weapon.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/add_weapon.html"
   },
   {
    "name": "set_co_op_spawning",
@@ -4802,7 +4777,7 @@
     "slayer_tu"
    ],
    "doc": "docs/script/api/player/actions/set_co_op_spawning.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set_co_op_spawning.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_co_op_spawning.html"
   },
   {
    "name": "record_griefer_penalty",
@@ -4826,11 +4801,11 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/player/actions/record_griefer_penalty.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/record_griefer_penalty.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/record_griefer_penalty.html"
   },
   {
-   "name": "get_button_time",
-   "alias": "get_button_time, get_button_press_duration",
+   "name": "get_button_press_duration",
+   "alias": "get_button_time",
    "kind": "action",
    "opcode_id": "101",
    "overload": null,
@@ -4845,12 +4820,12 @@
    "blurb": "MCC-exclusive: Detect whether a player is holding a given button down. Intended for debugging purposes only.",
    "example": "for each player do\n   global.number[0] = current_player.get_button_press_duration(jump)\nend",
    "related": null,
-   "signature": "<player>.get_button_time(button) -> number",
+   "signature": "<player>.get_button_press_duration(button) -> number",
    "owner": "player",
    "owner_kind": "type",
    "used_in_gametypes": [],
-   "doc": "docs/script/api/player/actions/get-button-time.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/get-button-time.html"
+   "doc": "docs/script/api/player/actions/get_button_press_duration.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/get_button_press_duration.html"
   },
   {
    "name": "set_vehicle_spawning_enabled",
@@ -4889,8 +4864,8 @@
    "owner": "player",
    "owner_kind": "type",
    "used_in_gametypes": [],
-   "doc": "docs/script/api/player/actions/set-vehicle-spawning-enabled.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/set-vehicle-spawning-enabled.html"
+   "doc": "docs/script/api/player/actions/set_vehicle_spawning_enabled.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_vehicle_spawning_enabled.html"
   },
   {
    "name": "set_respawn_vehicle",
@@ -4928,8 +4903,9 @@
    "signature": "<player>.set_respawn_vehicle(vehicle type: object_type)",
    "owner": "player",
    "owner_kind": "type",
-   "note": "Documented in RVT source XML only; no page on the published site.",
-   "used_in_gametypes": []
+   "used_in_gametypes": [],
+   "doc": "docs/script/api/player/actions/set_respawn_vehicle.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/set_respawn_vehicle.html"
   },
   {
    "name": "score",
@@ -4942,7 +4918,7 @@
    "owner": "team",
    "owner_kind": "type",
    "doc": "docs/script/api/team/properties/score.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/team/properties/score.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/team/properties/score.html"
   },
   {
    "name": "script_stat",
@@ -4955,7 +4931,7 @@
    "owner": "team",
    "owner_kind": "type",
    "doc": "docs/script/api/team/properties/script_stat.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/team/properties/script_stat.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/team/properties/script_stat.html"
   },
   {
    "name": "has_alliance_status",
@@ -4986,7 +4962,7 @@
     "headhunter"
    ],
    "doc": "docs/script/api/team/conditions/has_alliance_status.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/team/conditions/has_alliance_status.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/team/conditions/has_alliance_status.html"
   },
   {
    "name": "has_any_players",
@@ -5018,7 +4994,7 @@
     "territories"
    ],
    "doc": "docs/script/api/team/conditions/has_any_players.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/team/conditions/has_any_players.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/team/conditions/has_any_players.html"
   },
   {
    "name": "get_scoreboard_pos",
@@ -5048,7 +5024,7 @@
     "stockpile"
    ],
    "doc": "docs/script/api/team/actions/get_scoreboard_pos.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/team/actions/get_scoreboard_pos.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/team/actions/get_scoreboard_pos.html"
   },
   {
    "name": "set_co_op_spawning",
@@ -5080,7 +5056,7 @@
     "slayer_tu"
    ],
    "doc": "docs/script/api/team/actions/set_co_op_spawning.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/team/actions/set_co_op_spawning.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/team/actions/set_co_op_spawning.html"
   },
   {
    "name": "set_primary_respawn_object",
@@ -5112,7 +5088,7 @@
     "slayer_tu"
    ],
    "doc": "docs/script/api/team/actions/set_primary_respawn_object.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/team/actions/set_primary_respawn_object.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/team/actions/set_primary_respawn_object.html"
   },
   {
    "name": "set_vehicle_spawning_enabled",
@@ -5150,8 +5126,9 @@
    "signature": "<team>.set_vehicle_spawning_enabled(enable: bool)",
    "owner": "team",
    "owner_kind": "type",
-   "note": "Documented in RVT source XML only; no page on the published site.",
-   "used_in_gametypes": []
+   "used_in_gametypes": [],
+   "doc": "docs/script/api/team/actions/set_vehicle_spawning_enabled.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/team/actions/set_vehicle_spawning_enabled.html"
   },
   {
    "name": "set_respawn_vehicle",
@@ -5189,8 +5166,9 @@
    "signature": "<team>.set_respawn_vehicle(vehicle type: object_type)",
    "owner": "team",
    "owner_kind": "type",
-   "note": "Documented in RVT source XML only; no page on the published site.",
-   "used_in_gametypes": []
+   "used_in_gametypes": [],
+   "doc": "docs/script/api/team/actions/set_respawn_vehicle.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/team/actions/set_respawn_vehicle.html"
   },
   {
    "name": "is_zero",
@@ -5233,7 +5211,7 @@
     "territories"
    ],
    "doc": "docs/script/api/timer/conditions/is_zero.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/timer/conditions/is_zero.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/timer/conditions/is_zero.html"
   },
   {
    "name": "set_rate",
@@ -5282,7 +5260,7 @@
     "territories"
    ],
    "doc": "docs/script/api/timer/actions/set_rate.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/timer/actions/set_rate.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/timer/actions/set_rate.html"
   },
   {
    "name": "reset",
@@ -5322,7 +5300,7 @@
     "territories"
    ],
    "doc": "docs/script/api/timer/actions/reset.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/timer/actions/reset.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/timer/actions/reset.html"
   },
   {
    "name": "set_text",
@@ -5362,7 +5340,7 @@
     "territories"
    ],
    "doc": "docs/script/api/widget/actions/set_text.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/widget/actions/set_text.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/widget/actions/set_text.html"
   },
   {
    "name": "set_value_text",
@@ -5388,7 +5366,7 @@
     "scarab"
    ],
    "doc": "docs/script/api/widget/actions/set_value_text.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/widget/actions/set_value_text.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/widget/actions/set_value_text.html"
   },
   {
    "name": "set_meter_params",
@@ -5412,7 +5390,7 @@
    "owner_kind": "type",
    "used_in_gametypes": [],
    "doc": "docs/script/api/widget/actions/set_meter_params.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/widget/actions/set_meter_params.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/widget/actions/set_meter_params.html"
   },
   {
    "name": "set_icon",
@@ -5440,7 +5418,7 @@
     "speedpile"
    ],
    "doc": "docs/script/api/widget/actions/set_icon.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/widget/actions/set_icon.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/widget/actions/set_icon.html"
   },
   {
    "name": "set_visibility",
@@ -5485,49 +5463,20 @@
     "territories"
    ],
    "doc": "docs/script/api/widget/actions/set_visibility.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/widget/actions/set_visibility.html"
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/widget/actions/set_visibility.html"
   },
   {
-   "name": "hud_target_object_team",
-   "kind": "member",
-   "type": "team",
-   "read_only": true,
-   "owner": "unnamed",
+   "name": "call_haloscript_function",
+   "kind": "action",
+   "owner": "game",
    "owner_kind": "namespace",
-   "signature": "hud_target_object_team : team (read-only)",
-   "blurb": null,
+   "args": [],
+   "signature": "game.call_haloscript_function(...)",
+   "blurb": "Calls a HaloScript function. Added to the MCC build of Halo: Reach in July 2023; see the page for details and caveats.",
    "source": "site only",
    "used_in_gametypes": [],
-   "doc": "docs/script/api/ns_unnamed/hud_target_object_team.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/hud_target_object_team.html"
-  },
-  {
-   "name": "unk_14_team",
-   "kind": "member",
-   "type": "team",
-   "read_only": true,
-   "owner": "unnamed",
-   "owner_kind": "namespace",
-   "signature": "unk_14_team : team (read-only)",
-   "blurb": null,
-   "source": "site only",
-   "used_in_gametypes": [],
-   "doc": "docs/script/api/ns_unnamed/unk_14_team.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/unk_14_team.html"
-  },
-  {
-   "name": "unk_15_team",
-   "kind": "member",
-   "type": "team",
-   "read_only": true,
-   "owner": "unnamed",
-   "owner_kind": "namespace",
-   "signature": "unk_15_team : team (read-only)",
-   "blurb": null,
-   "source": "site only",
-   "used_in_gametypes": [],
-   "doc": "docs/script/api/ns_unnamed/unk_15_team.md",
-   "source_url": "https://sopitive.github.io/ReachVariantEditor/script/api/ns_unnamed/unk_15_team.html"
+   "doc": "docs/script/api/ns_game/actions/call_haloscript_function.md",
+   "source_url": "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/actions/call_haloscript_function.html"
   }
  ],
  "gametypes": [

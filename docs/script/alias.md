@@ -2,22 +2,26 @@
 title: "Aliases"
 section: "Scripting language"
 path: "docs/script/alias.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/alias.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/alias.html"
 ---
 
 # Aliases
 
 Megalo only supports a limited number of variables; however, you can define aliases, or custom names, for each variable. Once defined, an alias can be used in any context where the original variable could be used.
 
-    alias is_zombie = player.number[0]
+``` megalo
+alias is_zombie = player.number[0]
 
-    for each player do
-       if current_player.is_zombie == 1 then
-          --
-          -- ...
-          --
-       end
-    end
+for each player do
+   if current_player.is_zombie == 1 then
+      --
+      -- ...
+      --
+   end
+end
+```
+
+You can also alias certain values that are specific to argument types, such as object types:
 
 ``` megalo
 alias temp_int_00   = global.number[0]
@@ -108,6 +112,20 @@ if global.number[0] == example_alias then
 end
 ```
 
+Shadowing is affected by scoping:
+
+``` megalo
+alias example = 1
+
+for each player do
+   alias example = 5 -- Shadows the other alias.
+   
+   current_player.number[0] = example
+end
+-- The "shadowing" alias isn't in-scope anymore. The alias that was once shadowed 
+-- is now available: `example` is now `1`.
+```
+
 ## Allocation to aliases
 
 Variables can be allocated to aliases dynamically. That is: you can ask for a variable of a given type, without having to manually specify the variable's index.
@@ -127,6 +145,12 @@ alias some_alias = global.number[0]
 -- there's no guarantee that `example` will refer to any specific global.number 
 -- variable, there *is* a guarantee that it *won't* refer to `global.number[0]`.
 alias example  = allocate global.number
+```
+
+You can also allocate [temporary variables](api/ns_temporaries.md) using a special syntax:
+
+``` megalo
+alias my_temporary_variable = allocate temporary number
 ```
 
 ### Collision warnings
@@ -202,53 +226,55 @@ An alias's name can't begin with a numeric digit, and can't contain square brack
 
 Broadly speaking, an alias can't shadow anything built-in:
 
-    --
-    -- These next few rules apply to both relative and absolute aliases, even though 
-    -- relative aliases wouldn't *always* shadow built-ins in these cases.
-    --
+``` megalo
+--
+-- These next few rules apply to both relative and absolute aliases, even though 
+-- relative aliases wouldn't *always* shadow built-ins in these cases.
+--
 
-    -- ERROR: An alias's name can never be the name of a keyword.
-    alias do       = player.number[0] -- relative will fail
-    alias if       = global.number[0] -- absolute will fail
-    alias allocate = allocate temporary number -- fails
+-- ERROR: An alias's name can never be the name of a keyword.
+alias do       = player.number[0] -- relative will fail
+alias if       = global.number[0] -- absolute will fail
+alias allocate = allocate temporary number -- fails
 
-    -- ERROR: An alias's name can never be a namespace name.
-    alias enums = player.number[0] -- relative will fail
-    alias game  = global.number[0] -- absolute will fail
+-- ERROR: An alias's name can never be a namespace name.
+alias enums = player.number[0] -- relative will fail
+alias game  = global.number[0] -- absolute will fail
 
-    -- ERROR: An alias's name can never be the name of a built-in type.
-    alias player        = global.number[0]
-    alias timer         = global.number[0]
-    alias script_traits = global.number[0]
-    alias script_widget = global.number[0]
+-- ERROR: An alias's name can never be the name of a built-in type.
+alias player        = global.number[0]
+alias timer         = global.number[0]
+alias script_traits = global.number[0]
+alias script_widget = global.number[0]
 
-    --
-    -- The above rules apply even if the alias is relative. The below rules take into 
-    -- account whether the alias is relative or absolute.
-    --
+--
+-- The above rules apply even if the alias is relative. The below rules take into 
+-- account whether the alias is relative or absolute.
+--
 
-    -- ERROR: Shadows non-namespaced built-in values
-    alias none            = global.number[0] -- a value for several different types
-    --
-    alias announce_slayer = global.number[0] -- a  Sound value
-    alias box             = global.number[0] -- a  Shape value
-    alias enemies         = global.number[0] -- a  Player Set value
-    alias warthog         = global.number[0] -- an Object Type value
-    --
-    -- Note that `alias none = player.number[0]` would succeed, because `player.none` 
-    -- doesn't a shadow built-in value name.
+-- ERROR: Shadows non-namespaced built-in values
+alias none            = global.number[0] -- a value for several different types
+--
+alias announce_slayer = global.number[0] -- a  Sound value
+alias box             = global.number[0] -- a  Shape value
+alias enemies         = global.number[0] -- a  Player Set value
+alias warthog         = global.number[0] -- an Object Type value
+--
+-- Note that `alias none = player.number[0]` would succeed, because `player.none` 
+-- doesn't a shadow built-in value name.
 
-    -- ERROR: Shadows action `rand`
-    alias rand = global.number[0]
+-- ERROR: Shadows action `rand`
+alias rand = global.number[0]
 
-    -- ERROR: Shadows action `object.set_waypoint_visibility`
-    alias set_waypoint_visibility = object.number[0]
+-- ERROR: Shadows action `object.set_waypoint_visibility`
+alias set_waypoint_visibility = object.number[0]
 
-    -- ERROR: Shadows condition `object.shape_contains`
-    alias shape_contains = object.number[0]
+-- ERROR: Shadows condition `object.shape_contains`
+alias shape_contains = object.number[0]
 
-    -- ERROR: Shadows property `player.biped`
-    alias biped = player.number[0]
+-- ERROR: Shadows property `player.biped`
+alias biped = player.number[0]
 
-    -- ERROR: Shadows access to `player.timer` variables
-    alias timer = player.number[0]
+-- ERROR: Shadows access to `player.timer` variables
+alias timer = player.number[0]
+```

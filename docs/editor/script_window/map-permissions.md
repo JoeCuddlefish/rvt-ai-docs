@@ -2,7 +2,7 @@
 title: "Map Permissions"
 section: "Editor: script window"
 path: "docs/editor/script_window/map-permissions.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/script_window/map-permissions.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/script_window/map-permissions.html"
 ---
 
 # Map Permissions

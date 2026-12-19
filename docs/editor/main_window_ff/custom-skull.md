@@ -2,7 +2,7 @@
 title: "Custom Skulls"
 section: "Editor: Firefight window"
 path: "docs/editor/main_window_ff/custom-skull.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/editor/main_window_ff/custom-skull.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/editor/main_window_ff/custom-skull.html"
 ---
 
 # Custom Skulls

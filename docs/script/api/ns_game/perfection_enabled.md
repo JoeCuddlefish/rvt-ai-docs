@@ -2,7 +2,7 @@
 title: "game.perfection_enabled"
 section: "Script API reference"
 path: "docs/script/api/ns_game/perfection_enabled.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/perfection_enabled.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/perfection_enabled.html"
 api_kind: "member"
 owner: "game"
 signature: "game.perfection_enabled : number (read-only)"

@@ -1,27 +1,40 @@
 import os, re, json, glob, subprocess, shutil, textwrap
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
-SITE="/home/claude/site"; BASE="https://sopitive.github.io/ReachVariantEditor/"
+SITE="/home/claude/cobbpages"; BASE="https://davidjcobb.github.io/ReachVariantEditor/"
+SUPP="/home/claude/site"; SBASE="https://sopitive.github.io/ReachVariantEditor/"
+SUPP_PAGES=["script/api/player-traits.html","concepts/game-variants.html"]
 OUT="/home/claude/out/rvt-ai-docs"
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
 api=json.load(open('/home/claude/build/api_raw.json'))
 E_,T_=api['entries'],api['types']
-fix={('unnamed','member','target_team'):('script/api/ns_unnamed/hud_target_player_team.html','hud_target_player_team'),
-     ('player','property','money'):('script/api/player/properties/unknown_09.html','unknown_09'),
-     ('player','action','get_button_press_duration'):('script/api/player/actions/get-button-time.html','get_button_time'),
-     ('player','action','set_vehicle_spawning_enabled'):('script/api/player/actions/set-vehicle-spawning-enabled.html',None)}
-for e in E_:
-    k=(e['owner'],e['kind'],e['name'])
-    if k in fix:
-        p,n=fix[k]; e['page']=p
-        if n: e['alias']=e['name'] if not e.get('alias') else e['alias']+', '+e['name']; e['signature']=e['signature'].replace(e['name'],n,1); e['name']=n
-for n in ('hud_target_object_team','unk_14_team','unk_15_team'):
-    E_.append({'name':n,'kind':'member','type':'team','read_only':True,'owner':'unnamed','owner_kind':'namespace',
-               'signature':f'{n} : team (read-only)','blurb':None,'page':f'script/api/ns_unnamed/{n}.html','source':'site only'})
+redirect={}
+for p in glob.glob(SITE+'/**/*.html',recursive=True):
+    t=open(p,encoding='utf-8').read()
+    mm=re.search(r'http-equiv="refresh" content="0; url=([^"]+)"',t)
+    if mm:
+        rel=os.path.relpath(p,SITE); redirect[rel]=os.path.normpath(os.path.join(os.path.dirname(rel),mm.group(1)))
+LINKFIX={'editor/main_window_ff/concepts/firefight.html':'concepts/firefight.html','script/api/game/sudden_death_time.html':'script/api/ns_game/sudden_death_time.html',
+ 'script/api/ns_enums/damage_reporting_mod.html':'script/api/ns_enums/damage_reporting_modifier.html','script/api/ns_game/show_message_to.html':'script/api/ns_game/actions/show_message_to.html',
+ 'script/api/object_type.html':'script/api/object-type.html','script/api/unnamed/hud_target_player.html':'script/api/ns_unnamed/hud_target_player.html',
+ 'script/api/unnamed/local_player.html':'script/api/ns_unnamed/local_player.html','script/api/unnamed/members/round_timer.html':'script/api/ns_game/round_timer.html',
+ 'script/api/widget/set_text.html':'script/api/widget/actions/set_text.html'}
+pg2e={e['page']:e for e in E_ if e['page']}
+for old,new in redirect.items():
+    e=pg2e.get(new); oldname=os.path.basename(old)[:-5]
+    if e and oldname!=e['name']:
+        al=[a.strip() for a in (e.get('alias') or '').split(',') if a.strip()]
+        if oldname not in al: al.append(oldname)
+        e['alias']=', '.join(al)
+E_.append({'name':'call_haloscript_function','kind':'action','owner':'game','owner_kind':'namespace','args':[],
+           'signature':'game.call_haloscript_function(...)','blurb':'Calls a HaloScript function. Added to the MCC build of Halo: Reach in July 2023; see the page for details and caveats.',
+           'page':'script/api/ns_game/actions/call_haloscript_function.html','source':'site only'})
 for e in E_:
     if not e['page']: e['note']='Documented in RVT source XML only; no page on the published site.'
 # ---------- page list & order
 pages=[os.path.relpath(p,SITE) for p in glob.glob(SITE+'/**/*.html',recursive=True) if '/resources/' not in p]
+pages=[p for p in pages if p not in redirect]+SUPP_PAGES
+srcroot=lambda p:(SUPP,SBASE) if p in SUPP_PAGES else (SITE,BASE)
 def order(p):
     sec=['index.html','tools.html','concepts/','script/syntax','script/','script/api/index','script/api/','editor/main_window/','editor/script_window/','editor/main_window_ff/']
     i=next((n for n,s in enumerate(sec) if p.startswith(s)),99)
@@ -32,13 +45,14 @@ def order(p):
     return (i,'',0 if p.endswith('index.html') else 1,p)
 pages.sort(key=order)
 md_path=lambda p:'docs/'+p[:-5]+'.md'
-pageset=set(pages)
+redirect.update(LINKFIX)
+pageset=set(pages)|set(redirect)
 by_page={}
 for e in E_:
     if e['page']: by_page[e['page']]=e
 type_by_page={t['page']:t for t in T_ if t['page']}
 # ---------- gametypes
-GT=sorted(glob.glob(SITE+'/resources/commented_variants/*.txt'))
+GT=sorted(glob.glob(SUPP+'/resources/commented_variants/*.txt'))
 gt_src={os.path.basename(g)[:-4]:open(g,encoding='utf-8').read() for g in GT}
 def strip_comments(s): return re.sub(r'--[^\n]*','',s)
 gt_nc={k:strip_comments(v) for k,v in gt_src.items()}
@@ -59,23 +73,34 @@ pretty=lambda k:' '.join(w.upper() if w in('ctf','koth','tu') else w.capitalize(
 def rewrite(md,frm):
     def r(m):
         text,url=m.group(1),m.group(2)
-        if url.startswith(BASE):
-            path,_,frag=url[len(BASE):].partition('#')
+        for B_ in (BASE,SBASE):
+            if not url.startswith(B_): continue
+            path,_,frag=url[len(B_):].partition('#')
+            path=redirect.get(path,path)
+            if B_==SBASE and path not in SUPP_PAGES and os.path.exists(os.path.join(SITE,path)): pass
+            elif B_==SBASE and path not in SUPP_PAGES: break
             if path in pageset:
                 rel=os.path.relpath(md_path(path),os.path.dirname(frm)) if frm else md_path(path)
                 return f'[{text}]({rel}{"#"+frag if frag else ""})'
         return m.group(0)
     return re.sub(r'\[((?:[^\[\]]|\[[^\]]*\])*)\]\((https?://[^)\s]+)\)',r,md)
 def convert(p):
-    s=BeautifulSoup(open(os.path.join(SITE,p),encoding='utf-8'),'html.parser')
+    R,BB=srcroot(p)
+    s=BeautifulSoup(open(os.path.join(R,p),encoding='utf-8'),'html.parser')
     m=s.find('main')
     for t in m.find_all(['script','iframe','img','video','button']): t.decompose()
-    url=urljoin(BASE,p); b=s.find('base')
+    url=urljoin(BB,p); b=s.find('base')
     lb=urljoin(url,b['href']) if b and b.get('href') else url
     for v in m.select('code var, code em, code i, code b'): v.unwrap()
-    for pre in m.find_all('pre'): (pre.find('code') or pre)['class']=['megalo']
+    for pre in m.find_all('pre'): (pre.find('code') or pre)['class']=['text' if p=='cli.html' else 'megalo']
     for a in m.find_all('a',href=True):
-        if not re.match(r'^(https?:|mailto:|#)',a['href']): a['href']=urljoin(lb,a['href'])
+        h=a['href']
+        if re.match(r'^(https?:|mailto:|#)',h): continue
+        cands=[urljoin(lb,h),urljoin(url,h)]
+        def ok(u):
+            pth=u[len(BB):].split('#')[0] if u.startswith(BB) else None
+            return pth is not None and (os.path.exists(os.path.join(R,pth)) or pth in SUPP_PAGES)
+        a['href']=next((c for c in cands if ok(c)),cands[0])
     md=subprocess.run(['pandoc','-f','html','-t','gfm-raw_html','--wrap=none'],input=str(m),capture_output=True,text=True).stdout
     md=re.sub(r'\n{3,}','\n\n',md).strip()
     h1=m.find('h1'); title=h1.get_text(' ',strip=True) if h1 else None
@@ -99,10 +124,11 @@ for p in pages:
     if p=='concepts/game-variants.html':
         title='Commented Game Variants'
         rows='\n'.join(f'- [{pretty(k)}](../../examples/gametypes/{k}.txt) — {len(v.splitlines())} lines' for k,v in gt_src.items())
-        md=f"# {title}\n\nThe published site loads these scripts with JavaScript, so they're stored here as plain-text files. They are Halo: Reach's built-in gametypes (plus a few community and Bungie-made variants), decompiled and commented by the community. Use them as worked examples of real Megalo code.\n\nSee [the gametype index](../../examples/README.md) for the script options, events and API functions each one uses.\n\n{rows}\n"
-    title={'tools.html':'Tools','script/bool.html':'Booleans'}.get(p) or title or p
+        md=f"# {title}\n\nThese scripts come from the Commented Game Variants page of the sopitive/ReachVariantEditor fork. That page loads them with JavaScript, so they're stored here as plain-text files. They're commented scripts for Halo: Reach's built-in gametypes and a few other variants. Use them as worked examples of real Megalo code.\n\nSee [the gametype index](../../examples/README.md) for the script options, events and API functions each one uses.\n\n{rows}\n"
+    title=title or p
     md=md.replace('``` megalo\n```','').strip()
-    fm={'title':title,'section':section(p),'path':out,'source_url':urljoin(BASE,p)}
+    fm={'title':title,'section':section(p),'path':out,'source_url':urljoin(srcroot(p)[1],p)}
+    if p in SUPP_PAGES: fm['supplement']='From the sopitive/ReachVariantEditor fork; not on the official site.'
     extra=''
     if e:
         fm.update({'api_kind':e['kind'],'owner':e['owner'],'signature':e['signature'],'returns':e.get('returns'),
@@ -118,7 +144,7 @@ for p in pages:
     if extra:
         md=re.sub(r'^(# .*\n)',lambda m:m.group(1)+'\n'+extra.lstrip('\n')+'\n',md,count=1) if md.startswith('# ') else f'# {title}\n{extra}\n\n'+md
     elif not md.startswith('# '): md=f'# {title}\n\n'+md
-    else: md=re.sub(r'^# .*',f'# {title}',md,count=1) if p in('tools.html','script/bool.html') else md
+    else: md=re.sub(r'^# .*',f'# {title}',md,count=1) if False else md
     if e and e['page']: e['doc']=out
     if t: t['doc']=out
     content=yaml(fm)+'\n\n'+md+'\n'
@@ -139,7 +165,7 @@ for k,v in gt_src.items():
     gt_info.append({'name':k,'title':pretty(k),'file':f'examples/gametypes/{k}.txt','lines':len(v.splitlines()),
         'script_options':[o[0] for o in opts],'widgets':len(set(re.findall(r'script_widget\[(\d+)\]',v))),
         'traits':len(set(re.findall(r'script_traits\[(\d+)\]',v))),'events':events,'functions_used':funcs})
-lines=["# Commented gametypes (examples)","","Halo: Reach's built-in gametypes plus a few Bungie-made and community variants, decompiled and commented by the community. Each file is a complete Megalo script you can read as a worked example. They are taken from the ReachVariantTool documentation site's *Commented Game Variants* page.","","The details below were extracted automatically from each script. Function matching is by name, so a function shared by several types (for example `set_waypoint_icon`) is counted wherever that name is called.",""]
+lines=["# Commented gametypes (examples)","","Commented Megalo scripts for Halo: Reach's built-in gametypes and a few other variants. Each file is a complete script you can read as a worked example. They come from the *Commented Game Variants* page of the [sopitive/ReachVariantEditor](https://sopitive.github.io/ReachVariantEditor/concepts/game-variants.html) fork. They were written for older RVT versions, so some may use older function names; `api/api.json` lists those as aliases.","","The details below were extracted automatically from each script. Function matching is by name, so a function shared by several types (for example `set_waypoint_icon`) is counted wherever that name is called.",""]
 for g in gt_info:
     lines+= [f"## {g['title']}",f"File: [{g['file']}](gametypes/{g['name']}.txt) · {g['lines']} lines · {g['widgets']} HUD widgets · {g['traits']} trait sets",""]
     if g['script_options']: lines.append('Script option aliases: '+', '.join(f'`{o}`' for o in g['script_options']))

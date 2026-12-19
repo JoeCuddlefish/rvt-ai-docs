@@ -1,16 +1,17 @@
 ---
-title: "game.grace_period_time"
+title: "game.grace_period"
 section: "Script API reference"
-path: "docs/script/api/ns_game/grace_period_time.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/grace_period_time.html"
+path: "docs/script/api/ns_game/grace_period.md"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/grace_period.html"
 api_kind: "member"
 owner: "game"
-signature: "game.grace_period_time : number (read-only)"
+signature: "game.grace_period : number (read-only)"
+aliases: ["grace_period_time"]
 ---
 
-# game.grace_period_time
+# game.grace_period
 
-**Signature:** `game.grace_period_time : number (read-only)`  
+**Signature:** `game.grace_period : number (read-only)`  
 **Kind:** member on `game`
 
 Type: [Number](../number.md)

@@ -2,7 +2,7 @@
 title: "game.dont_team_restrict_chat"
 section: "Script API reference"
 path: "docs/script/api/ns_game/dont_team_restrict_chat.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/ns_game/dont_team_restrict_chat.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/dont_team_restrict_chat.html"
 api_kind: "member"
 owner: "game"
 signature: "game.dont_team_restrict_chat : number (read-only)"

@@ -2,7 +2,7 @@
 title: "player.add_weapon"
 section: "Script API reference"
 path: "docs/script/api/player/actions/add_weapon.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/player/actions/add_weapon.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/actions/add_weapon.html"
 api_kind: "action"
 owner: "player"
 signature: "<player>.add_weapon(weapon: object)"
@@ -39,10 +39,10 @@ global.player[0].add_weapon(global.object[0])
 ## See also
 
 - [object.add_weapon](../../object/actions/add_weapon.md)
+- [object.get_carrier](../../object/actions/get_carrier.md)
 - [object.is_in_use](../../object/conditions/is_in_use.md)
 - [object.remove_weapon](../../object/actions/remove_weapon.md)
-- [object.try_get_carrier](../../object/actions/try_get_carrier.md)
 - [player.frag_grenades](../accessors/frag_grenades.md)
+- [player.get_armor_ability](get_armor_ability.md)
+- [player.get_weapon](get_weapon.md)
 - [player.plasma_grenades](../accessors/plasma_grenades.md)
-- [player.try_get_armor_ability](try_get_armor_ability.md)
-- [player.try_get_weapon](try_get_weapon.md)

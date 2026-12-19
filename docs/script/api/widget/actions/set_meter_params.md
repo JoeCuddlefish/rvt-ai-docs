@@ -2,7 +2,7 @@
 title: "widget.set_meter_params"
 section: "Script API reference"
 path: "docs/script/api/widget/actions/set_meter_params.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/widget/actions/set_meter_params.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/widget/actions/set_meter_params.html"
 api_kind: "action"
 owner: "widget"
 signature: "<widget>.set_meter_params(type)"

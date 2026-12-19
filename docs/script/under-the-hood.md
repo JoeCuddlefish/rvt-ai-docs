@@ -2,7 +2,7 @@
 title: "Under the hood"
 section: "Scripting language"
 path: "docs/script/under-the-hood.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/under-the-hood.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/under-the-hood.html"
 ---
 
 # Under the hood
@@ -23,9 +23,15 @@ Gametype script code uses a struct-of-arrays approach for storage. Rather than p
 
 Triggers contain a data structure that is, internally, called an "action scope." This data structure contains the indices of the trigger's first condition and first action, as well as the number of conditions and actions inside of the trigger: the trigger defines its contents as slices of the condition and action arrays. This approach on its own would not allow conditions and actions to be interleaved; Bungie accomplished that by having each condition specify the index (within the containing trigger, not the overall list) of the action it precedes.
 
-(This is all part of the overall design for game variant data: nothing inside of a game varant is heap-allocated, and there don't appear to be any internal pointers. All lists are stored in fixed-size memory regions. This extends even to the string table: the max uncompressed size is 0x4C00 bytes, and so there's a region that large within the in-memory game variant struct.)
+(This is all part of the overall design for game variant data: nothing inside of a game variant is heap-allocated, and there don't appear to be any internal pointers. All lists are stored in fixed-size memory regions. This extends even to the string table: the max uncompressed size is 0x4C00 bytes, and so there's a region that large within the in-memory game variant struct.)
 
-It would hypothetically be possible to "overlap" triggers: if two triggers start with identical opcodes, then they could share those opcodes. This is not an easy optimization to implement, however, and because of the way opcode interleaving works, I don't expect that there would even be many opportunities to use it. An even more challenging optimization would be to overlap triggers whenver it is possible to do so, such as by having one trigger share the *middle* of some other trigger, or having a trigger share identical conditions and actions with different other triggers. (There are other data values on conditions that would need to be dealt with as well; see the next section.)
+#### A potential optimization
+
+It would hypothetically be possible to "overlap" triggers. If trigger `A`'s actions (ignoring any interleaved conditions) are exactly identical to a subset of trigger `B`'s actions (again ignoring any interleaved conditions), then a game variant would really only need to store trigger `B`'s actions, with trigger `A` using a slice of those. (Sharing conditions would be harder, since conditions store additional data values that help to define the structure of their containing trigger (see next section).)
+
+Unfortunately, implementing this optimization within ReachVariantTool, specifically, would be highly impractical. ReachVariantTool stores triggers in memory without using the "slices of global lists" approach used by the file format itself. In memory, each loaded trigger stores a `std::vector<Opcode*>`, and when saving, we traverse each trigger to build the "all conditions" and "all actions" arrays and serialize triggers as slices of each. In other words: for the compiler to apply this optimization, it'd have to be carefully designed to predict the future, in a way that feels like a breeding ground for potential bugs.
+
+In order for this optimization to be viable within ReachVariantTool, the program would have to be redesigned to store a Megalo script in memory the same way it's stored in a game variant file: an array of all conditions; an array of all actions; and triggers (and action scopes generally) defining slices of each array. Triggers could at least be given accessors that adapt the data, so it can still be accessed as a flat, sequential, interleaved list of opcodes per-trigger.
 
 ### Execution
 
@@ -33,8 +39,7 @@ In order to execute a trigger, the game loops over every action inside the trigg
 
 The qualifier "in sum" here refers to the fact that conditions can be linked with "and" relationships or, alternatively, with "or" relationships. Conditions each have an "or group" value, an arbitrary integer; consecutive conditions with the same "or group" value are considered "or"-linked. Conditions fail in sum if any "and"-linked condition fails, or if all of a set of "or"-linked conditions fail.
 
-```
-            
+``` megalo
 MegaloActionScope::Execute(const MegaloScriptCode& script) const {
    size_t ci = 0; // condition index
    for(size_t ai = 0; ai < this->action_count; ++ai) {
@@ -49,7 +54,7 @@ MegaloActionScope::Execute(const MegaloScriptCode& script) const {
       for(; ci < this->condition_count; ++ci) {
          const auto& condition = script.conditions[this->condition_start + ci];
 
-         if (condition.exec_before > i)
+         if (condition.exec_before > ai)
             //
             // This condition applies to actions later in the trigger.
             //
@@ -90,8 +95,7 @@ There are five kinds of values to which one can define a reference: integers, ob
 
 Explicit handle references are single values — enums, which indicate specific, globally-accessible handles; for example, `current_object`, `local_player`, and all global and temporary handle variables in Megalo.
 
-```
-            
+``` megalo
 enum class explicit_object_handle : int8_t;
 enum class explicit_player_handle : int8_t;
 enum class explicit_team_handle   : int8_t;
@@ -107,8 +111,7 @@ union explicit_handle_union {
 
 Handle reference operands in Megalo, then, resemble the following, using object handles as an example:
 
-```
-            
+``` megalo
 enum class object_reference_kind : uint8_t;
 
 class object_reference {
@@ -137,8 +140,7 @@ Complicating matters slightly is the fact that properties are also represented i
 
 Numeric references are slightly different. First, I'll illustrate this with timers:
 
-```
-            
+``` megalo
 enum class timer_reference_kind : uint8_t;
 
 class timer_reference {
@@ -162,8 +164,7 @@ If the operand is a reference to a built-in timer, like the game's round timer, 
 
 Integer references are essentially the same, except that they can also refer to an integer constant — a signed 16-bit value:
 
-```
-            
+``` megalo
 enum class integer_reference_kind : uint8_t;
 
 class integer_reference {
@@ -185,7 +186,7 @@ As with handles, integer property references on handle references (e.g. read-acc
 
 The mid-July 2023 update to Halo: The Master Chief Collection backported a number of scripting features from Halo 4 to Halo: Reach. One of these is temporary variables. Their implementation differs between numeric and handle references, naturally. Temporary integer variables are identified by a `kind` value and a `target_index`. Temporary handle variables are identified as new explicit handle references — that is, new values in the `explicit_object_handle`, `explicit_player_handle`, and `explicit_team_handle` enumerations shown above.
 
-Temporary variables don't need to be declared within the gametype metadata; the game always has room for them; they always exist. When you declare a temporary variable in MegaloEdit, the official editor for Halo: Reach gametypes, it handles this by just compiling in an assignment to zero-or-none. It automatically allocates temporary variables based on block scoping, similarly to [allocation to aliases](alias.md) in ReachVariantTool. One important difference between the editors is that MegaloEdit is capable of "spilling over" into unused global variables if a script runs out of temporary variables. MegaloEdit can do this because all non-temporary variables must be declared before all script code, so even with a single-pass parser, it always knows which variables are used and which are not. ReachVariantTool, by contrast, also uses a single-pass parser but allows variable declarations (and implicit instantiation: using an undeclared variable automatically declares it) anywhere in the script, and so when ReachVariantTool encounters an allocation-to-alias, it can't know for sure that any given global variable will *stay* unused through the rest of the script, and so can't safely spill extra temporaries to globals.
+Temporary variables don't need to be declared within the gametype metadata; the game always has room for them; they always exist. When you declare a temporary variable in MegaloEdit, the official editor for Halo: Reach gametypes, it handles this by just compiling in an assignment to the initial value you specify. It automatically allocates temporary variables based on block scoping, similarly to [allocation to aliases](alias.md) in ReachVariantTool. One important difference between the editors is that MegaloEdit is capable of "spilling over" into unused global variables if a script runs out of temporary variables. MegaloEdit can do this because all non-temporary variables must be declared before all script code, so even with a single-pass parser, it always knows which variables are used and which are not. ReachVariantTool, by contrast, also uses a single-pass parser but allows variable declarations (and implicit instantiation: using an undeclared variable automatically declares it) anywhere in the script, and so when ReachVariantTool encounters an allocation-to-alias, it can't know for sure that any given global variable will *stay* unused through the rest of the script, and so can't safely spill extra temporaries to globals.
 
 (And in case it needs to be said: when MegaloEdit spills to globals, it still uses block-scoping. Once a spilled temporary variable goes out of scope, the global used to back it is considered free for use by any temporaries that spill later on.)
 

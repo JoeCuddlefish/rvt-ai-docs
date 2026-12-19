@@ -2,7 +2,7 @@
 title: "object.apply_shape_color_from_player_member"
 section: "Script API reference"
 path: "docs/script/api/object/actions/apply_shape_color_from_player_member.md"
-source_url: "https://sopitive.github.io/ReachVariantEditor/script/api/object/actions/apply_shape_color_from_player_member.html"
+source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/actions/apply_shape_color_from_player_member.html"
 api_kind: "action"
 owner: "object"
 signature: "<object>.apply_shape_color_from_player_member(member)"
