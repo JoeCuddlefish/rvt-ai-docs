@@ -2,6 +2,7 @@
 
 Reusable Megalo code and techniques from the community, not part of the official documentation. Each page explains what it does, what it needs and its known limits.
 
+- [Apply velocity to an object](apply-velocity.md): Launch or push any object or player in a chosen direction. push_upward only works upwards. By Sopitive.
 - [Coordinate getter and setter combined](coord-get-set-combined.md): Read an object's coordinates and place another object relative to them, sharing one set of reference points. By EliteCuddlefish.
 - [Coordinate getter](coord-getter.md): Read the x, y, z map position of any object. Megalo has no built-in way to do this. By EliteCuddlefish.
 - [Coordinate setter](coord-setter.md): Move any object to exact x, y, z map coordinates held in variables. By EliteCuddlefish.

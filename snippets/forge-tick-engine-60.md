@@ -28,7 +28,7 @@ For background and what else works in Forge, see [Running scripts in Forge](forg
 
 **The velocity script**
 
-`ApplyVelocity()` is by Sopitive and can be used on its own to launch an object:
+`ApplyVelocity()` is by Sopitive. To use it on its own, see [Apply velocity to an object](apply-velocity.md). Its inputs are:
 
 - `moveObj`: the object to launch.
 - `copyMe`: an object facing the way it should go.
