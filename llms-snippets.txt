@@ -3,9 +3,11 @@
 Reusable Megalo code and techniques from the community, not part of the official documentation. Each page explains what it does, what it needs and its known limits. Each snippet starts with a `<!-- file: PATH -->` line.
 
 - [Coordinate getter](snippets/coord-getter.md): Read the x, y, z map position of any object. Megalo has no built-in way to do this. By EliteCuddlefish.
+- [Day and night cycle](snippets/day-night-cycle.md): Show a clock on screen and make the map darken at night, using a timer, a huge shadow and screen effect objects. Technique from sierra s238.
 - [Local player execution (find the client)](snippets/find-local-player.md): Run code differently on each player's machine, by finding out inside 'on local' which player owns that machine. By EliteCuddlefish and Sopitive.
 - [Forge tick engine (12-30 tps)](snippets/forge-tick-engine.md): Run code continuously in Forge, where normally only 'on init' and 'on object death' triggers run. By EliteCuddlefish.
 - [Object death, health and networking notes](snippets/modding-notes.md): Behaviour the official docs don't mention: killed_object being overwritten, explosions not syncing, health values, and hiding things per player. Technique from Cantaloupe0.
+- [Store several on/off flags in one number](snippets/pack-flags.md): Save variables by using each bit of a number as its own true/false value. How to set, clear, toggle and check a bit. Technique from Sofasleeper5 and sierra s238.
 - [Use a weapon pickup as a button](snippets/pickup-prompt.md): Give players a 'hold to interact' action at a spot on the map, by placing a weapon there and checking who picks it up. Technique from Cantaloupe0.
 - [Put players in pelican and phantom pilot seats](snippets/pilot-seats.md): How to get a player into a pilot or nose gun seat that force_into_vehicle won't fill, with the seat positions. Technique from Cantaloupe0.
 
@@ -236,6 +238,93 @@ for each player do
     script_widget[0].set_text("x = %n", hud_player.player_coord_x)
     script_widget[1].set_text("y = %n", hud_player.player_coord_y)
     script_widget[2].set_text("z = %n", hud_player.player_coord_z)
+end
+```
+
+<!-- file: snippets/day-night-cycle.md -->
+---
+title: "Day and night cycle"
+summary: "Show a clock on screen and make the map darken at night, using a timer, a huge shadow and screen effect objects."
+author: "sierra s238"
+source: "Discord, day cycle script"
+permission: "technique only"
+---
+
+# Day and night cycle
+
+Three separate tricks that can also be used on their own.
+
+## A clock from a timer
+
+Timers display as minutes and seconds, so a timer counting up looks like a clock showing hours and minutes. 720 seconds shows as `12:00`.
+
+- Count up with `set_rate(100%)`. Twelve in-game hours then take 12 real minutes. Use a lower rate for longer days.
+- When the timer reaches 780 (`13:00`), set it back to 60 (`1:00`).
+- Switch between AM and PM once each time the timer reaches 720. The timer stays above 720 for many ticks, so use a flag to make sure it only switches once.
+
+## Darkening the map
+
+- Place one object on the map as the anchor for everything below.
+- At the anchor, spawn a `golf_ball` and scale it to 128000. Spawn a `heavy_barrier` at the same place and attach the ball to it. Together they cast a shadow over the map.
+- Number constants can't go above 32767, so `set_scale(128000)` isn't possible. Put 32000 in a number variable, multiply it by 4, and pass the variable.
+- Spawn everything with `never_garbage_collect`.
+- To bring back daylight, delete the barrier.
+
+## Fading between day and night
+
+The script adds screen effect objects one at a time, so the change looks gradual:
+
+| Time | Change |
+|---|---|
+| 6:00 PM | Add the shadow |
+| 7:00 PM | Add `fx_purple` |
+| 8:30 PM | Add `fx_juicy` |
+| 10:00 PM | Add `fx_orange` |
+| 4:00 AM | Remove `fx_orange` |
+| 4:30 AM | Remove `fx_juicy` |
+| 5:00 AM | Remove `fx_purple` |
+| 6:00 AM | Remove the shadow |
+
+Each step needs its own flag so it only happens once a night. [Store several on/off flags in one number](pack-flags.md) keeps them all in one variable.
+
+**Notes**
+
+- The code below covers the clock only. It was written for this page and hasn't been tested in game.
+- It uses script widget 0, which must exist in the gametype.
+- Give the spawned objects a different label from the anchor, so a search for the anchor can't return one of them.
+
+## Code
+
+```megalo
+alias clock = allocate global.timer
+alias is_pm = allocate global.number
+alias can_switch = allocate global.number
+
+on init: do
+   clock = 600 -- 10:00 AM
+   clock.set_rate(100%)
+   is_pm = 0
+   can_switch = 1
+end
+
+if clock >= 780 then -- 13:00 becomes 1:00
+   clock = 60
+   can_switch = 1
+end
+
+if clock >= 720 and can_switch == 1 then -- noon or midnight
+   is_pm ^= 1
+   can_switch = 0
+end
+
+for each player do
+   script_widget[0].set_visibility(current_player, true)
+   if is_pm == 1 then
+      script_widget[0].set_text("%n PM", clock)
+   end
+   if is_pm == 0 then
+      script_widget[0].set_text("%n AM", clock)
+   end
 end
 ```
 
@@ -501,6 +590,60 @@ Behaviour that Cantaloupe0's mod works around, taken from its code and comments.
 **Labels**
 
 - `for each object with label 1 do` refers to a label by its position in the gametype's label list. The number changes between gametypes, so check it when copying code.
+
+<!-- file: snippets/pack-flags.md -->
+---
+title: "Store several on/off flags in one number"
+summary: "Save variables by using each bit of a number as its own true/false value. How to set, clear, toggle and check a bit."
+author: "Sofasleeper5 and sierra s238"
+source: "Discord, day cycle script"
+permission: "technique only"
+---
+
+# Store several on/off flags in one number
+
+Variables are limited, and an on/off value wastes most of a number. Each bit of a number can hold its own flag instead. sierra s238's day cycle script keeps six flags in one global number this way, and credits Sofasleeper5 for the check.
+
+| To do this | Use |
+|---|---|
+| Turn a flag on | `flags \|= flag_name` |
+| Turn a flag off | `flags ~= flag_name` |
+| Switch a flag | `flags ^= flag_name` |
+| Check a flag | copy `flags`, then `&=` the copy with `flag_name` |
+
+**Notes**
+
+- The code below was written for this page and hasn't been tested in game.
+- Check a copy, never `flags` itself, because `&=` would erase the other flags.
+- Compare the result with 0, or with the flag's own value. A flag that is on gives its own value (such as 4), not 1.
+- Give each flag a power of two: `0b0001`, `0b0010`, `0b0100` and so on.
+- This also works on object, player and team numbers.
+- See [Operators](../docs/script/operators.md) for the full list of bit operations.
+
+## Code
+
+```megalo
+alias flags = allocate global.number
+alias flag_door_open  = 0b0001
+alias flag_boss_dead  = 0b0010
+alias flag_night_time = 0b0100
+
+on init: do
+   flags = 0
+   flags |= flag_door_open -- on
+   flags ~= flag_door_open -- off
+   flags ^= flag_night_time -- switch
+end
+
+do
+   alias check = allocate temporary number
+   check = flags
+   check &= flag_night_time
+   if check != 0 then
+      -- it is night
+   end
+end
+```
 
 <!-- file: snippets/pickup-prompt.md -->
 ---
