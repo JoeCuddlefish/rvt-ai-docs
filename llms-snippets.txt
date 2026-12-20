@@ -7,11 +7,13 @@ Reusable Megalo code and techniques from the community, not part of the official
 - [Coordinate setter](snippets/coord-setter.md): Move any object to exact x, y, z map coordinates held in variables. By EliteCuddlefish.
 - [Day and night cycle](snippets/day-night-cycle.md): Show a clock on screen and make the map darken at night, using a timer, a huge shadow and screen effect objects. Technique from sierra s238.
 - [Local player execution (find the client)](snippets/find-local-player.md): Run code differently on each player's machine, by finding out inside 'on local' which player owns that machine. By EliteCuddlefish and Sopitive.
+- [Forge tick engine (60 tps)](snippets/forge-tick-engine-60.md): Run code 60 times per second in Forge on every map, by ramming two elites into each other at high speed. By EliteCuddlefish, with velocity script by Sopitive.
 - [Forge tick engine (12-30 tps)](snippets/forge-tick-engine.md): Run code continuously in Forge, where normally only 'on init' and 'on object death' triggers run. By EliteCuddlefish.
 - [Object death, health and networking notes](snippets/modding-notes.md): Behaviour the official docs don't mention: killed_object being overwritten, explosions not syncing, health values, and hiding things per player. Technique from Cantaloupe0.
 - [Store several on/off flags in one number](snippets/pack-flags.md): Save variables by using each bit of a number as its own true/false value. How to set, clear, toggle and check a bit. Technique from Sofasleeper5 and sierra s238.
 - [Use a weapon pickup as a button](snippets/pickup-prompt.md): Give players a 'hold to interact' action at a spot on the map, by placing a weapon there and checking who picks it up. Technique from Cantaloupe0.
 - [Put players in pelican and phantom pilot seats](snippets/pilot-seats.md): How to get a player into a pilot or nose gun seat that force_into_vehicle won't fill, with the seat positions. Technique from Cantaloupe0.
+- [330x object scaling](snippets/scale-330x.md): Scale Forge objects from 1% to about 330x using their spawn sequence, in a way that updates for every player. Technique from Rabid MagicMan.
 
 <!-- file: snippets/coord-get-set-combined.md -->
 ---
@@ -906,6 +908,181 @@ on local: do
 end
 ```
 
+<!-- file: snippets/forge-tick-engine-60.md -->
+---
+title: "Forge tick engine (60 tps)"
+summary: "Run code 60 times per second in Forge on every map, by ramming two elites into each other at high speed."
+author: "EliteCuddlefish, with velocity script by Sopitive"
+source: "Discord, Ultimate Forge Tick Engine"
+permission: "granted by author"
+---
+
+# Forge tick engine (60 tps)
+
+In Forge, script code only runs in `on init` and `on object death`. Like the [12-30 tps version](forge-tick-engine.md), this makes a loop by killing a biped whose death triggers the next one. It's faster because it launches two elites into each other instead of waiting for a landmine or kill ball.
+
+**Which version to use**
+
+| | 12-30 tps | 60 tps |
+|---|---|---|
+| Speed | About 30, or 12 on Condemned | 60 on every map |
+| Interruptions | None known | A gap of 3 ticks every 10 seconds, when the physics engine resets |
+| Global objects | 4 | 6 |
+
+**How to use it**
+
+1. Create a Forge label called `TickMachine`.
+2. Keep the necessary variables, `ApplyVelocity()`, `tick_machine()`, the `on init` block and the first half of the `on object death` block.
+3. Put your own code after the comment `THE REST OF THIS IS OPTIONAL`, in place of the demo.
+
+**The velocity script**
+
+`ApplyVelocity()` is by Sopitive and can be used on its own to launch an object:
+
+- `moveObj`: the object to launch.
+- `copyMe`: an object facing the way it should go.
+- `recursive`: how many times to push. More pushes make it faster. The tick engine uses 40 for one elite and 5 for the other.
+
+**Notes**
+
+- Your code also runs when any other object dies, not only on ticks. Move it inside the `TickMachine` check if that matters.
+- `tempGlobalObj5` holds `temp_anchor`. Don't reuse it before the `TickMachine` check has finished.
+- The cleanup deletes every object within the tick anchor's shape, so don't build at the anchor locations listed in the code.
+- The demo uses `script_traits[0]`, which must exist in the gametype.
+
+## Code
+
+```megalo
+-- This is a tick engine that auto starts Forge scripts at 60tps on all maps!
+-- Basically, the tick engine can be placed on all maps at 2 locations: (-55, 0, 55) and (-150, 0, 150)
+-- So, we try to kill objects at both of these locations, defaulting to (-150, 0, 150) if both are viable
+-- We use Sopitive's velocity scripts to get 60tps
+-- Every 10 seconds, there will be a 3 tick lapse, which is when the physics engine resets.
+-- Shouldn't really mess anything up realistically, but just keep in mind.
+
+-- NECESSARY VARIABLES
+alias tick_machine_anchor = allocate global.object
+alias tempGlobalObj1 = allocate global.object
+alias tempGlobalObj2 = allocate global.object
+alias tempGlobalObj3 = allocate global.object
+alias tempGlobalObj4 = allocate global.object
+alias tempGlobalObj5 = allocate global.object -- technically temp, but don't use again until after the main loop in the death trigger
+
+alias pitch_obj = tempGlobalObj1
+alias temp_anchor = tempGlobalObj5
+
+alias copyMe = tempGlobalObj1
+alias biped2 = tempGlobalObj2
+alias moveObj = tempGlobalObj3
+alias pusher = tempGlobalObj4
+
+alias temp_num1 = allocate global.number
+alias recursive = temp_num1
+
+-- OPTIONAL VARIABLES
+alias tps = allocate global.number
+
+alias tpsTimer = allocate global.timer
+declare tpsTimer = 1
+
+alias tempObjectNum1 = allocate object.number
+alias maxTps = object.tempObjectNum1
+
+function ApplyVelocity() -- Sop's magical velocity script that powers 60tps
+    recursive -= 1
+    pusher = moveObj.place_at_me(sound_emitter_alarm_1, none, suppress_effect, 0, 0, 0, none)
+    pusher.copy_rotation_from(copyMe, true)
+    pusher.attach_to(moveObj, 0, 0, 0, relative)
+    pusher.detach()
+    copyMe.attach_to(pusher, -1, 0, 0, relative)
+    pusher.attach_to(copyMe, 0, 0, 0, relative)
+    copyMe.detach()
+    moveObj.attach_to(pusher, 1, 0, 0, relative)
+    moveObj.detach()
+    pusher.delete()
+    if recursive > 0 then
+        ApplyVelocity()
+    end
+end
+
+function tick_machine() -- this is what runs each time an object dies that keeps the machine in motion, rams two elites into each other I guess
+    moveObj = tick_machine_anchor.place_at_me(elite, "TickMachine", suppress_effect, 0, 0, 5, none)
+    biped2 = tick_machine_anchor.place_at_me(elite, "TickMachine", suppress_effect, 0, 0, 0, none)
+    recursive = 40
+    copyMe = tick_machine_anchor.place_between_me_and(tick_machine_anchor, sound_emitter_alarm_1, 0)
+    ApplyVelocity()
+    biped2.attach_to(moveObj, 0, 0, -5, relative)
+    biped2.detach()
+    moveObj = biped2
+    recursive = 5
+    ApplyVelocity()
+    copyMe.delete()
+end
+
+on init: do
+    for each object do 
+        if tick_machine_anchor == no_object then -- create our 2 anchor objects at (-55, 0, 55) and (-150, 0, 150)
+            -- create out anchor objs
+            tick_machine_anchor = current_object.place_between_me_and(current_object, sound_emitter_alarm_1, 0) -- anchor 1
+            temp_anchor = current_object.place_at_me(sound_emitter_alarm_1, none, none, 0, 0, 0, none) -- anchor 2
+            pitch_obj = tick_machine_anchor.place_at_me(sound_emitter_alarm_1, none, none, 0, 0, 0, none) -- obj used to position anchors via set_scale()
+            
+            -- Attach anchor_objs at calculated distances and scale to move to desired coordinates
+            temp_anchor.attach_to(pitch_obj, -75, 0, 75, relative) -- will be at (-150, 0, 150) after scaling
+            tick_machine_anchor.attach_to(pitch_obj, -27, 0, 27, relative) -- will be at (-54, 0, 54) after scaling
+            pitch_obj.set_scale(2000) -- anchors now at desired location
+            pitch_obj.copy_rotation_from(pitch_obj, false) -- update obj to ensure it scales
+            
+            -- These two objects are placed at temp_anchor (-150, 0, 150), which is our prefered location farther from player.
+            -- If the monitor dies, it is a valid location for the tick machine, and it will become our new tick_machine_anchor.
+            -- This doesn't work on Condemned (no landmine), so on that map the tick machine defaults to (-55, 0, 55) location.
+            tempGlobalObj1 = temp_anchor.place_at_me(monitor, "TickMachine", suppress_effect, 0, 0, 0, none)
+            tempGlobalObj2 = tempGlobalObj1.place_between_me_and(tempGlobalObj1, landmine, 0)
+
+            tick_machine() -- This will start off the tick machine at tick_machine_anchor (-55, 0, 55), using elites, not monitors.
+        end
+    end
+end
+
+on object death: do
+    if killed_object.has_forge_label("TickMachine") then -- checking if this is object we intentionally killed
+        tick_machine_anchor.set_shape(sphere, 30) -- so we can cleanup leftover objs
+        for each object do
+            if tick_machine_anchor.shape_contains(current_object) and current_object != tick_machine_anchor then
+                current_object.delete() -- cleanup leftover objs
+            end
+        end
+        if killed_object.is_of_type(monitor) then -- if (-150, 0, 150) is valid location, make it our new anchor
+            tick_machine_anchor = temp_anchor
+        end
+        tick_machine()
+    end -- Because temp_anchor is assigned to tempGlobalObj5, it now falls out of scope, so you can use it again only now
+
+    -- THE REST OF THIS IS OPTIONAL
+
+     -- Showoff new Forge script capabilities
+    for each player do
+        current_player.apply_traits(script_traits[0]) -- Traits can now be applied in Forge!
+        current_player.biped.set_invincibility(1) -- Invincibility is flawless in Forge now!
+    end
+
+    -- Make tps counter
+    tpsTimer.set_rate(-100%)
+    tps += 1
+    tick_machine_anchor.set_waypoint_visibility(everyone)
+    if tpsTimer.is_zero() then
+        tpsTimer.reset()
+        tick_machine_anchor.maxTps = tps
+        tick_machine_anchor.set_waypoint_text("TPS: %n", tick_machine_anchor.maxTps)
+        game.show_message_to(all_players, none,"TPS: %n", tick_machine_anchor.maxTps)
+        tps = 0
+    end
+end
+
+-- In case you're wondering, no I never clean up and delete pitch_obj, nor the unused tick anchor.
+-- I did this to save space. Leaving 2 sound_emitter_alarm_1's is perfectly fine lmao.
+```
+
 <!-- file: snippets/forge-tick-engine.md -->
 ---
 title: "Forge tick engine (12-30 tps)"
@@ -918,6 +1095,8 @@ permission: "own work"
 # Forge tick engine (12-30 tps)
 
 In Forge, script code only runs in `on init` and `on object death`. This makes a loop by spawning a biped that dies immediately. Each death runs the `on object death` trigger, which does your work and spawns the next biped.
+
+For a faster loop, see the [60 tps version](forge-tick-engine-60.md).
 
 **How to use it**
 
@@ -1224,3 +1403,116 @@ The turret is a separate object attached to the vehicle. Loop over every object 
 - If the turret has been destroyed, don't offer the gunner seat.
 - Players can still climb into the pelican's nose gun by hand. The mod stops this by applying traits that block vehicle use to anyone near the seat.
 - See [Use a weapon pickup as a button](pickup-prompt.md) for how players ask to get in.
+
+<!-- file: snippets/scale-330x.md -->
+---
+title: "330x object scaling"
+summary: "Scale Forge objects from 1% to about 330x using their spawn sequence, in a way that updates for every player."
+author: "Rabid MagicMan"
+source: "Discord, Updated 330x Scale script, April 2026"
+permission: "technique only"
+---
+
+# 330x object scaling
+
+Forge's spawn sequence only goes from -100 to 100, so using it directly as a percentage gives very little range. This method grows the size by about 3.5% per step instead, which covers everything from 1% to about 330x.
+
+The code below is a small version written for this page. Rabid MagicMan's full script, with the team color features, is in the Halo modding Discord.
+
+## Spawn sequence to size
+
+| Spawn sequence | Size | | Spawn sequence | Size |
+|---|---|---|---|---|
+| -20 | 1% | | 80 | 1108% |
+| -19 to -1 | 5% to 95%, in steps of 5 | | 100 | 2165% |
+| 0 | 100% | | -100 | 2239% |
+| 10 | 130% | | -80 | 4400% |
+| 20 | 170% | | -60 | 8675% |
+| 40 | 305% | | -40 | 17134% |
+| 60 | 575% | | -21 | 32732% |
+
+Sizes keep growing from 100 to -100 and on up to -21. Maps built for this script depend on these exact sizes, so keep the same formula if you want them to work.
+
+**The formula**
+
+- From -19 to -1: `100 + 5 * spawn_sequence`.
+- At -20: 1.
+- Otherwise start at 100 and repeat this `n` times: add `size / 33` and `size / 228`, both worked out from the size before that step. `n` is the spawn sequence if it's positive, or the spawn sequence plus 201 if it's below -20.
+
+## Making the size update for every player
+
+- Run the scaling from `on local`, so each machine applies it.
+- `set_scale` alone doesn't show the new size. Call `copy_rotation_from` on the object with itself straight afterwards to refresh it.
+- If the object is attached to something, detach it first and reattach it afterwards. Otherwise the size doesn't update for clients.
+- Repeat it for the first 10 local ticks, then stop.
+- Objects that spawn later also need scaling. Mark each one with a `local` priority object number so it's only scaled once.
+
+## Saving on scripted objects
+
+The game can only store script data for 512 objects (see [Scripted object count limit](../docs/script/scripted-object-count-limit.md)), and setting an object number uses one of those places. Setting a shape doesn't. The full script gives each scaled object a shape that contains itself, then uses `shape_contains` on itself as a free "already scaled" flag.
+
+This has one side effect: an object that spawns late and already has a shape containing itself won't be scaled.
+
+## What team colors do in the full script
+
+| Team | Effect |
+|---|---|
+| Red | "Cosmic" scale: starts from 32732% instead of 100% |
+| Green | Casts a shadow, by attaching to a `heavy_barrier` |
+| Orange | No hitbox, so shots pass through. Also applies to scaled objects inside its shape |
+| Purple | No physics collision, by attaching to a `flag_stand`. Stays visible at 1%, which suits lights |
+
+**Notes**
+
+- The code below hasn't been tested in game. It only handles objects that are there at the start of the round, and leaves out the team features.
+- It needs a Forge label called `scale`.
+- The anchor variable in the full script shouldn't have `local` priority. If it does, each client can spawn its own extra anchor.
+
+## Code
+
+```megalo
+alias local_ticks = allocate global.number
+declare local_ticks with network priority local
+alias size = allocate global.number
+alias steps = allocate global.number
+alias grow_a = allocate global.number
+alias grow_b = allocate global.number
+
+function grow()
+   if steps > 0 then
+      steps -= 1
+      grow_a = size
+      grow_a /= 33
+      grow_b = size
+      grow_b /= 228
+      size += grow_a
+      size += grow_b
+      grow()
+   end
+end
+
+on local: do
+   if local_ticks < 10 then
+      local_ticks += 1
+      for each object with label "scale" do
+         size = 100
+         steps = current_object.spawn_sequence
+         if current_object.spawn_sequence < 0 and current_object.spawn_sequence > -20 then
+            steps *= 5
+            size += steps
+            steps = 0
+         end
+         if current_object.spawn_sequence == -20 then
+            size = 1
+            steps = 0
+         end
+         if current_object.spawn_sequence < -20 then
+            steps += 201
+         end
+         grow()
+         current_object.set_scale(size)
+         current_object.copy_rotation_from(current_object, false)
+      end
+   end
+end
+```

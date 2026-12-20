@@ -21,7 +21,7 @@ This is the complete [ReachVariantTool documentation](https://davidjcobb.github.
 <!-- snippets:start -->
 ## Community snippets
 
-[`snippets/`](snippets/README.md) has 10 pages of reusable scripts and techniques from the community, each with credit and usage notes. `llms-snippets.txt` has them all in one file. They are not part of the official documentation, and the CC0 license below does not cover them: each snippet belongs to its author.
+[`snippets/`](snippets/README.md) has 12 pages of reusable scripts and techniques from the community, each with credit and usage notes. `llms-snippets.txt` has them all in one file. They are not part of the official documentation, and the CC0 license below does not cover them: each snippet belongs to its author.
 <!-- snippets:end -->
 
 ## Sources and accuracy

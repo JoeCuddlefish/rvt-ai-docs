@@ -10,6 +10,8 @@ permission: "own work"
 
 In Forge, script code only runs in `on init` and `on object death`. This makes a loop by spawning a biped that dies immediately. Each death runs the `on object death` trigger, which does your work and spawns the next biped.
 
+For a faster loop, see the [60 tps version](forge-tick-engine-60.md).
+
 **How to use it**
 
 1. Create a Forge label called `TickMachine`.
