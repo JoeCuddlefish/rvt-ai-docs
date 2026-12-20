@@ -10,7 +10,7 @@ Reusable Megalo code and techniques from the community, not part of the official
 - [Running scripts in Forge: limits and tick engines](snippets/forge-scripting.md): Which events, widgets and variables work in Forge, why tick engines exist, and how they came to work on every map. Technique from EliteCuddlefish and Weesee.
 - [Forge tick engine (60 tps)](snippets/forge-tick-engine-60.md): Run code 60 times per second in Forge on every map, by ramming two elites into each other at high speed. By EliteCuddlefish, with velocity script by Sopitive.
 - [Forge tick engine (12-30 tps)](snippets/forge-tick-engine.md): Run code continuously in Forge, where normally only 'on init' and 'on object death' triggers run. By EliteCuddlefish.
-- [Object death, health and networking notes](snippets/modding-notes.md): Behaviour the official docs don't mention: killed_object being overwritten, explosions not syncing, health values, and hiding things per player. Technique from Cantaloupe0.
+- [Conditions, object death, health and networking notes](snippets/modding-notes.md): Behaviour the official docs don't spell out: 'or' binding tighter than 'and', killed_object being overwritten, explosions not syncing, health values, and hiding things per player. Technique from Cantaloupe0 and Rabid MagicMan.
 - [Offset attach (attach in place)](snippets/offset-attach.md): Attach an object to another one while keeping its current position, at any angle or variable distance. By EliteCuddlefish.
 - [Optimized switch function](snippets/optimized-switch.md): Replace long lists of 'if spawn_sequence == n' checks with one reusable function, to save conditions and triggers. By EliteCuddlefish, based on a script by Sopitive.
 - [Store several on/off flags in one number](snippets/pack-flags.md): Save variables by using each bit of a number as its own true/false value. How to set, clear, toggle and check a bit. Technique from Sofasleeper5 and sierra s238.
@@ -19,6 +19,7 @@ Reusable Megalo code and techniques from the community, not part of the official
 - [Read an object's boundary shape](snippets/read-boundary-shape.md): Find the size of a shape set in Forge, which gives each object up to four extra numbers that map makers can set. Technique from Sopitive.
 - [330x object scaling](snippets/scale-330x.md): Scale Forge objects from 1% to about 330x using their spawn sequence, in a way that updates for every player. Technique from Rabid MagicMan.
 - [Script budget: saving actions, conditions and triggers](snippets/script-budget.md): What each part of a script costs against the gametype's size limits, and how to write code that costs less. Technique from Sopitive, Rabid MagicMan and EliteCuddlefish.
+- [Make objects appear at an exact time or phase](snippets/timed-spawning.md): Hide Forge objects away at the start of a round, then put them back exactly when a phase or timer says so. Technique from Rabid MagicMan.
 
 <!-- file: snippets/coord-get-set-combined.md -->
 ---
@@ -1278,16 +1279,22 @@ end
 
 <!-- file: snippets/modding-notes.md -->
 ---
-title: "Object death, health and networking notes"
-summary: "Behaviour the official docs don't mention: killed_object being overwritten, explosions not syncing, health values, and hiding things per player."
-author: "Cantaloupe0"
-source: "Discord, flyable pelican and phantom mod v15 and v20"
+title: "Conditions, object death, health and networking notes"
+summary: "Behaviour the official docs don't spell out: 'or' binding tighter than 'and', killed_object being overwritten, explosions not syncing, health values, and hiding things per player."
+author: "Cantaloupe0 and Rabid MagicMan"
+source: "Discord, flyable pelican and phantom mod, and precise timing inv-vehicle script"
 permission: "technique only"
 ---
 
-# Object death, health and networking notes
+# Conditions, object death, health and networking notes
 
-Behaviour that Cantaloupe0's mod works around, taken from its code and comments. These haven't been tested separately.
+Behaviour that these scripts rely on or work around, taken from their code and comments. These haven't been tested separately. "The mod" below means Cantaloupe0's flyable pelican and phantom mod.
+
+**Combining `and` and `or`**
+
+- `or` groups more tightly than `and`, which is the opposite of most languages. `a and b or c and d` means `a and (b or c) and d`. There are no brackets to change this.
+- This makes type lists easy: `if current_object.team == team[6] and current_object.is_of_type(soccer_ball) or current_object.is_of_type(golf_ball) then` checks the team, and then either type.
+- For `(a and b) or (c and d)`, see [If-statements](../docs/script/if.md).
 
 **Object death**
 
@@ -1295,7 +1302,7 @@ Behaviour that Cantaloupe0's mod works around, taken from its code and comments.
 
 **Explosions**
 
-- A bomb that is spawned and killed in the same tick doesn't explode for clients. Start a timer on the bomb when you spawn it, and kill it from a normal trigger once the timer has moved.
+- A bomb that is spawned and killed in the same tick doesn't explode for clients. Start a timer on the bomb when you spawn it, and kill it from a normal trigger once the timer has moved. Rabid MagicMan's script does the same with an object number: it marks the bomb, then kills marked objects on the next tick.
 
 **Health values**
 
@@ -1918,3 +1925,71 @@ RVT's automatic inlining can use more actions than it needs to, because it also 
 
 - A function runs as a trigger, and so does each `for each` loop. Many of them running at once can slow the game down.
 - RVT shows the totals for your script, so compare them before and after a change.
+
+<!-- file: snippets/timed-spawning.md -->
+---
+title: "Make objects appear at an exact time or phase"
+summary: "Hide Forge objects away at the start of a round, then put them back exactly when a phase or timer says so."
+author: "Rabid MagicMan"
+source: "Discord, Precise timing inv-vehicle and brown team scripting, 2025-09-04"
+permission: "technique only"
+---
+
+# Make objects appear at an exact time or phase
+
+Deleting an object and waiting for it to respawn gives unpredictable timing, because it depends on the object's respawn timer. Objects set never to respawn don't come back at all. This method keeps the object and moves it out of the way until it's needed, so it appears on the exact tick you choose.
+
+**How it works**
+
+1. One hill marker is the parking spot. Anything attached to a hill marker becomes invisible and stops being solid.
+2. Each waiting object leaves its own hill marker at its original position, then gets attached to the parking spot.
+3. When its phase begins, the object is attached to its own marker, which moves it back.
+4. A few ticks later, the object is detached and its marker is deleted. It's now a normal object again.
+
+**Choosing when each object appears**
+
+The example uses the spawn sequence as the phase number. An object with spawn sequence 2 appears when `phase` reaches 2. Change `phase` from a timer, a score or a captured objective.
+
+**Notes**
+
+- The code below was written for this page and hasn't been tested in game. Rabid MagicMan's script waits 5 ticks before moving the object back and 10 before detaching it, so the example does too.
+- It needs a Forge label called `timed`.
+- Every waiting object uses script data, and the game only has room for 512 such objects. See [Scripted object count limit](../docs/script/scripted-object-count-limit.md). For objects that can respawn, Rabid MagicMan's script skips the marker to save space.
+- An object that respawns later starts with fresh variables, so it stays in place if its phase has already begun.
+
+## Other ideas from the same script
+
+- **Delete zones:** when an object with a shape becomes active, delete every object of one team inside that shape. Map makers can use it to open gates or clear an area at a set phase.
+- **Destroyable switches:** give the zone object health and wait until its health reaches 0 before the zone does anything. Players then trigger it by destroying the object.
+- **Object types as instructions:** the script checks what kind of object is in the zone. A soccer ball makes a bomb explosion there, for example, and a flag stand plays a sound.
+
+## Code
+
+```megalo
+alias phase = allocate global.number
+alias parking = allocate global.object
+alias home = allocate object.object
+alias wait = allocate object.number
+
+for each object with label "timed" do
+   if parking == no_object then
+      parking = current_object.place_between_me_and(current_object, hill_marker, 0)
+   end
+   -- too early: remember the position and park it
+   if current_object.spawn_sequence > phase and current_object.home == no_object then
+      current_object.home = current_object.place_between_me_and(current_object, hill_marker, 0)
+      current_object.attach_to(parking, 0, 0, 0, relative)
+   end
+   -- time to appear
+   if current_object.spawn_sequence <= phase and current_object.home != no_object then
+      current_object.wait += 1
+      if current_object.wait == 5 then
+         current_object.attach_to(current_object.home, 0, 0, 0, relative)
+      end
+      if current_object.wait == 10 then
+         current_object.detach()
+         current_object.home.delete()
+      end
+   end
+end
+```

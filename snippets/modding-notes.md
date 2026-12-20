@@ -1,14 +1,20 @@
 ---
-title: "Object death, health and networking notes"
-summary: "Behaviour the official docs don't mention: killed_object being overwritten, explosions not syncing, health values, and hiding things per player."
-author: "Cantaloupe0"
-source: "Discord, flyable pelican and phantom mod v15 and v20"
+title: "Conditions, object death, health and networking notes"
+summary: "Behaviour the official docs don't spell out: 'or' binding tighter than 'and', killed_object being overwritten, explosions not syncing, health values, and hiding things per player."
+author: "Cantaloupe0 and Rabid MagicMan"
+source: "Discord, flyable pelican and phantom mod, and precise timing inv-vehicle script"
 permission: "technique only"
 ---
 
-# Object death, health and networking notes
+# Conditions, object death, health and networking notes
 
-Behaviour that Cantaloupe0's mod works around, taken from its code and comments. These haven't been tested separately.
+Behaviour that these scripts rely on or work around, taken from their code and comments. These haven't been tested separately. "The mod" below means Cantaloupe0's flyable pelican and phantom mod.
+
+**Combining `and` and `or`**
+
+- `or` groups more tightly than `and`, which is the opposite of most languages. `a and b or c and d` means `a and (b or c) and d`. There are no brackets to change this.
+- This makes type lists easy: `if current_object.team == team[6] and current_object.is_of_type(soccer_ball) or current_object.is_of_type(golf_ball) then` checks the team, and then either type.
+- For `(a and b) or (c and d)`, see [If-statements](../docs/script/if.md).
 
 **Object death**
 
@@ -16,7 +22,7 @@ Behaviour that Cantaloupe0's mod works around, taken from its code and comments.
 
 **Explosions**
 
-- A bomb that is spawned and killed in the same tick doesn't explode for clients. Start a timer on the bomb when you spawn it, and kill it from a normal trigger once the timer has moved.
+- A bomb that is spawned and killed in the same tick doesn't explode for clients. Start a timer on the bomb when you spawn it, and kill it from a normal trigger once the timer has moved. Rabid MagicMan's script does the same with an object number: it marks the bomb, then kills marked objects on the next tick.
 
 **Health values**
 
