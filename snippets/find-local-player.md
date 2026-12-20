@@ -1,75 +1,89 @@
 ---
-title: "Detect the host and find the local player"
-summary: "Work out, inside 'on local', whether this machine is the host and which player is sitting at it."
-author: "Cantaloupe0"
-source: "Discord, flyable pelican and phantom mod v15 and v20"
-permission: "technique only"
+title: "Local player execution (find the client)"
+summary: "Run code differently on each player's machine, by finding out inside 'on local' which player owns that machine."
+author: "EliteCuddlefish and Sopitive"
+source: "Discord, Local Player Execution thread, 2024-01-16"
+permission: "own work"
 ---
 
-# Detect the host and find the local player
+# Local player execution (find the client)
 
-`on local` code runs separately on every machine, but nothing in the API says which machine that is. `local_player` doesn't help, because it only works in widgets and waypoints. Knowing the answer lets you change what one player sees, such as hiding a turret only from its gunner.
+`on local` code runs separately on every machine, but nothing in the API says whose machine it is. This script works it out and stores that player in `client`. After that, you can change what a single player sees or collides with.
 
-**Detecting the host**
+**What it's useful for**
 
-Normal triggers run only on the host. Set a variable with `local` network priority in a normal trigger and it changes on the host alone, so every client still sees the starting value.
+- Widgets or objects that look different for each player.
+- Spawning an object on one machine only. For example, a block under one player for a few ticks lets them double jump without getting in anyone else's way. This works because the host accepts each client's own player position.
 
-**Finding the player on a client**
+**How it works**
 
-On a client, `get_crosshair_target` appears to give a result only for the player at that machine. To make sure there is something to aim at, put a probe biped in front of every player, then check who is aiming at one on the next tick.
+- Normal triggers run only on the host. `host` has `local` network priority, so setting it to 1 in a normal trigger changes it on the host and leaves it at 0 on every client.
+- `get_crosshair_target()` isn't networked. On a client, it only gives a result for the player who owns that machine.
+- To give it something to see, the script places a monitor in front of each player. The player whose call returns an object is the client.
+
+**How to use it**
+
+1. Create a Forge label called `target`, and don't use it for anything else. On clients, the script deletes every object with that label each tick.
+2. Paste the script near the top of the gametype.
+3. In your own `on local` code, compare players with `client`:
+
+```megalo
+on local: do
+   for each player do
+      if current_player == client then
+         -- runs only for the player who owns this machine
+      end
+   end
+end
+```
 
 **Notes**
 
-- The code below was written for this page and hasn't been tested in game. Cantaloupe0's mod uses the same method.
-- The official page for [`get_crosshair_target`](../docs/script/api/player/actions/get_crosshair_target.md) says it only appears to work on host. This mod relies on it working on clients.
-- Keep the normal trigger above the `on local` block, so the host is marked before its local code runs.
-- Probing only happens while `probe_time` runs, for about a second after a player first spawns. If the player isn't found in that time, `me` stays `no_player`, so always check for that.
-- `me` is never set on the host, because the search is for clients only.
+- `client` is `no_player` until it has been found, and it is never set on the host.
+- The player must be holding a weapon, because `get_crosshair_target()` doesn't work without one. If players can spawn unarmed, give them a weapon until `client` is found.
+- The monitor is placed relative to the weapon, not the biped, so it is more likely to be where the player is aiming.
+- Some local effects, such as shadow objects, may need a short global timer so they start just after players spawn.
+- `on local` code without a `client` check does the same thing on every machine, so the result looks the same to everyone.
+- The official page for [`get_crosshair_target`](../docs/script/api/player/actions/get_crosshair_target.md) says it only appears to work on host. This script relies on it working on clients, and has been used that way since 2024.
+
+**Credits**
+
+The original method was devised by Gamergotten, with later versions by Rabid MagicMan and Sofasleeper5. This version is faster and less noticeable, because it uses a monitor instead of a spartan. Explanations are from Weesee, Sofasleeper5 and EliteCuddlefish in the same thread.
 
 ## Code
 
 ```megalo
-alias on_host = allocate global.number
-declare on_host with network priority local = 0
-alias me = allocate global.player -- the player at this machine, clients only
-declare me with network priority local
-alias probe = allocate player.object
-declare player.probe with network priority local
-alias probe_time = allocate player.timer
-declare player.probe_time = 1
+alias host = allocate global.number
+declare host with network priority local 
+alias client = allocate global.player
+declare client with network priority local
 
--- normal triggers only run on the host
+
 do
-   on_host = 1
-end
-
-for each player do
-   if current_player.biped != no_object then
-      current_player.probe_time.set_rate(-100%)
-   end
+    host = 1
 end
 
 on local: do
-   if on_host == 0 and me == no_player then
-      -- check the probes placed last tick
-      for each player do
-         alias aimed_at = allocate temporary object
-         aimed_at = current_player.get_crosshair_target()
-         if aimed_at != no_object then
-            me = current_player
-         end
-      end
-      -- remove them, and place new ones if we still don't know
-      for each player do
-         current_player.probe.delete()
-         if me == no_player and current_player.biped != no_object and not current_player.probe_time.is_zero() then
-            current_player.probe = current_player.biped.place_at_me(spartan, none, suppress_effect, 0, 0, 0, none)
-            current_player.probe.remove_weapon(primary, true)
-            current_player.probe.set_invincibility(1)
-            current_player.probe.attach_to(current_player.biped, 3, 0, 0, relative)
-            current_player.probe.detach()
-         end
-      end
-   end
+    if host == 0 then
+        for each object with label "target" do
+            current_object.delete()
+        end 
+        for each player do
+            if client == no_player  then
+                current_player.biped.detach()
+                alias weapon = allocate temporary object
+                weapon = current_player.try_get_weapon(primary)
+                alias target = allocate temporary object
+                target = weapon.place_at_me(monitor, "target", suppress_effect, 3, 1, 1, none)
+                target.attach_to(weapon, 3, 1, 1, relative)
+                target.detach()
+                alias get = allocate temporary object
+                get = current_player.get_crosshair_target()
+                if get != no_object then
+                   client = current_player
+                end
+            end
+        end
+    end
 end
 ```
