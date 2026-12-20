@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/a
 api_kind: "action"
 owner: "object"
 signature: "<object>.copy_rotation_from(other: object, all_axes: bool)"
-used_in_gametypes: ["scarab", "speedflag", "speedpile"]
+used_in_gametypes: ["forge_race", "pictionary", "prop_hunt_revamped", "quarantine", "run_from_joe", "scarab", "speedflag", "speedpile"]
 ---
 
 # object.copy_rotation_from
@@ -18,7 +18,7 @@ used_in_gametypes: ["scarab", "speedflag", "speedpile"]
 - `other` (object)
 - `all_axes` (bool)
 
-**Used in commented gametypes:** [Scarab](../../../../../examples/gametypes/scarab.txt), [Speedflag](../../../../../examples/gametypes/speedflag.txt), [Speedpile](../../../../../examples/gametypes/speedpile.txt)
+**Used in commented gametypes:** [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Pictionary](../../../../../examples/gametypes/pictionary.txt), [Prop Hunt Revamped](../../../../../examples/gametypes/prop_hunt_revamped.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Run From Joe](../../../../../examples/gametypes/run_from_joe.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Speedflag](../../../../../examples/gametypes/speedflag.txt), [Speedpile](../../../../../examples/gametypes/speedpile.txt)
 
 Rotate one object to match another.
 

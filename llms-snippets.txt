@@ -7,21 +7,28 @@ Reusable Megalo code and techniques from the community, not part of the official
 - [Coordinate getter](snippets/coord-getter.md): Read the x, y, z map position of any object. Megalo has no built-in way to do this. By EliteCuddlefish.
 - [Coordinate setter](snippets/coord-setter.md): Move any object to exact x, y, z map coordinates held in variables. By EliteCuddlefish.
 - [Day and night cycle](snippets/day-night-cycle.md): Show a clock on screen and make the map darken at night, using a timer, a huge shadow and screen effect objects. Technique from sierra s238.
+- [Check if an object is attached to something](snippets/detect-attached.md): Tell free objects apart from attached ones, such as held weapons, armor abilities and vehicle turrets. Technique from Sopitive.
 - [Digital number display](snippets/digital-numbers.md): Build a seven-segment digit out of Forge blocks that shows each team's score on the map. By EliteCuddlefish.
+- [Face exactly towards](snippets/face-exactly-towards.md): Rotate an object to point straight at another one, including up and down. face_toward only turns left and right. Technique from Sopitive.
 - [Local player execution (find the client)](snippets/find-local-player.md): Run code differently on each player's machine, by finding out inside 'on local' which player owns that machine. By EliteCuddlefish and Sopitive.
 - [Running scripts in Forge: limits and tick engines](snippets/forge-scripting.md): Which events, widgets and variables work in Forge, why tick engines exist, and how they came to work on every map. Technique from EliteCuddlefish and Weesee.
 - [Forge tick engine (60 tps)](snippets/forge-tick-engine-60.md): Run code 60 times per second in Forge on every map, by ramming two elites into each other at high speed. By EliteCuddlefish, with velocity script by Sopitive.
 - [Forge tick engine (12-30 tps)](snippets/forge-tick-engine.md): Run code continuously in Forge, where normally only 'on init' and 'on object death' triggers run. By EliteCuddlefish.
+- [Grapple hook](snippets/grapple-hook.md): How to build a grapple that pulls players towards a point smoothly, including for players who aren't the host. Technique from Gamergotten.
 - [Conditions, object death, health and networking notes](snippets/modding-notes.md): Behaviour the official docs don't spell out: 'or' binding tighter than 'and', killed_object being overwritten, explosions not syncing, health values, and hiding things per player. Technique from Cantaloupe0 and Rabid MagicMan.
 - [Offset attach (attach in place)](snippets/offset-attach.md): Attach an object to another one while keeping its current position, at any angle or variable distance. By EliteCuddlefish.
 - [Optimized switch function](snippets/optimized-switch.md): Replace long lists of 'if spawn_sequence == n' checks with one reusable function, to save conditions and triggers. By EliteCuddlefish, based on a script by Sopitive.
 - [Store several on/off flags in one number](snippets/pack-flags.md): Save variables by using each bit of a number as its own true/false value. How to set, clear, toggle and check a bit. Technique from Sofasleeper5 and sierra s238.
 - [Use a weapon pickup as a button](snippets/pickup-prompt.md): Give players a 'hold to interact' action at a spot on the map, by placing a weapon there and checking who picks it up. Technique from Cantaloupe0.
 - [Put players in pelican and phantom pilot seats](snippets/pilot-seats.md): How to get a player into a pilot or nose gun seat that force_into_vehicle won't fill, with the seat positions. Technique from Cantaloupe0.
+- [Raycast: find what a player is aiming at](snippets/raycast.md): Find the first wall, floor or ceiling in front of a player's weapon, using a test object that gets pushed out of solid geometry. Technique from Gamergotten.
 - [Read an object's boundary shape](snippets/read-boundary-shape.md): Find the size of a shape set in Forge, which gives each object up to four extra numbers that map makers can set. Technique from Sopitive.
 - [330x object scaling](snippets/scale-330x.md): Scale Forge objects from 1% to about 330x using their spawn sequence, in a way that updates for every player. Technique from Rabid MagicMan.
 - [Script budget: saving actions, conditions and triggers](snippets/script-budget.md): What each part of a script costs against the gametype's size limits, and how to write code that costs less. Technique from Sopitive, Rabid MagicMan and EliteCuddlefish.
+- [Team-specific soft kill zones in FFA](snippets/team-soft-kill.md): Soft kill boundaries that only affect one team, in gametypes where the script assigns teams and the normal setting doesn't work. Technique from Rabid MagicMan and Sofasleeper5.
 - [Make objects appear at an exact time or phase](snippets/timed-spawning.md): Hide Forge objects away at the start of a round, then put them back exactly when a phase or timer says so. Technique from Rabid MagicMan.
+- [Twinkling stars](snippets/twinkling-stars.md): Make lights in the sky grow and shrink out of step with each other, and scatter them at random positions. Technique from Sopitive.
+- [Remove or disable vehicle weapons](snippets/vehicle-weapons.md): Make unarmed vehicles by deleting their weapons, or by attaching the weapons in a way that stops them firing. Technique from Rabid MagicMan and Weesee.
 
 <!-- file: snippets/apply-velocity.md -->
 ---
@@ -67,6 +74,7 @@ When an object is detached from another one, the game pushes it out through the 
 
 **Notes**
 
+- The function detaches whatever it's used on. Before pushing every object in an area, [check whether each one is attached to something](detect-attached.md), or it will pull turrets off vehicles and equipment off players.
 - The variable declarations at the top of each version were added for this page. The functions are Sopitive's.
 - Use only one version in a script, because both have the same name.
 - The [60 tps Forge tick engine](forge-tick-engine-60.md) uses a variation of the accurate version.
@@ -930,6 +938,68 @@ for each player do
 end
 ```
 
+<!-- file: snippets/detect-attached.md -->
+---
+title: "Check if an object is attached to something"
+summary: "Tell free objects apart from attached ones, such as held weapons, armor abilities and vehicle turrets."
+author: "Sopitive"
+source: "Discord, Detecting When An Object Is Either The Parent Or Child Of Another Object, 2024-08-22"
+permission: "technique only"
+---
+
+# Check if an object is attached to something
+
+Nothing in the API says whether an object is attached to another one. This finds out by trying to move it.
+
+**Why it's useful**
+
+Code that loops over every object also picks up held weapons, armor abilities, warthog turrets, scorpion cannons and similar parts. Moving or detaching those causes problems. For example, [Apply velocity](apply-velocity.md) detaches whatever it's used on, so a zone that pushes every object inside it would pull vehicles and players' equipment apart. Check first, and only push the free objects.
+
+**How it works**
+
+1. Mark the object's position with one helper, and put a second helper 100 units away from it.
+2. Attach the object to the second helper, without detaching it first. If the object is already attached to something, this does nothing.
+3. Measure how far the object is from where it started. If it moved, it was free. If it didn't, it's attached to something.
+4. If it moved, put it back.
+
+**Notes**
+
+- The code below was written for this page and hasn't been tested in game.
+- It tells you whether the object is attached to something else (a child). It doesn't tell you whether other things are attached to it.
+- Sopitive found that weapons can behave differently when they're attached without detaching first, so test weapons separately.
+- A free object is moved away and back within the same tick. Check that this doesn't disturb objects that are already moving.
+- It spawns three helpers for each object tested. Test only the objects you need, and store the result instead of checking every tick.
+
+## Code
+
+```megalo
+alias subject = allocate global.object -- the object to test
+alias is_attached = allocate global.number -- result: 1 if attached, 0 if free
+alias start_spot = allocate global.object
+alias far_spot = allocate global.object
+alias now_spot = allocate global.object
+alias moved_by = allocate global.number
+
+function check_attached()
+   start_spot = subject.place_between_me_and(subject, sound_emitter_alarm_2, 0)
+   far_spot = subject.place_between_me_and(subject, sound_emitter_alarm_2, 0)
+   far_spot.attach_to(start_spot, 0, 0, 100, relative)
+   subject.attach_to(far_spot, 0, 0, 0, relative)
+   now_spot = subject.place_between_me_and(subject, sound_emitter_alarm_2, 0)
+   moved_by = now_spot.get_distance_to(start_spot)
+   is_attached = 1
+   if moved_by > 0 then -- it was free, so put it back
+      is_attached = 0
+      subject.detach()
+      subject.attach_to(start_spot, 0, 0, 0, relative)
+      subject.detach()
+   end
+   now_spot.delete()
+   far_spot.delete()
+   start_spot.delete()
+end
+```
+
 <!-- file: snippets/digital-numbers.md -->
 ---
 title: "Digital number display"
@@ -1120,6 +1190,59 @@ for each object with label "scale" do
     get_scale_num()
     current_object.set_scale(current_object.obj_scale_nmb)
     current_object.copy_rotation_from(current_object, false)
+end
+```
+
+<!-- file: snippets/face-exactly-towards.md -->
+---
+title: "Face exactly towards"
+summary: "Rotate an object to point straight at another one, including up and down. face_toward only turns left and right."
+author: "Sopitive"
+source: "Discord, Cheaper Face Exactly Towards thread, 2025-01-05"
+permission: "technique only"
+---
+
+# Face exactly towards
+
+The built-in [`face_toward`](../docs/script/api/object/actions/face_toward.md) only changes yaw. This also sets pitch, so one object can point straight at another at any height.
+
+**How it works**
+
+1. `a.place_between_me_and(b, ...)` creates an object whose **top** points exactly at `b`. Place one between the two objects.
+2. To turn that top into a front, attach a second helper behind the first one, at a negative x offset.
+3. Place a third helper between the second and the first. Its top points at the first helper, which leaves its front or back pointing exactly at the target.
+4. Call `face_toward` on the third helper, so it's always the front and never the back.
+5. Copy its full rotation to your object.
+
+**Shortcuts and side effects**
+
+- If you only need something offset towards the target, stop after step 1 and use the helper's z axis. [Offset attach](offset-attach.md) does this.
+- Without step 4, the result flips 180 degrees depending on which side of the target the object is on. Sopitive suggests this as a way to tell which side of a map an object is on.
+
+**Notes**
+
+- The code below was written for this page and hasn't been tested in game.
+- It uses five global objects. They are only needed during the call, so you can reuse them elsewhere.
+
+## Code
+
+```megalo
+alias turner = allocate global.object -- the object to rotate
+alias target = allocate global.object -- what it should point at
+alias helper1 = allocate global.object
+alias helper2 = allocate global.object
+alias helper3 = allocate global.object
+
+function point_at_target()
+   helper1 = turner.place_between_me_and(target, sound_emitter_alarm_2, 0) -- top points at target
+   helper2 = helper1.place_between_me_and(helper1, sound_emitter_alarm_2, 0)
+   helper2.attach_to(helper1, -50, 0, 0, relative)
+   helper3 = helper2.place_between_me_and(helper1, sound_emitter_alarm_2, 0) -- front or back points at target
+   helper3.face_toward(target, 0, 0, 0) -- make sure it's the front
+   turner.copy_rotation_from(helper3, true)
+   helper3.delete()
+   helper2.delete()
+   helper1.delete()
 end
 ```
 
@@ -1577,6 +1700,59 @@ end
 -- I did this to save space. Leaving 2 sound_emitter_alarm_1's is perfectly fine lmao.
 ```
 
+<!-- file: snippets/grapple-hook.md -->
+---
+title: "Grapple hook"
+summary: "How to build a grapple that pulls players towards a point smoothly, including for players who aren't the host."
+author: "Gamergotten"
+source: "Discord, grapple gametype script and explanation"
+permission: "technique only"
+---
+
+# Grapple hook
+
+This explains how Gamergotten's grapple gametype works, for anyone building something similar. It has no code of its own, but the parts it's made from are on other pages.
+
+## The parts
+
+1. **Start:** check each tick whether the player's armor ability is in use, with `get_armor_ability()` and `is_in_use()`. A short timer stops one press from counting twice.
+2. **Find the hook point:** use a [raycast](raycast.md) from the player's weapon. If it hits nothing within range, cancel.
+3. **Aim:** keep a set of markers on the player that points at the hook. One turns left and right, and one attached to it tilts up and down.
+4. **Pull:** every few ticks, place a shield wall against the player, facing along the line to the hook. Its collision shoves the player that way. Scale it to 1% so it isn't seen.
+5. **Draw the rope:** give a marker a cylinder boundary with a radius of 0.1 Forge units and a height equal to the distance to the hook. Make the boundary visible and point it at the hook.
+6. **Stop:** end when the ability is used again, when the player dies, or when they've been within 1.2 Forge units of the hook for about half a second.
+
+To hook onto moving objects, store the object that was hit and move the hook to it every tick.
+
+## Keeping it smooth for everyone
+
+Player movement is decided on each player's own machine. If only the host moves the walls, other players feel the delay. So there are two walls for each player:
+
+| | Moved by | Purpose |
+|---|---|---|
+| Client wall | Clients, in `on local` | The real pull, with no delay |
+| Host wall | The host, in normal triggers | Fallback, and what the host sees |
+
+- They must be separate objects. If the host and a client move the same object to different places, it behaves unpredictably.
+- 16 players need at least 32 walls on the map. The walls can be garbage collected, so add spares and pick a new one whenever a player's wall disappears.
+- `on local` code can move every player's client wall. It only needs to know that it isn't running on the host, so finding the [local player](find-local-player.md) isn't needed.
+
+## Simple pitch rotation
+
+`face_toward` only turns left and right. Gamergotten's way around it is to place three flat blocks in Forge, already rotated to match the yaw, pitch and roll axes. The script copies a rotation from one of them, then uses `face_toward` on the copy. [Face exactly towards](face-exactly-towards.md) does it without placing anything in Forge.
+
+## Ideas for improving it
+
+These are Gamergotten's suggestions and haven't been tried:
+
+- **Start straight away for clients:** run the raycast in `on local` too, so the grapple fires without waiting for the host.
+- **Then use the host's hook point:** switch to it once it arrives. Otherwise the host and client could pull the player towards different places.
+
+**Notes**
+
+- This is for custom games. `on local` doesn't run in Forge: see [Running scripts in Forge](forge-scripting.md).
+- To move objects rather than players, [Apply velocity](apply-velocity.md) is simpler.
+
 <!-- file: snippets/modding-notes.md -->
 ---
 title: "Conditions, object death, health and networking notes"
@@ -1944,6 +2120,82 @@ The turret is a separate object attached to the vehicle. Loop over every object 
 - Players can still climb into the pelican's nose gun by hand. The mod stops this by applying traits that block vehicle use to anyone near the seat.
 - See [Use a weapon pickup as a button](pickup-prompt.md) for how players ask to get in.
 
+<!-- file: snippets/raycast.md -->
+---
+title: "Raycast: find what a player is aiming at"
+summary: "Find the first wall, floor or ceiling in front of a player's weapon, using a test object that gets pushed out of solid geometry."
+author: "Gamergotten"
+source: "Discord, grapple gametype script"
+permission: "technique only"
+---
+
+# Raycast: find what a player is aiming at
+
+`get_crosshair_target()` only finds things that turn the reticle red or green. It can't find a point on a wall. This steps a marker forward from the weapon and tests for solid geometry at each step.
+
+**How it works**
+
+1. Place two markers at the player's weapon, and copy the weapon's full rotation. The weapon points where the player is aiming.
+2. Move the first marker forward by attaching it to the second with an x offset, then detaching it. Bring the second one up to it, and repeat.
+3. At each step, spawn a solid object such as a soccer ball. If the spot overlaps a wall, the game pushes the ball away. If the ball isn't where it was placed, the ray has hit something.
+
+**Getting it right**
+
+- Gamergotten's version takes 10 small steps of 0.3 Forge units, testing with a bomb. It then switches to steps of 0.8 Forge units, testing with a soccer ball. That's accurate up close and still reaches far away.
+- It counts as a hit when the bomb moves more than 0.1 Forge units, or the soccer ball more than 0.3.
+- To detect objects as well as the map, loop over every object at each step and check which are within about 1 Forge unit. This is much slower. Ignore the player, their weapon and your own markers.
+
+**Notes**
+
+- The code below was written for this page and hasn't been tested in game. It uses one step size, and only looks for solid geometry.
+- Run it once when it's needed, such as when an ability is used, and not every tick. Each step spawns and deletes an object.
+- `ray_steps` sets the range: 50 steps of 0.8 reaches 40 Forge units.
+- The weapon must exist. `get_weapon` returns `no_object` for an unarmed player.
+
+## Code
+
+```megalo
+alias ray = allocate global.object -- ends up at the hit point
+alias ray_helper = allocate global.object
+alias ray_probe = allocate global.object
+alias ray_weapon = allocate global.object
+alias ray_steps = allocate global.number
+alias ray_hit = allocate global.number -- 1 if it hit something
+alias ray_pushed = allocate global.number
+
+function step_ray()
+   if ray_steps > 0 and ray_hit == 0 then
+      ray_steps -= 1
+      ray.attach_to(ray_helper, 8, 0, 0, relative)
+      ray.detach()
+      ray_helper.attach_to(ray, 0, 0, 0, relative)
+      ray_helper.detach()
+      ray_probe = ray.place_at_me(soccer_ball, none, suppress_effect, 0, 0, 0, none)
+      ray_pushed = ray_probe.get_distance_to(ray)
+      ray_probe.delete()
+      if ray_pushed > 3 then
+         ray_hit = 1
+      end
+      step_ray()
+   end
+end
+
+-- call inside a "for each player" loop
+function cast_from_player()
+   ray_hit = 0
+   ray_weapon = current_player.get_weapon(primary)
+   if ray_weapon != no_object then
+      ray = ray_weapon.place_at_me(hill_marker, none, none, 5, 0, 0, none)
+      ray.copy_rotation_from(ray_weapon, true)
+      ray_helper = ray.place_at_me(hill_marker, none, none, 0, 0, 0, none)
+      ray_helper.copy_rotation_from(ray, true)
+      ray_steps = 50
+      step_ray()
+      ray_helper.delete()
+   end
+end
+```
+
 <!-- file: snippets/read-boundary-shape.md -->
 ---
 title: "Read an object's boundary shape"
@@ -2226,6 +2478,65 @@ RVT's automatic inlining can use more actions than it needs to, because it also 
 - A function runs as a trigger, and so does each `for each` loop. Many of them running at once can slow the game down.
 - RVT shows the totals for your script, so compare them before and after a change.
 
+<!-- file: snippets/team-soft-kill.md -->
+---
+title: "Team-specific soft kill zones in FFA"
+summary: "Soft kill boundaries that only affect one team, in gametypes where the script assigns teams and the normal setting doesn't work."
+author: "Rabid MagicMan and Sofasleeper5"
+source: "Discord, Team Specific Soft Kills in FFA thread, 2024-01-13 and 2024-01-17"
+permission: "technique only"
+---
+
+# Team-specific soft kill zones in FFA
+
+A soft kill boundary placed in Forge can be limited to one team, but that doesn't work in free-for-all gametypes, including ones where the script assigns teams itself. This recreates the effect.
+
+**How it works**
+
+1. Place an ordinary object with a shape in Forge, instead of a soft kill boundary. Its team is the team it should affect.
+2. When a player on that team is inside the shape, attach a tiny soft kill boundary to them. It's small enough to affect only that player.
+3. When they leave every zone, delete it.
+
+**Getting it right**
+
+- The attached boundary must be on the neutral team, or it does nothing.
+- A sphere with a radius of 0.3 Forge units, attached 0.4 above the player's origin, works well.
+- With more than one zone, check them all before deleting anything. Otherwise being outside one zone removes the boundary while the player is still inside another.
+
+**Notes**
+
+- The code below was written for this page and hasn't been tested in game. It only creates or deletes the boundary when something changes, rather than replacing it every tick, so the countdown shouldn't keep restarting.
+- It needs a Forge label called `team_kill_zone`.
+
+## Code
+
+```megalo
+alias my_kill_zone = allocate player.object
+alias in_zone = allocate global.number
+alias new_zone = allocate global.object
+
+for each player do
+   in_zone = 0
+   if current_player.biped != no_object then
+      for each object with label "team_kill_zone" do
+         if current_object.team == current_player.team and current_object.shape_contains(current_player.biped) then
+            in_zone = 1
+         end
+      end
+   end
+   if in_zone == 0 then
+      current_player.my_kill_zone.delete()
+   end
+   if in_zone == 1 and current_player.my_kill_zone == no_object then
+      new_zone = current_player.biped.place_between_me_and(current_player.biped, soft_kill_boundary, 0)
+      new_zone.team = neutral_team
+      new_zone.set_shape(sphere, 3)
+      new_zone.attach_to(current_player.biped, 0, 0, 4, relative)
+      current_player.my_kill_zone = new_zone
+   end
+end
+```
+
 <!-- file: snippets/timed-spawning.md -->
 ---
 title: "Make objects appear at an exact time or phase"
@@ -2289,6 +2600,148 @@ for each object with label "timed" do
       if current_object.wait == 10 then
          current_object.detach()
          current_object.home.delete()
+      end
+   end
+end
+```
+
+<!-- file: snippets/twinkling-stars.md -->
+---
+title: "Twinkling stars"
+summary: "Make lights in the sky grow and shrink out of step with each other, and scatter them at random positions."
+author: "Sopitive"
+source: "Discord, Twinkling Stars thread, 2023-07-17"
+permission: "technique only"
+---
+
+# Twinkling stars
+
+White Forge lights look like stars when they're small and high up. Changing their scale a little at a time makes them twinkle.
+
+**How it works**
+
+- Each light slowly shrinks and grows again. Scaling a Forge light only changes the size of its visible ball, not how much light it gives off, so the map's lighting stays the same.
+- Each star starts at a random point in its cycle, so they don't all pulse together.
+- The size only changes every 5 ticks, which looks smooth enough and does less work.
+- It runs in `on local`, so nothing has to be sent over the network. Stars don't need to match between players.
+- After each `set_scale`, the light copies its own rotation, which makes the new size show.
+
+**Scattering stars at random**
+
+Placing every star by hand takes a long time. Sopitive's thread also covers spawning them at random positions:
+
+1. Spawn a light with the `star` label.
+2. Pick random x and y values with `rand()`. It only gives positive numbers, so subtract half the range to center them.
+3. Move the light there. Sopitive does it in steps of 100 and then 1, using a helper object. The [coordinate setter](coord-setter.md) does it with one scale per axis.
+4. Use a lower height further from the center, so the stars form a dome and reach down to the horizon.
+
+Spawn the stars from a normal trigger, so every player gets the same ones.
+
+**Notes**
+
+- The code below was written for this page and hasn't been tested in game.
+- This is for custom games. `on local` doesn't run in Forge: see [Running scripts in Forge](forge-scripting.md).
+- It needs a Forge label called `star`, on `light_white` objects.
+- Each star uses script data, and the game only has room for 512 such objects. See [Scripted object count limit](../docs/script/scripted-object-count-limit.md).
+- Sizes run from 4% to 40%, and one full twinkle takes 3 seconds.
+
+## Code
+
+```megalo
+alias star_ticks = allocate global.number
+declare star_ticks with network priority local
+alias star_wait = allocate global.number
+declare star_wait with network priority local
+alias star_size = allocate global.number
+declare star_size with network priority local
+alias star_step = allocate object.number
+declare object.star_step with network priority local
+
+on local: do
+   star_ticks += 1
+   star_wait = star_ticks
+   star_wait %= 5
+   if star_wait == 0 then
+      for each object with label "star" do
+         if current_object.star_step == 0 then -- new star: random starting point
+            current_object.star_step = rand(36)
+         end
+         current_object.star_step += 1
+         if current_object.star_step > 36 then
+            current_object.star_step = 1
+         end
+         -- steps 1 to 36 become sizes that fall to 4 and rise to 40
+         star_size = current_object.star_step
+         star_size -= 18
+         star_size = abs(star_size)
+         star_size *= 2
+         star_size += 4
+         current_object.set_scale(star_size)
+         current_object.copy_rotation_from(current_object, true)
+      end
+   end
+end
+```
+
+<!-- file: snippets/vehicle-weapons.md -->
+---
+title: "Remove or disable vehicle weapons"
+summary: "Make unarmed vehicles by deleting their weapons, or by attaching the weapons in a way that stops them firing."
+author: "Rabid MagicMan and Weesee"
+source: "Discord, Removing or Disabling Vehicle Weapons thread, 2023-09-13 and 2024-01-30"
+permission: "technique only"
+---
+
+# Remove or disable vehicle weapons
+
+A vehicle's weapons are separate objects attached to it. To find them, loop over every object and look for ones whose distance to the vehicle is 0.
+
+**Three options**
+
+- **Delete them:** the vehicle has no weapons at all.
+- **Disable them:** attach each weapon to the vehicle again at 0, 0, 0. It stays visible but can't be used.
+- **Delete only the main cannon:** on a scorpion or wraith, delete the first weapon found and keep the rest, so the gunner still has a turret. This relies on the cannon being found first.
+
+**Players who join late**
+
+Most vehicle weapons aren't networked, so a change made by the host isn't sent to players who join afterwards. They may see themselves firing, but the shots do no damage and nobody else sees them. It only happens with a vehicle that spawned before they joined and hasn't respawned since, which is why it's easy to miss.
+
+| Weapon | Late joiners |
+|---|---|
+| Turrets that can be detached | Fine |
+| Scorpion, wraith and revenant cannons, falcon nose gun | Fine |
+| Other built-in weapons, such as on the ghost and banshee | May still seem to fire |
+
+**Choosing a vehicle**
+
+- For an unarmed Covenant ground vehicle, Weesee suggests the revenant. Its cannon is one of the safe ones, and it has a passenger seat.
+- If a turret or cannon isn't needed at all, delete it rather than disabling it.
+
+**Notes**
+
+- The code below was written for this page and hasn't been tested in game.
+- It needs a Forge label called `unarmed`, and uses one object number on each vehicle so it only runs once.
+- It skips spartans and elites, so that it can't delete someone sitting in the vehicle.
+- Weesee advises against building custom vehicles this way, because it's very hard to get right.
+
+## Code
+
+```megalo
+alias vehicle = allocate global.object
+alias gap = allocate global.number
+alias weapons_done = allocate object.number
+
+for each object with label "unarmed" do
+   if current_object.weapons_done == 0 then
+      current_object.weapons_done = 1
+      vehicle = current_object
+      for each object do
+         gap = current_object.get_distance_to(vehicle)
+         if gap == 0 and current_object != vehicle and not current_object.is_of_type(spartan) and not current_object.is_of_type(elite) then
+            current_object.delete()
+            -- to disable instead of delete, use this line:
+            -- current_object.attach_to(vehicle, 0, 0, 0, relative)
+         end
       end
    end
 end

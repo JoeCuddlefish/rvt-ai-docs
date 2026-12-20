@@ -7,7 +7,7 @@ api_kind: "action"
 owner: "object"
 signature: "<object>.place_between_me_and(other: object, type: object-type, radius: number) -> object"
 returns: "object"
-used_in_gametypes: ["scarab"]
+used_in_gametypes: ["quarantine", "scarab"]
 ---
 
 # object.place_between_me_and
@@ -20,7 +20,7 @@ used_in_gametypes: ["scarab"]
 - `type` (object-type)
 - `radius` (number)
 
-**Used in commented gametypes:** [Scarab](../../../../../examples/gametypes/scarab.txt)
+**Used in commented gametypes:** [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Scarab](../../../../../examples/gametypes/scarab.txt)
 
 Spawn a new object between this object and another.
 

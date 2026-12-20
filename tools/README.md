@@ -16,3 +16,7 @@ Requirements: Python 3, `beautifulsoup4` and `pandoc`.
 `snippets/` is written by hand and is not generated from the official docs. `build.py` deletes its whole output folder first, so never point `OUT` at this repository: build somewhere else and copy the result over.
 
 Then run `python tools/snippets.py` from this repository. It checks every snippet, rebuilds `snippets/README.md` and `llms-snippets.txt`, and puts the links back in `llms.txt`, `README.md` and `assistant-instructions.md`. It needs only Python 3.
+
+## Community gametypes
+
+To add a gametype that isn't on the *Commented Game Variants* page, put it in `examples/gametypes/<name>.txt`, add its author and a one-line description to `COMMUNITY` in `tools/gametypes.py`, and run `python tools/gametypes.py`. It updates `examples/`, `api/api.json`, the API pages, the counts and the single-file versions. It only needs Python 3 and works on this repository directly.

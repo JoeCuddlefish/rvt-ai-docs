@@ -41,6 +41,7 @@ When an object is detached from another one, the game pushes it out through the 
 
 **Notes**
 
+- The function detaches whatever it's used on. Before pushing every object in an area, [check whether each one is attached to something](detect-attached.md), or it will pull turrets off vehicles and equipment off players.
 - The variable declarations at the top of each version were added for this page. The functions are Sopitive's.
 - Use only one version in a script, because both have the same name.
 - The [60 tps Forge tick engine](forge-tick-engine-60.md) uses a variation of the accurate version.

@@ -6,12 +6,15 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnam
 api_kind: "member"
 owner: "unnamed"
 signature: "killer_player : player (read-only)"
+used_in_gametypes: ["quarantine"]
 ---
 
 # killer_player
 
 **Signature:** `killer_player : player (read-only)`  
 **Kind:** member on `unnamed`
+
+**Used in commented gametypes:** [Quarantine](../../../../examples/gametypes/quarantine.txt)
 
 Type: [Player](../player.md)
 

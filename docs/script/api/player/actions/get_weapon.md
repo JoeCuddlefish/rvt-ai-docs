@@ -8,7 +8,7 @@ owner: "player"
 signature: "<player>.get_weapon(which) -> object"
 returns: "object"
 aliases: ["try_get_weapon"]
-used_in_gametypes: ["assault", "ctf_tu", "escalation_slayer", "freeze_tag", "juggernaut", "stockpile"]
+used_in_gametypes: ["assault", "ctf_tu", "escalation_slayer", "forge_race", "freeze_tag", "juggernaut", "prop_hunt_revamped", "quarantine", "stockpile"]
 ---
 
 # player.get_weapon
@@ -19,7 +19,7 @@ used_in_gametypes: ["assault", "ctf_tu", "escalation_slayer", "freeze_tag", "jug
 **Arguments (structured):**
 - `which`
 
-**Used in commented gametypes:** [Assault](../../../../../examples/gametypes/assault.txt), [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Escalation Slayer](../../../../../examples/gametypes/escalation_slayer.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Juggernaut](../../../../../examples/gametypes/juggernaut.txt), [Stockpile](../../../../../examples/gametypes/stockpile.txt)
+**Used in commented gametypes:** [Assault](../../../../../examples/gametypes/assault.txt), [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Escalation Slayer](../../../../../examples/gametypes/escalation_slayer.txt), [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Juggernaut](../../../../../examples/gametypes/juggernaut.txt), [Prop Hunt Revamped](../../../../../examples/gametypes/prop_hunt_revamped.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Stockpile](../../../../../examples/gametypes/stockpile.txt)
 
 a.k.a. player.try_get_weapon
 

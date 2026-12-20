@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/a
 api_kind: "action"
 owner: "object"
 signature: "<object>.add_weapon(weapon: object-type, mode)"
-used_in_gametypes: ["escalation_slayer", "freeze_tag", "juggernaut"]
+used_in_gametypes: ["escalation_slayer", "forge_race", "freeze_tag", "juggernaut", "prop_hunt_revamped", "quarantine"]
 ---
 
 # object.add_weapon
@@ -18,7 +18,7 @@ used_in_gametypes: ["escalation_slayer", "freeze_tag", "juggernaut"]
 - `weapon` (object-type)
 - `mode`
 
-**Used in commented gametypes:** [Escalation Slayer](../../../../../examples/gametypes/escalation_slayer.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Juggernaut](../../../../../examples/gametypes/juggernaut.txt)
+**Used in commented gametypes:** [Escalation Slayer](../../../../../examples/gametypes/escalation_slayer.txt), [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Juggernaut](../../../../../examples/gametypes/juggernaut.txt), [Prop Hunt Revamped](../../../../../examples/gametypes/prop_hunt_revamped.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt)
 
 This function attempts to create a new weapon of the desired type, and give it to the biped that the function is called on. If that biped is already carrying two weapons, then the function will fail, and no new weapon will be created. Similarly, the function doesn't seem to do anything when called on something that is not a biped.
 

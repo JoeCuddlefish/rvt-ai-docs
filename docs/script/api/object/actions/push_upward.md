@@ -7,7 +7,7 @@ api_kind: "action"
 owner: "object"
 signature: "<object>.push_upward()"
 aliases: ["apply_upward_impulse"]
-used_in_gametypes: ["headhunter", "scarab", "skeeball"]
+used_in_gametypes: ["forge_race", "headhunter", "quarantine", "scarab", "skeeball"]
 ---
 
 # object.push_upward
@@ -15,7 +15,7 @@ used_in_gametypes: ["headhunter", "scarab", "skeeball"]
 **Signature:** `<object>.push_upward()`  
 **Kind:** action on `object`
 
-**Used in commented gametypes:** [Headhunter](../../../../../examples/gametypes/headhunter.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Skeeball](../../../../../examples/gametypes/skeeball.txt)
+**Used in commented gametypes:** [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Headhunter](../../../../../examples/gametypes/headhunter.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Skeeball](../../../../../examples/gametypes/skeeball.txt)
 
 a.k.a. object.apply_upward_impulse
 

@@ -8,7 +8,7 @@ owner: "object"
 signature: "<object>.get_carrier() -> player"
 returns: "player"
 aliases: ["try_get_carrier"]
-used_in_gametypes: ["assault", "ctf_tu", "freeze_tag", "invasion", "invasion_breakpoint", "juggernaut", "oddball", "stockpile"]
+used_in_gametypes: ["assault", "ctf_tu", "freeze_tag", "invasion", "invasion_breakpoint", "juggernaut", "oddball", "quarantine", "stockpile"]
 ---
 
 # object.get_carrier
@@ -16,7 +16,7 @@ used_in_gametypes: ["assault", "ctf_tu", "freeze_tag", "invasion", "invasion_bre
 **Signature:** `<object>.get_carrier() -> player`  
 **Kind:** action on `object`
 
-**Used in commented gametypes:** [Assault](../../../../../examples/gametypes/assault.txt), [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Juggernaut](../../../../../examples/gametypes/juggernaut.txt), [Oddball](../../../../../examples/gametypes/oddball.txt), [Stockpile](../../../../../examples/gametypes/stockpile.txt)
+**Used in commented gametypes:** [Assault](../../../../../examples/gametypes/assault.txt), [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Juggernaut](../../../../../examples/gametypes/juggernaut.txt), [Oddball](../../../../../examples/gametypes/oddball.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Stockpile](../../../../../examples/gametypes/stockpile.txt)
 
 a.k.a. object.try_get_carrier
 

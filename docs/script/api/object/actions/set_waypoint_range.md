@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/a
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_waypoint_range(min: number, max: number)"
-used_in_gametypes: ["race", "rally", "rocket_hog_race"]
+used_in_gametypes: ["forge_race", "pictionary", "quarantine", "race", "rally", "rocket_hog_race"]
 ---
 
 # object.set_waypoint_range
@@ -18,7 +18,7 @@ used_in_gametypes: ["race", "rally", "rocket_hog_race"]
 - `min` (number)
 - `max` (number)
 
-**Used in commented gametypes:** [Race](../../../../../examples/gametypes/race.txt), [Rally](../../../../../examples/gametypes/rally.txt), [Rocket Hog Race](../../../../../examples/gametypes/rocket_hog_race.txt)
+**Used in commented gametypes:** [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Pictionary](../../../../../examples/gametypes/pictionary.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Race](../../../../../examples/gametypes/race.txt), [Rally](../../../../../examples/gametypes/rally.txt), [Rocket Hog Race](../../../../../examples/gametypes/rocket_hog_race.txt)
 
 Change the distances at which waypoints are visible.
 

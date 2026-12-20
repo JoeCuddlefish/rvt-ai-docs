@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/a
 api_kind: "action"
 owner: "player"
 signature: "<player>.set_biped(biped: object)"
-used_in_gametypes: ["scarab"]
+used_in_gametypes: ["forge_race", "quarantine", "run_from_joe", "scarab"]
 ---
 
 # player.set_biped
@@ -17,7 +17,7 @@ used_in_gametypes: ["scarab"]
 **Arguments (structured):**
 - `biped` (object)
 
-**Used in commented gametypes:** [Scarab](../../../../../examples/gametypes/scarab.txt)
+**Used in commented gametypes:** [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Run From Joe](../../../../../examples/gametypes/run_from_joe.txt), [Scarab](../../../../../examples/gametypes/scarab.txt)
 
 If this function is passed a valid biped, it forces the context player to abandon control of their current biped and take control of the passed-in biped. If this function is not passed a valid biped, then it does nothing. Either way, the player's old biped is not deleted from the map; it simply becomes an inactive NPC.
 

@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnam
 api_kind: "member"
 owner: "unnamed"
 signature: "no_team : object"
-used_in_gametypes: ["freeze_tag", "invasion", "invasion_breakpoint", "invasion_slayer", "juggernaut", "koth_tu", "territories"]
+used_in_gametypes: ["freeze_tag", "invasion", "invasion_breakpoint", "invasion_slayer", "juggernaut", "koth_tu", "prop_hunt_revamped", "territories"]
 ---
 
 # no_team
@@ -14,7 +14,7 @@ used_in_gametypes: ["freeze_tag", "invasion", "invasion_breakpoint", "invasion_s
 **Signature:** `no_team : object`  
 **Kind:** member on `unnamed`
 
-**Used in commented gametypes:** [Freeze Tag](../../../../examples/gametypes/freeze_tag.txt), [Invasion](../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../examples/gametypes/invasion_breakpoint.txt), [Invasion Slayer](../../../../examples/gametypes/invasion_slayer.txt), [Juggernaut](../../../../examples/gametypes/juggernaut.txt), [KOTH TU](../../../../examples/gametypes/koth_tu.txt), [Territories](../../../../examples/gametypes/territories.txt)
+**Used in commented gametypes:** [Freeze Tag](../../../../examples/gametypes/freeze_tag.txt), [Invasion](../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../examples/gametypes/invasion_breakpoint.txt), [Invasion Slayer](../../../../examples/gametypes/invasion_slayer.txt), [Juggernaut](../../../../examples/gametypes/juggernaut.txt), [KOTH TU](../../../../examples/gametypes/koth_tu.txt), [Prop Hunt Revamped](../../../../examples/gametypes/prop_hunt_revamped.txt), [Territories](../../../../examples/gametypes/territories.txt)
 
 Type: [Object](../object.md)
 

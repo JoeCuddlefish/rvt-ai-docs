@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/a
 api_kind: "action"
 owner: "object"
 signature: "<object>.face_toward(other: object, x: vector3:x, y: vector3:y, z: vector3:z)"
-used_in_gametypes: ["scarab"]
+used_in_gametypes: ["quarantine", "scarab"]
 ---
 
 # object.face_toward
@@ -20,7 +20,7 @@ used_in_gametypes: ["scarab"]
 - `y` (vector3:y)
 - `z` (vector3:z)
 
-**Used in commented gametypes:** [Scarab](../../../../../examples/gametypes/scarab.txt)
+**Used in commented gametypes:** [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Scarab](../../../../../examples/gametypes/scarab.txt)
 
 This function can be used to make one object face toward another. It only affects the object's heading (yaw), not its pitch or roll rotations.
 

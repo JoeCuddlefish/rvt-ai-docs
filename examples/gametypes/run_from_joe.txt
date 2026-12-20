@@ -1,0 +1,272 @@
+-- Run From Joe, by EliteCuddlefish
+-- Comments starting with a capital letter were added for this documentation.
+--
+-- A chase through a line of checkpoints. One player is Joe (called Barnie in the script) and everybody else runs.
+-- Runners die if Joe gets further along than they are. Anyone who dies becomes a monitor and can push
+-- the remaining runners off, but must stay away from Joe. This is an early version.
+--
+-- Forge label: "race_flag" on each checkpoint, with a shape and spawn sequences 0, 1, 2 and so on
+-- script_traits[0]: traits for Joe and spectators
+-- script_traits[1]: extra traits for Joe
+-- script_stat[0]: checkpoints reached. Whoever got furthest last round is the next Joe
+
+alias suicide_points = 5
+alias last_man_points = 5
+alias Barnie_win_points = 5
+
+alias spectator_traits = script_traits[0]
+alias Barnie_traits = script_traits[1]
+
+alias kiddies = team[0]
+alias Barnie_or_spectators = team[1]
+
+alias announced_game_start = player.number[1]
+alias announce_start_timer = player.timer[0]
+
+alias temp_int_1    = global.number[0]
+alias chose_last_man = global.number[1] -- presumably used to prevent joins-in-progress from complicating things
+alias temp_int_2    = global.number[2]
+alias Barnie_cp = global.number[3] -- which cp is Barnie on?
+alias total_cps = global.number[4]
+alias temp_int_3 = global.number[5]
+alias temp_player_1       = global.player[0]
+alias temp_player_2       = global.player[1]
+alias match_start_timer = global.timer[1] -- zombies cannot win until this timer runs out
+alias is_spectator    = player.number[0]
+alias is_Barnie     = player.number[2]
+alias kiddie_cp = player.number[3]
+alias OG = player.number[4]
+alias Barney_cp = player.number[5]
+alias testies = player.number[6]
+
+alias Barnie_reached = object.number[0] -- did Barnie pass this cp?
+alias temp_obj_1 = global.object[0]
+alias temp_obj_2 = global.object[1]
+
+-- alias script_stat[0] = current_player.script_stat[0] -- last_round_cp
+
+declare temp_int_1        with network priority local
+declare chose_last_man     with network priority low
+declare temp_int_2        with network priority local
+declare temp_player_1 with network priority local
+declare temp_player_2 with network priority local
+declare match_start_timer = 10
+declare player.is_spectator   with network priority low
+declare player.is_Barnie    with network priority low
+declare player.announce_start_timer = 5
+
+do
+   total_cps = 0
+end
+
+-- Count the checkpoints
+for each object with label "race_flag" do
+   total_cps += 1
+end
+
+for each object with label "race_flag" do
+   for each player do
+      -- game.show_message_to(current_player, none, "%n", current_player.is_Barnie)
+      if current_player.team == kiddies then
+         current_player.biped.set_waypoint_visibility(everyone)
+         if current_object.shape_contains(current_player.biped) and current_object.spawn_sequence == current_player.kiddie_cp then
+            current_player.kiddie_cp += 1
+            current_player.score += 1
+            current_player.script_stat[0] += 1
+            game.show_message_to(current_player, none, "You went through checkpoint %n", current_object.spawn_sequence)
+         end
+         -- Reached the last checkpoint
+         if current_player.kiddie_cp == total_cps then
+            current_player.score += 5
+            game.show_message_to(current_player, none, "You escaped Barney! Congratulations!")
+            current_player.is_spectator = 1
+            current_player.kiddie_cp += 1
+         end
+         -- Joe is further along than this runner
+         if current_player.kiddie_cp < Barnie_cp then
+            current_player.biped.kill(true)
+            game.show_message_to(current_player, none, "You were too slow! Barnie passed you!")
+            current_player.is_spectator = 1
+         end
+      end
+      if current_player.is_Barnie == 1 then
+         if current_object.spawn_sequence == current_player.Barney_cp and current_object.shape_contains(current_player.biped) then
+            current_player.Barney_cp += 1
+            Barnie_cp = current_player.Barney_cp
+            game.show_message_to(current_player, none, "You passed through checkpoint %n", current_object.spawn_sequence)
+         end
+      end
+   end
+end
+
+do -- maintain minimum zombie count
+   for each player do
+      -- current_player.script_stat[0] = 5
+      current_player.testies = current_player.script_stat[0]
+      script_widget[0].set_text("%n", hud_player.testies)
+      script_widget[0].set_visibility(current_player, true)
+   end
+   alias Barnie = temp_int_1
+   alias max_zombies = temp_int_2 -- number of players in the match, minus one
+   alias Highest_cp = temp_int_3
+   max_zombies = -1
+   Highest_cp = 0
+   -- Choose Joe: a random player out of those who tied for the most checkpoints last round
+   for each player randomly do
+      if current_player.script_stat[0] > Highest_cp then
+         Highest_cp = current_player.script_stat[0]
+      end
+   end
+   Barnie = 0
+   for each player do
+      max_zombies += 1
+      if current_player.is_Barnie == 1 then
+         Barnie += 1
+      end
+   end
+   if Barnie < 1 then
+      for each player randomly do
+         if Barnie < 1 and Barnie < max_zombies and current_player.script_stat[0] == Highest_cp then -- ensure there is always at least one survivor
+            current_player.is_Barnie = 1
+            Barnie += 1
+         end
+         current_player.script_stat[0] = 0
+      end
+   end
+   for each player do
+      if current_player.is_spectator == 1 or current_player.is_Barnie == 1 and current_player.team != Barnie_or_spectators then
+         send_incident(inf_new_zombie, current_player, no_player)
+         current_player.team = Barnie_or_spectators
+      end
+      current_player.team = kiddies -- maintain player teams and traits
+      if current_player.is_spectator == 1 or current_player.is_Barnie == 1 then
+         current_player.team = Barnie_or_spectators
+         current_player.apply_traits(spectator_traits)
+         if current_player.is_Barnie == 1 then
+            current_player.apply_traits(Barnie_traits)
+         end
+         if current_player.is_spectator == 1 then
+            current_player.biped.set_waypoint_visibility(everyone)
+            -- current_player.biped.set_invincibility(1)
+            if current_player.biped.is_of_type(spartan) or current_player.biped.is_of_type(elite) then -- switch bipeds
+               current_player.biped.delete()
+               -- Spectators become monitors at 5 times the normal size
+               temp_obj_1 = current_player.biped.place_at_me(monitor, none, none, 0, 0, 0, none)
+               current_player.set_biped(temp_obj_1)
+               current_player.biped.set_scale(500)
+               current_player.biped.copy_rotation_from(current_player.biped, true)
+               -- current_player.biped.remove_weapon(primary, true)
+               -- current_player.biped.remove_weapon(secondary, true)
+               -- current_player.biped.set_invincibility(1)
+            end
+            for each player do
+               if current_player.is_Barnie == 1 then
+                  current_player.biped.set_waypoint_visibility(allies)
+                  current_player.biped.set_waypoint_icon(vip)
+               end
+            end
+         end
+      end
+   end
+end
+
+for each player do -- round card and announce start timer, announce game start
+   current_player.announce_start_timer.set_rate(-100%)
+   for each player do
+      if current_player.team == kiddies then
+         current_player.set_round_card_title("Run for your life! Don't let Joe pass you!")
+      end
+      if current_player.team == Barnie_or_spectators then
+         current_player.set_round_card_title("Go catch the Joeposters!")
+      end
+   end
+   if current_player.announced_game_start == 0 and current_player.announce_start_timer.is_zero() then
+      send_incident(infection_game_start, current_player, no_player)
+      current_player.announced_game_start = 1
+      for each player do
+         current_player.OG = 1
+      end
+   end
+end
+
+for each player do
+   alias victim = temp_player_1
+   alias killer = temp_player_2
+   if current_player.killer_type_is(guardians | suicide | kill | betrayal | quit) and victim.is_Barnie != 1 then
+      victim = current_player
+      killer = no_player
+      killer = current_player.try_get_killer()
+      victim.is_spectator = 1
+      victim.team = Barnie_or_spectators
+      if current_player.killer_type_is(kill) then
+         killer.score += 1
+      end
+      if current_player.killer_type_is(suicide) then -- handle suicides
+         victim.score -= suicide_points
+      end
+   end
+end
+
+do -- zombie victory win condition
+   alias survivor_count = temp_int_1
+   alias Barnie = temp_int_2
+   Barnie = 0
+   match_start_timer.set_rate(-100%)
+   if match_start_timer.is_zero() then
+      for each player do
+         -- Anyone who was not there when the match started joins as a spectator
+         if current_player.OG == 0 then
+            current_player.is_spectator = 1
+         end
+      end
+      survivor_count = 0
+      for each player do
+         if current_player.team == kiddies then
+            survivor_count += 1
+         end
+         if current_player.is_Barnie == 1 and current_player.is_spectator == 0 then
+            Barnie += 1
+         end
+      end
+      if chose_last_man == 0 then
+         if survivor_count == 1 then
+            for each player do
+               if not current_player.team == Barnie_or_spectators then
+                  current_player.biped.set_waypoint_icon(skull)
+                  current_player.biped.set_waypoint_priority(high)
+                  current_player.score += last_man_points
+                  send_incident(inf_last_man, current_player, all_players)
+               end
+            end
+            chose_last_man = 1
+         end
+      end
+      if survivor_count == 0 or Barnie == 0 then
+         send_incident(infection_zombie_win, all_players, all_players)
+         for each player do
+            if current_player.is_Barnie == 1 then
+               -- current_player.score += Barnie_win_points -- final kill points
+            end
+         end
+         game.end_round()
+      end
+   end
+end
+
+for each player do
+   if current_player.is_Barnie == 1 then
+      -- Joe carries a zone with a radius of 1.5 Forge units. Spectators inside it are removed.
+      current_player.biped.set_shape(sphere, 15)
+      global.player[2] = current_player
+      for each player do
+         if current_player.is_spectator == 1 and global.player[2].biped.shape_contains(current_player.biped) then
+            current_player.biped.delete()
+            game.show_message_to(current_player, none, "Get away from Joe! Push off the kiddies!")
+         end
+      end
+   end
+end
+
+-- if game.round_timer.is_zero() and game.round_time_limit > 0 then -- survivor victory win condition
+--    game.end_round()
+-- end

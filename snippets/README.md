@@ -7,21 +7,28 @@ Reusable Megalo code and techniques from the community, not part of the official
 - [Coordinate getter](coord-getter.md): Read the x, y, z map position of any object. Megalo has no built-in way to do this. By EliteCuddlefish.
 - [Coordinate setter](coord-setter.md): Move any object to exact x, y, z map coordinates held in variables. By EliteCuddlefish.
 - [Day and night cycle](day-night-cycle.md): Show a clock on screen and make the map darken at night, using a timer, a huge shadow and screen effect objects. Technique from sierra s238.
+- [Check if an object is attached to something](detect-attached.md): Tell free objects apart from attached ones, such as held weapons, armor abilities and vehicle turrets. Technique from Sopitive.
 - [Digital number display](digital-numbers.md): Build a seven-segment digit out of Forge blocks that shows each team's score on the map. By EliteCuddlefish.
+- [Face exactly towards](face-exactly-towards.md): Rotate an object to point straight at another one, including up and down. face_toward only turns left and right. Technique from Sopitive.
 - [Local player execution (find the client)](find-local-player.md): Run code differently on each player's machine, by finding out inside 'on local' which player owns that machine. By EliteCuddlefish and Sopitive.
 - [Running scripts in Forge: limits and tick engines](forge-scripting.md): Which events, widgets and variables work in Forge, why tick engines exist, and how they came to work on every map. Technique from EliteCuddlefish and Weesee.
 - [Forge tick engine (60 tps)](forge-tick-engine-60.md): Run code 60 times per second in Forge on every map, by ramming two elites into each other at high speed. By EliteCuddlefish, with velocity script by Sopitive.
 - [Forge tick engine (12-30 tps)](forge-tick-engine.md): Run code continuously in Forge, where normally only 'on init' and 'on object death' triggers run. By EliteCuddlefish.
+- [Grapple hook](grapple-hook.md): How to build a grapple that pulls players towards a point smoothly, including for players who aren't the host. Technique from Gamergotten.
 - [Conditions, object death, health and networking notes](modding-notes.md): Behaviour the official docs don't spell out: 'or' binding tighter than 'and', killed_object being overwritten, explosions not syncing, health values, and hiding things per player. Technique from Cantaloupe0 and Rabid MagicMan.
 - [Offset attach (attach in place)](offset-attach.md): Attach an object to another one while keeping its current position, at any angle or variable distance. By EliteCuddlefish.
 - [Optimized switch function](optimized-switch.md): Replace long lists of 'if spawn_sequence == n' checks with one reusable function, to save conditions and triggers. By EliteCuddlefish, based on a script by Sopitive.
 - [Store several on/off flags in one number](pack-flags.md): Save variables by using each bit of a number as its own true/false value. How to set, clear, toggle and check a bit. Technique from Sofasleeper5 and sierra s238.
 - [Use a weapon pickup as a button](pickup-prompt.md): Give players a 'hold to interact' action at a spot on the map, by placing a weapon there and checking who picks it up. Technique from Cantaloupe0.
 - [Put players in pelican and phantom pilot seats](pilot-seats.md): How to get a player into a pilot or nose gun seat that force_into_vehicle won't fill, with the seat positions. Technique from Cantaloupe0.
+- [Raycast: find what a player is aiming at](raycast.md): Find the first wall, floor or ceiling in front of a player's weapon, using a test object that gets pushed out of solid geometry. Technique from Gamergotten.
 - [Read an object's boundary shape](read-boundary-shape.md): Find the size of a shape set in Forge, which gives each object up to four extra numbers that map makers can set. Technique from Sopitive.
 - [330x object scaling](scale-330x.md): Scale Forge objects from 1% to about 330x using their spawn sequence, in a way that updates for every player. Technique from Rabid MagicMan.
 - [Script budget: saving actions, conditions and triggers](script-budget.md): What each part of a script costs against the gametype's size limits, and how to write code that costs less. Technique from Sopitive, Rabid MagicMan and EliteCuddlefish.
+- [Team-specific soft kill zones in FFA](team-soft-kill.md): Soft kill boundaries that only affect one team, in gametypes where the script assigns teams and the normal setting doesn't work. Technique from Rabid MagicMan and Sofasleeper5.
 - [Make objects appear at an exact time or phase](timed-spawning.md): Hide Forge objects away at the start of a round, then put them back exactly when a phase or timer says so. Technique from Rabid MagicMan.
+- [Twinkling stars](twinkling-stars.md): Make lights in the sky grow and shrink out of step with each other, and scatter them at random positions. Technique from Sopitive.
+- [Remove or disable vehicle weapons](vehicle-weapons.md): Make unarmed vehicles by deleting their weapons, or by attaching the weapons in a way that stops them firing. Technique from Rabid MagicMan and Weesee.
 
 ## Adding a snippet
 

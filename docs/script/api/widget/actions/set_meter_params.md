@@ -6,6 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/widget/a
 api_kind: "action"
 owner: "widget"
 signature: "<widget>.set_meter_params(type)"
+used_in_gametypes: ["forge_race", "quarantine"]
 ---
 
 # widget.set_meter_params
@@ -15,6 +16,8 @@ signature: "<widget>.set_meter_params(type)"
 
 **Arguments (structured):**
 - `type`
+
+**Used in commented gametypes:** [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt)
 
 This function sets whether a HUD widget displays as a meter (with its text serving as a label) and if so, the displayed value of the meter.
 

@@ -16,6 +16,7 @@ See [the gametype index](../../examples/README.md) for the script options, event
 - [Assault](../../examples/gametypes/assault.txt) — 792 lines
 - [CTF TU](../../examples/gametypes/ctf_tu.txt) — 848 lines
 - [Escalation Slayer](../../examples/gametypes/escalation_slayer.txt) — 640 lines
+- [Forge Race](../../examples/gametypes/forge_race.txt) — 1670 lines, by Sofasleeper5
 - [Freeze Tag](../../examples/gametypes/freeze_tag.txt) — 1051 lines
 - [Headhunter](../../examples/gametypes/headhunter.txt) — 484 lines
 - [Invasion](../../examples/gametypes/invasion.txt) — 1461 lines
@@ -24,10 +25,14 @@ See [the gametype index](../../examples/README.md) for the script options, event
 - [Juggernaut](../../examples/gametypes/juggernaut.txt) — 262 lines
 - [KOTH TU](../../examples/gametypes/koth_tu.txt) — 749 lines
 - [Oddball](../../examples/gametypes/oddball.txt) — 532 lines
+- [Pictionary](../../examples/gametypes/pictionary.txt) — 882 lines, by Sofasleeper5
 - [Power Slayer](../../examples/gametypes/power_slayer.txt) — 318 lines
+- [Prop Hunt Revamped](../../examples/gametypes/prop_hunt_revamped.txt) — 239 lines, by Sofasleeper5
+- [Quarantine](../../examples/gametypes/quarantine.txt) — 2430 lines, by Gamergotten
 - [Race](../../examples/gametypes/race.txt) — 703 lines
 - [Rally](../../examples/gametypes/rally.txt) — 290 lines
 - [Rocket Hog Race](../../examples/gametypes/rocket_hog_race.txt) — 623 lines
+- [Run From Joe](../../examples/gametypes/run_from_joe.txt) — 272 lines, by EliteCuddlefish
 - [Scarab](../../examples/gametypes/scarab.txt) — 2445 lines
 - [Skeeball](../../examples/gametypes/skeeball.txt) — 229 lines
 - [Slayer](../../examples/gametypes/slayer.txt) — 209 lines

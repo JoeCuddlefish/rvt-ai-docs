@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/a
 api_kind: "action"
 owner: "object"
 signature: "<object>.remove_weapon(mode, delete: bool)"
-used_in_gametypes: ["escalation_slayer", "freeze_tag", "juggernaut", "scarab"]
+used_in_gametypes: ["escalation_slayer", "forge_race", "freeze_tag", "juggernaut", "quarantine", "scarab"]
 ---
 
 # object.remove_weapon
@@ -18,7 +18,7 @@ used_in_gametypes: ["escalation_slayer", "freeze_tag", "juggernaut", "scarab"]
 - `mode`
 - `delete` (bool)
 
-**Used in commented gametypes:** [Escalation Slayer](../../../../../examples/gametypes/escalation_slayer.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Juggernaut](../../../../../examples/gametypes/juggernaut.txt), [Scarab](../../../../../examples/gametypes/scarab.txt)
+**Used in commented gametypes:** [Escalation Slayer](../../../../../examples/gametypes/escalation_slayer.txt), [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Juggernaut](../../../../../examples/gametypes/juggernaut.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Scarab](../../../../../examples/gametypes/scarab.txt)
 
 Remove a weapon from a biped.
 

@@ -7,7 +7,7 @@ api_kind: "action"
 owner: "object"
 signature: "<object>.get_speed() -> number"
 returns: "number"
-used_in_gametypes: ["race", "rally", "rocket_hog_race", "scarab", "skeeball"]
+used_in_gametypes: ["quarantine", "race", "rally", "rocket_hog_race", "scarab", "skeeball"]
 ---
 
 # object.get_speed
@@ -15,7 +15,7 @@ used_in_gametypes: ["race", "rally", "rocket_hog_race", "scarab", "skeeball"]
 **Signature:** `<object>.get_speed() -> number`  
 **Kind:** action on `object`
 
-**Used in commented gametypes:** [Race](../../../../../examples/gametypes/race.txt), [Rally](../../../../../examples/gametypes/rally.txt), [Rocket Hog Race](../../../../../examples/gametypes/rocket_hog_race.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Skeeball](../../../../../examples/gametypes/skeeball.txt)
+**Used in commented gametypes:** [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Race](../../../../../examples/gametypes/race.txt), [Rally](../../../../../examples/gametypes/rally.txt), [Rocket Hog Race](../../../../../examples/gametypes/rocket_hog_race.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Skeeball](../../../../../examples/gametypes/skeeball.txt)
 
 This function returns an object's speed, apparently measured in feet per second. Race multiplies the value by 109 and then divides by 100 to convert it to kilometers per hour.
 

@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/widget/a
 api_kind: "action"
 owner: "widget"
 signature: "<widget>.set_value_text(text: format-string)"
-used_in_gametypes: ["scarab"]
+used_in_gametypes: ["forge_race", "pictionary", "prop_hunt_revamped", "quarantine", "scarab"]
 ---
 
 # widget.set_value_text
@@ -17,7 +17,7 @@ used_in_gametypes: ["scarab"]
 **Arguments (structured):**
 - `text` (format-string)
 
-**Used in commented gametypes:** [Scarab](../../../../../examples/gametypes/scarab.txt)
+**Used in commented gametypes:** [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Pictionary](../../../../../examples/gametypes/pictionary.txt), [Prop Hunt Revamped](../../../../../examples/gametypes/prop_hunt_revamped.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Scarab](../../../../../examples/gametypes/scarab.txt)
 
 Set the HUD widget's value text.
 

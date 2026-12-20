@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/a
 api_kind: "action"
 owner: "player"
 signature: "<player>.add_weapon(weapon: object)"
-used_in_gametypes: ["escalation_slayer", "freeze_tag", "juggernaut"]
+used_in_gametypes: ["escalation_slayer", "forge_race", "freeze_tag", "juggernaut", "prop_hunt_revamped", "quarantine"]
 ---
 
 # player.add_weapon
@@ -17,7 +17,7 @@ used_in_gametypes: ["escalation_slayer", "freeze_tag", "juggernaut"]
 **Arguments (structured):**
 - `weapon` (object)
 
-**Used in commented gametypes:** [Escalation Slayer](../../../../../examples/gametypes/escalation_slayer.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Juggernaut](../../../../../examples/gametypes/juggernaut.txt)
+**Used in commented gametypes:** [Escalation Slayer](../../../../../examples/gametypes/escalation_slayer.txt), [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Juggernaut](../../../../../examples/gametypes/juggernaut.txt), [Prop Hunt Revamped](../../../../../examples/gametypes/prop_hunt_revamped.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt)
 
 Give a weapon to a player.
 

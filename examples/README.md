@@ -2,6 +2,15 @@
 
 Commented Megalo scripts for Halo: Reach's built-in gametypes and a few other variants. Each file is a complete script you can read as a worked example. They come from the *Commented Game Variants* page of the [sopitive/ReachVariantEditor](https://sopitive.github.io/ReachVariantEditor/concepts/game-variants.html) fork. They were written for older RVT versions, so some may use older function names; `api/api.json` lists those as aliases.
 
+<!-- community -->
+These were added from the community and are not on that page. They are shared with their authors' permission and belong to them, and the CC0 license does not cover them:
+
+- [Forge Race](gametypes/forge_race.txt), by Sofasleeper5: Players take turns buying objects to build a track and racing on it.
+- [Pictionary](gametypes/pictionary.txt), by Sofasleeper5: One player draws by shooting blocks, and the others stand in the zone with the right answer.
+- [Prop Hunt Revamped](gametypes/prop_hunt_revamped.txt), by Sofasleeper5: Props disguise themselves as the nearest Forge object and score by staying close to hunters.
+- [Quarantine](gametypes/quarantine.txt), by Gamergotten: Co-op survival against scripted zombies, with buyable doors, weapons and a store.
+- [Run From Joe](gametypes/run_from_joe.txt), by EliteCuddlefish: A checkpoint chase where falling behind Joe is fatal.
+
 The details below were extracted automatically from each script. Function matching is by name, so a function shared by several types (for example `set_waypoint_icon`) is counted wherever that name is called.
 
 ## Alpha Zombies
@@ -30,6 +39,12 @@ File: [examples/gametypes/escalation_slayer.txt](gametypes/escalation_slayer.txt
 Script option aliases: `opt_super_shields`, `opt_weapon_suite`, `opt_weapon_swap_time`, `opt_points_per_weapon`, `opt_assassination_behavior`, `opt_grenade_stick_behavior`, `opt_catch_up_timer`, `opt_headshot_bonus`
 Events: `on init`
 Functions used: `game.end_round`, `game.show_message_to`, `object.add_weapon`, `object.delete`, `object.place_at_me`, `object.remove_weapon`, `object.set_pickup_permissions`, `player.add_weapon`, `player.apply_traits`, `player.get_scoreboard_pos`, `player.get_weapon`, `player.is_elite`, `player.killer_type_is`, `player.set_loadout_palette`, `player.set_objective_text`, `player.try_get_death_damage_mod`, `player.try_get_death_damage_type`, `player.try_get_killer`, `rand`, `send_incident`, `team.get_scoreboard_pos`, `timer.is_zero`, `timer.reset`, `timer.set_rate`, `widget.set_text`, `widget.set_visibility`
+
+## Forge Race
+File: [examples/gametypes/forge_race.txt](gametypes/forge_race.txt) · 1670 lines · 4 HUD widgets · 10 trait sets · by Sofasleeper5
+
+Events: `on init`, `on local`
+Functions used: `game.end_round`, `game.play_sound_for`, `game.show_message_to`, `get_random_object`, `object.add_weapon`, `object.attach_to`, `object.copy_rotation_from`, `object.delete`, `object.detach`, `object.is_in_use`, `object.is_of_type`, `object.kill`, `object.place_at_me`, `object.push_upward`, `object.remove_weapon`, `object.set_invincibility`, `object.set_scale`, `object.set_shape`, `object.set_shape_visibility`, `object.set_waypoint_icon`, `object.set_waypoint_priority`, `object.set_waypoint_range`, `object.set_waypoint_text`, `object.set_waypoint_visibility`, `object.shape_contains`, `player.add_weapon`, `player.apply_traits`, `player.get_armor_ability`, `player.get_weapon`, `player.killer_type_is`, `player.set_biped`, `player.set_objective_text`, `rand`, `send_incident`, `set_scenario_interpolator_state`, `timer.is_zero`, `timer.reset`, `timer.set_rate`, `widget.set_meter_params`, `widget.set_text`, `widget.set_value_text`, `widget.set_visibility`
 
 ## Freeze Tag
 File: [examples/gametypes/freeze_tag.txt](gametypes/freeze_tag.txt) · 1051 lines · 3 HUD widgets · 7 trait sets
@@ -87,12 +102,31 @@ Script option aliases: `opt_ball_count`, `opt_auto_pickup`, `opt_hot_potato`, `o
 Events: `on host migration`, `on init`
 Functions used: `game.end_round`, `get_random_object`, `object.attach_to`, `object.delete`, `object.get_carrier`, `object.is_of_type`, `object.is_out_of_bounds`, `object.kill`, `object.place_at_me`, `object.set_shape`, `object.set_waypoint_icon`, `object.set_waypoint_priority`, `object.set_waypoint_visibility`, `object.set_weapon_pickup_priority`, `object.shape_contains`, `player.apply_traits`, `player.is_elite`, `player.killer_type_is`, `player.set_loadout_palette`, `player.set_objective_text`, `player.try_get_death_damage_mod`, `player.try_get_killer`, `rand`, `send_incident`, `team.has_any_players`, `timer.is_zero`, `timer.reset`, `timer.set_rate`
 
+## Pictionary
+File: [examples/gametypes/pictionary.txt](gametypes/pictionary.txt) · 882 lines · 4 HUD widgets · 1 trait sets · by Sofasleeper5
+
+Events: `on local`
+Functions used: `game.play_sound_for`, `game.show_message_to`, `get_random_object`, `object.attach_to`, `object.copy_rotation_from`, `object.detach`, `object.get_distance_to`, `object.kill`, `object.set_shape_visibility`, `object.set_waypoint_range`, `object.set_waypoint_text`, `object.set_waypoint_visibility`, `object.shape_contains`, `player.apply_traits`, `player.killer_type_is`, `player.set_objective_text`, `rand`, `send_incident`, `timer.is_zero`, `timer.reset`, `timer.set_rate`, `widget.set_text`, `widget.set_value_text`, `widget.set_visibility`
+
 ## Power Slayer
 File: [examples/gametypes/power_slayer.txt](gametypes/power_slayer.txt) · 318 lines · 1 HUD widgets · 4 trait sets
 
 Script option aliases: `opt_hidden_gametype`, `opt_kill_points`, `opt_death_points`, `opt_suicide_points`, `opt_betrayal_points`, `opt_headshot_bonus`, `opt_pummel_bonus`, `opt_assassin_bonus`, `opt_splatter_bonus`, `opt_sticky_bonus`, `opt_spree_bonus`, `opt_powerup_time`
 Events: `on init`
 Functions used: `game.end_round`, `game.show_message_to`, `object.delete`, `object.get_distance_to`, `object.place_at_me`, `object.set_invincibility`, `object.set_pickup_permissions`, `object.set_spawn_location_fireteams`, `object.set_spawn_location_permissions`, `player.apply_traits`, `player.get_spree_count`, `player.is_elite`, `player.killer_type_is`, `player.set_co_op_spawning`, `player.set_loadout_palette`, `player.set_objective_text`, `player.set_primary_respawn_object`, `player.try_get_death_damage_mod`, `player.try_get_death_damage_type`, `player.try_get_killer`, `rand`, `send_incident`, `team.set_co_op_spawning`, `team.set_primary_respawn_object`, `timer.is_zero`, `timer.set_rate`, `widget.set_text`, `widget.set_visibility`
+
+## Prop Hunt Revamped
+File: [examples/gametypes/prop_hunt_revamped.txt](gametypes/prop_hunt_revamped.txt) · 239 lines · 2 HUD widgets · 1 trait sets · by Sofasleeper5
+
+Script option aliases: `prop_min_point_distance`, `kill_points`, `killed_points`
+Events: `on local`
+Functions used: `game.end_round`, `game.show_message_to`, `object.add_weapon`, `object.attach_to`, `object.copy_rotation_from`, `object.delete`, `object.detach`, `object.get_distance_to`, `object.is_in_use`, `object.is_of_type`, `object.kill`, `object.place_at_me`, `object.set_scale`, `player.add_weapon`, `player.apply_traits`, `player.get_armor_ability`, `player.get_weapon`, `player.killer_type_is`, `player.set_objective_text`, `player.try_get_killer`, `send_incident`, `timer.is_zero`, `timer.reset`, `timer.set_rate`, `widget.set_text`, `widget.set_value_text`, `widget.set_visibility`
+
+## Quarantine
+File: [examples/gametypes/quarantine.txt](gametypes/quarantine.txt) · 2430 lines · 4 HUD widgets · 4 trait sets · by Gamergotten
+
+Events: `on local`, `on object death`
+Functions used: `game.end_round`, `game.play_sound_for`, `game.show_message_to`, `object.add_weapon`, `object.apply_shape_color_from_player_member`, `object.attach_to`, `object.copy_rotation_from`, `object.delete`, `object.detach`, `object.face_toward`, `object.get_carrier`, `object.get_distance_to`, `object.get_speed`, `object.has_forge_label`, `object.is_of_type`, `object.kill`, `object.place_at_me`, `object.place_between_me_and`, `object.push_upward`, `object.remove_weapon`, `object.set_invincibility`, `object.set_pickup_permissions`, `object.set_scale`, `object.set_shape`, `object.set_shape_visibility`, `object.set_spawn_location_permissions`, `object.set_waypoint_icon`, `object.set_waypoint_priority`, `object.set_waypoint_range`, `object.set_waypoint_text`, `object.set_waypoint_visibility`, `object.shape_contains`, `player.add_weapon`, `player.apply_traits`, `player.get_weapon`, `player.killer_type_is`, `player.set_biped`, `player.set_co_op_spawning`, `player.set_objective_text`, `player.set_primary_respawn_object`, `player.try_get_killer`, `rand`, `send_incident`, `team.set_co_op_spawning`, `team.set_primary_respawn_object`, `timer.is_zero`, `timer.reset`, `timer.set_rate`, `widget.set_meter_params`, `widget.set_text`, `widget.set_value_text`, `widget.set_visibility`
 
 ## Race
 File: [examples/gametypes/race.txt](gametypes/race.txt) · 703 lines · 3 HUD widgets · 0 trait sets
@@ -114,6 +148,11 @@ File: [examples/gametypes/rocket_hog_race.txt](gametypes/rocket_hog_race.txt) ·
 Script option aliases: `opt_landmines`, `opt_teleport_time`, `opt_hill_order`, `opt_vehicle`
 Events: `on init`, `on local`
 Functions used: `game.end_round`, `game.play_sound_for`, `game.show_message_to`, `get_random_object`, `object.delete`, `object.get_distance_to`, `object.get_orientation`, `object.get_speed`, `object.kill`, `object.place_at_me`, `object.set_shape`, `object.set_shape_visibility`, `object.set_waypoint_icon`, `object.set_waypoint_priority`, `object.set_waypoint_range`, `object.set_waypoint_text`, `object.set_waypoint_visibility`, `object.shape_contains`, `player.apply_traits`, `player.force_into_vehicle`, `player.get_vehicle`, `player.killer_type_is`, `player.set_co_op_spawning`, `player.set_objective_text`, `player.set_primary_respawn_object`, `player.try_get_killer`, `send_incident`, `team.has_any_players`, `team.set_co_op_spawning`, `team.set_primary_respawn_object`, `timer.is_zero`, `timer.reset`, `timer.set_rate`, `widget.set_text`, `widget.set_visibility`
+
+## Run From Joe
+File: [examples/gametypes/run_from_joe.txt](gametypes/run_from_joe.txt) · 272 lines · 1 HUD widgets · 2 trait sets · by EliteCuddlefish
+
+Functions used: `game.end_round`, `game.show_message_to`, `object.copy_rotation_from`, `object.delete`, `object.is_of_type`, `object.kill`, `object.place_at_me`, `object.set_scale`, `object.set_shape`, `object.set_waypoint_icon`, `object.set_waypoint_priority`, `object.set_waypoint_visibility`, `object.shape_contains`, `player.apply_traits`, `player.killer_type_is`, `player.set_biped`, `player.set_objective_text`, `player.try_get_killer`, `send_incident`, `timer.is_zero`, `timer.set_rate`, `widget.set_text`, `widget.set_visibility`
 
 ## Scarab
 File: [examples/gametypes/scarab.txt](gametypes/scarab.txt) · 2445 lines · 2 HUD widgets · 0 trait sets

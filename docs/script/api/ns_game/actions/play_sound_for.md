@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_game/
 api_kind: "action"
 owner: "game"
 signature: "game.play_sound_for(who, sound: sound, immediate: bool)"
-used_in_gametypes: ["headhunter", "invasion", "invasion_breakpoint", "invasion_slayer", "rocket_hog_race", "scarab"]
+used_in_gametypes: ["forge_race", "headhunter", "invasion", "invasion_breakpoint", "invasion_slayer", "pictionary", "quarantine", "rocket_hog_race", "scarab"]
 ---
 
 # game.play_sound_for
@@ -19,7 +19,7 @@ used_in_gametypes: ["headhunter", "invasion", "invasion_breakpoint", "invasion_s
 - `sound` (sound)
 - `immediate` (bool)
 
-**Used in commented gametypes:** [Headhunter](../../../../../examples/gametypes/headhunter.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Invasion Slayer](../../../../../examples/gametypes/invasion_slayer.txt), [Rocket Hog Race](../../../../../examples/gametypes/rocket_hog_race.txt), [Scarab](../../../../../examples/gametypes/scarab.txt)
+**Used in commented gametypes:** [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Headhunter](../../../../../examples/gametypes/headhunter.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Invasion Slayer](../../../../../examples/gametypes/invasion_slayer.txt), [Pictionary](../../../../../examples/gametypes/pictionary.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Rocket Hog Race](../../../../../examples/gametypes/rocket_hog_race.txt), [Scarab](../../../../../examples/gametypes/scarab.txt)
 
 Play a sound.
 

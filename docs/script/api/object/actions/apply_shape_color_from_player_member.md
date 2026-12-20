@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/a
 api_kind: "action"
 owner: "object"
 signature: "<object>.apply_shape_color_from_player_member(member)"
-used_in_gametypes: ["koth_tu"]
+used_in_gametypes: ["koth_tu", "quarantine"]
 ---
 
 # object.apply_shape_color_from_player_member
@@ -17,7 +17,7 @@ used_in_gametypes: ["koth_tu"]
 **Arguments (structured):**
 - `member`
 
-**Used in commented gametypes:** [KOTH TU](../../../../../examples/gametypes/koth_tu.txt)
+**Used in commented gametypes:** [KOTH TU](../../../../../examples/gametypes/koth_tu.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt)
 
 This function recolors an object's shape boundary baesd on the armor color of the player referred to by an `object.player` variable on the object. The function's argument specifies which `object.player` variable to use.
 

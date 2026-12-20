@@ -7,7 +7,7 @@ api_kind: "action"
 owner: "object"
 signature: "<object>.set_spawn_location_permissions(who: player-set)"
 aliases: ["set_respawn_filter"]
-used_in_gametypes: ["invasion", "invasion_breakpoint", "invasion_slayer", "power_slayer", "race", "slayer_tu"]
+used_in_gametypes: ["invasion", "invasion_breakpoint", "invasion_slayer", "power_slayer", "quarantine", "race", "slayer_tu"]
 ---
 
 # object.set_spawn_location_permissions
@@ -18,7 +18,7 @@ used_in_gametypes: ["invasion", "invasion_breakpoint", "invasion_slayer", "power
 **Arguments (structured):**
 - `who` (player-set)
 
-**Used in commented gametypes:** [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Invasion Slayer](../../../../../examples/gametypes/invasion_slayer.txt), [Power Slayer](../../../../../examples/gametypes/power_slayer.txt), [Race](../../../../../examples/gametypes/race.txt), [Slayer TU](../../../../../examples/gametypes/slayer_tu.txt)
+**Used in commented gametypes:** [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Invasion Slayer](../../../../../examples/gametypes/invasion_slayer.txt), [Power Slayer](../../../../../examples/gametypes/power_slayer.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Race](../../../../../examples/gametypes/race.txt), [Slayer TU](../../../../../examples/gametypes/slayer_tu.txt)
 
 a.k.a. object.set_respawn_filter
 

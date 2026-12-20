@@ -7,7 +7,7 @@ api_kind: "action"
 owner: "unnamed"
 signature: "rand(cap: number) -> number"
 returns: "number"
-used_in_gametypes: ["ctf_tu", "escalation_slayer", "freeze_tag", "invasion_slayer", "koth_tu", "oddball", "power_slayer", "scarab", "skeeball", "slayer_tu"]
+used_in_gametypes: ["ctf_tu", "escalation_slayer", "forge_race", "freeze_tag", "invasion_slayer", "koth_tu", "oddball", "pictionary", "power_slayer", "quarantine", "scarab", "skeeball", "slayer_tu"]
 ---
 
 # rand
@@ -18,7 +18,7 @@ used_in_gametypes: ["ctf_tu", "escalation_slayer", "freeze_tag", "invasion_slaye
 **Arguments (structured):**
 - `cap` (number)
 
-**Used in commented gametypes:** [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Escalation Slayer](../../../../../examples/gametypes/escalation_slayer.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Invasion Slayer](../../../../../examples/gametypes/invasion_slayer.txt), [KOTH TU](../../../../../examples/gametypes/koth_tu.txt), [Oddball](../../../../../examples/gametypes/oddball.txt), [Power Slayer](../../../../../examples/gametypes/power_slayer.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Skeeball](../../../../../examples/gametypes/skeeball.txt), [Slayer TU](../../../../../examples/gametypes/slayer_tu.txt)
+**Used in commented gametypes:** [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Escalation Slayer](../../../../../examples/gametypes/escalation_slayer.txt), [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Invasion Slayer](../../../../../examples/gametypes/invasion_slayer.txt), [KOTH TU](../../../../../examples/gametypes/koth_tu.txt), [Oddball](../../../../../examples/gametypes/oddball.txt), [Pictionary](../../../../../examples/gametypes/pictionary.txt), [Power Slayer](../../../../../examples/gametypes/power_slayer.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Skeeball](../../../../../examples/gametypes/skeeball.txt), [Slayer TU](../../../../../examples/gametypes/slayer_tu.txt)
 
 This function generates a random integer, which is greater than or equal to zero, and less than the `cap` value.
 

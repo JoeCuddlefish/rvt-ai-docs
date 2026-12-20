@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/player/a
 api_kind: "action"
 owner: "player"
 signature: "<player>.set_co_op_spawning(enable: bool)"
-used_in_gametypes: ["invasion", "invasion_breakpoint", "invasion_slayer", "power_slayer", "race", "rocket_hog_race", "slayer_tu"]
+used_in_gametypes: ["invasion", "invasion_breakpoint", "invasion_slayer", "power_slayer", "quarantine", "race", "rocket_hog_race", "slayer_tu"]
 ---
 
 # player.set_co_op_spawning
@@ -17,7 +17,7 @@ used_in_gametypes: ["invasion", "invasion_breakpoint", "invasion_slayer", "power
 **Arguments (structured):**
 - `enable` (bool)
 
-**Used in commented gametypes:** [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Invasion Slayer](../../../../../examples/gametypes/invasion_slayer.txt), [Power Slayer](../../../../../examples/gametypes/power_slayer.txt), [Race](../../../../../examples/gametypes/race.txt), [Rocket Hog Race](../../../../../examples/gametypes/rocket_hog_race.txt), [Slayer TU](../../../../../examples/gametypes/slayer_tu.txt)
+**Used in commented gametypes:** [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Invasion Slayer](../../../../../examples/gametypes/invasion_slayer.txt), [Power Slayer](../../../../../examples/gametypes/power_slayer.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Race](../../../../../examples/gametypes/race.txt), [Rocket Hog Race](../../../../../examples/gametypes/rocket_hog_race.txt), [Slayer TU](../../../../../examples/gametypes/slayer_tu.txt)
 
 This function controls whether players use co-op spawning, an alternate spawning system that allows players to spawn at their teammates or at any object on the map that has been appropriately configured. This is the spawning system used in Invasion and Buddy Slayer (formerly called "Bro Slayer").
 

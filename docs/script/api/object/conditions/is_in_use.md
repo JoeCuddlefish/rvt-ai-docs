@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/c
 api_kind: "condition"
 owner: "object"
 signature: "<object>.is_in_use() [condition: use in `if`]"
-used_in_gametypes: ["alpha_zombies", "ctf_tu", "freeze_tag", "headhunter", "invasion", "invasion_breakpoint", "koth_tu", "slayer_tu", "territories"]
+used_in_gametypes: ["alpha_zombies", "ctf_tu", "forge_race", "freeze_tag", "headhunter", "invasion", "invasion_breakpoint", "koth_tu", "prop_hunt_revamped", "slayer_tu", "territories"]
 ---
 
 # object.is_in_use
@@ -14,7 +14,7 @@ used_in_gametypes: ["alpha_zombies", "ctf_tu", "freeze_tag", "headhunter", "inva
 **Signature:** `<object>.is_in_use() [condition: use in `if`]`  
 **Kind:** condition on `object`
 
-**Used in commented gametypes:** [Alpha Zombies](../../../../../examples/gametypes/alpha_zombies.txt), [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Headhunter](../../../../../examples/gametypes/headhunter.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [KOTH TU](../../../../../examples/gametypes/koth_tu.txt), [Slayer TU](../../../../../examples/gametypes/slayer_tu.txt), [Territories](../../../../../examples/gametypes/territories.txt)
+**Used in commented gametypes:** [Alpha Zombies](../../../../../examples/gametypes/alpha_zombies.txt), [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Headhunter](../../../../../examples/gametypes/headhunter.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [KOTH TU](../../../../../examples/gametypes/koth_tu.txt), [Prop Hunt Revamped](../../../../../examples/gametypes/prop_hunt_revamped.txt), [Slayer TU](../../../../../examples/gametypes/slayer_tu.txt), [Territories](../../../../../examples/gametypes/territories.txt)
 
 Check whether this object is an Armor Ability currently being used by a player.
 

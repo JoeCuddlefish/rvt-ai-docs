@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/a
 api_kind: "action"
 owner: "object"
 signature: "<object>.detach()"
-used_in_gametypes: ["assault", "invasion", "invasion_breakpoint", "scarab", "speedflag", "speedpile"]
+used_in_gametypes: ["assault", "forge_race", "invasion", "invasion_breakpoint", "pictionary", "prop_hunt_revamped", "quarantine", "scarab", "speedflag", "speedpile"]
 ---
 
 # object.detach
@@ -14,7 +14,7 @@ used_in_gametypes: ["assault", "invasion", "invasion_breakpoint", "scarab", "spe
 **Signature:** `<object>.detach()`  
 **Kind:** action on `object`
 
-**Used in commented gametypes:** [Assault](../../../../../examples/gametypes/assault.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Speedflag](../../../../../examples/gametypes/speedflag.txt), [Speedpile](../../../../../examples/gametypes/speedpile.txt)
+**Used in commented gametypes:** [Assault](../../../../../examples/gametypes/assault.txt), [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Pictionary](../../../../../examples/gametypes/pictionary.txt), [Prop Hunt Revamped](../../../../../examples/gametypes/prop_hunt_revamped.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Speedflag](../../../../../examples/gametypes/speedflag.txt), [Speedpile](../../../../../examples/gametypes/speedpile.txt)
 
 This function detaches an object from anything it has been attached to — even if that attachment wasn't set up by script.
 

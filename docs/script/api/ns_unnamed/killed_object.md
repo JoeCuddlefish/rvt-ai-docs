@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnam
 api_kind: "member"
 owner: "unnamed"
 signature: "killed_object : object (read-only)"
-used_in_gametypes: ["koth_tu", "scarab", "speedpile"]
+used_in_gametypes: ["koth_tu", "quarantine", "scarab", "speedpile"]
 ---
 
 # killed_object
@@ -14,7 +14,7 @@ used_in_gametypes: ["koth_tu", "scarab", "speedpile"]
 **Signature:** `killed_object : object (read-only)`  
 **Kind:** member on `unnamed`
 
-**Used in commented gametypes:** [KOTH TU](../../../../examples/gametypes/koth_tu.txt), [Scarab](../../../../examples/gametypes/scarab.txt), [Speedpile](../../../../examples/gametypes/speedpile.txt)
+**Used in commented gametypes:** [KOTH TU](../../../../examples/gametypes/koth_tu.txt), [Quarantine](../../../../examples/gametypes/quarantine.txt), [Scarab](../../../../examples/gametypes/scarab.txt), [Speedpile](../../../../examples/gametypes/speedpile.txt)
 
 Type: [Object](../object.md)
 

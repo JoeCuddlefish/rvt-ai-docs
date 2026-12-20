@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnam
 api_kind: "action"
 owner: "unnamed"
 signature: "set_scenario_interpolator_state(which: number, state: number)"
-used_in_gametypes: ["invasion", "invasion_breakpoint", "scarab"]
+used_in_gametypes: ["forge_race", "invasion", "invasion_breakpoint", "scarab"]
 ---
 
 # set_scenario_interpolator_state
@@ -18,7 +18,7 @@ used_in_gametypes: ["invasion", "invasion_breakpoint", "scarab"]
 - `which` (number)
 - `state` (number)
 
-**Used in commented gametypes:** [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Scarab](../../../../../examples/gametypes/scarab.txt)
+**Used in commented gametypes:** [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Scarab](../../../../../examples/gametypes/scarab.txt)
 
 Maps can define "scenario interpolators," and assets in a map can query the state values of these interpolators. Multiplayer maps have three scenario interpolators defined. The first two are used to control whether the "sound emitter" obejcts available on these maps emit sound. The function of the third is unknown.
 

@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/a
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_waypoint_text(text: format-string)"
-used_in_gametypes: ["freeze_tag", "race", "rally", "rocket_hog_race", "scarab"]
+used_in_gametypes: ["forge_race", "freeze_tag", "pictionary", "quarantine", "race", "rally", "rocket_hog_race", "scarab"]
 ---
 
 # object.set_waypoint_text
@@ -17,7 +17,7 @@ used_in_gametypes: ["freeze_tag", "race", "rally", "rocket_hog_race", "scarab"]
 **Arguments (structured):**
 - `text` (format-string)
 
-**Used in commented gametypes:** [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Race](../../../../../examples/gametypes/race.txt), [Rally](../../../../../examples/gametypes/rally.txt), [Rocket Hog Race](../../../../../examples/gametypes/rocket_hog_race.txt), [Scarab](../../../../../examples/gametypes/scarab.txt)
+**Used in commented gametypes:** [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Pictionary](../../../../../examples/gametypes/pictionary.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Race](../../../../../examples/gametypes/race.txt), [Rally](../../../../../examples/gametypes/rally.txt), [Rocket Hog Race](../../../../../examples/gametypes/rocket_hog_race.txt), [Scarab](../../../../../examples/gametypes/scarab.txt)
 
 This function modifies the text of the context object's waypoint.
 

@@ -8,7 +8,7 @@ owner: "player"
 signature: "<player>.get_armor_ability() -> object"
 returns: "object"
 aliases: ["try_get_armor_ability"]
-used_in_gametypes: ["alpha_zombies", "ctf_tu", "freeze_tag", "headhunter", "invasion", "invasion_breakpoint", "koth_tu", "slayer_tu", "territories"]
+used_in_gametypes: ["alpha_zombies", "ctf_tu", "forge_race", "freeze_tag", "headhunter", "invasion", "invasion_breakpoint", "koth_tu", "prop_hunt_revamped", "slayer_tu", "territories"]
 ---
 
 # player.get_armor_ability
@@ -16,7 +16,7 @@ used_in_gametypes: ["alpha_zombies", "ctf_tu", "freeze_tag", "headhunter", "inva
 **Signature:** `<player>.get_armor_ability() -> object`  
 **Kind:** action on `player`
 
-**Used in commented gametypes:** [Alpha Zombies](../../../../../examples/gametypes/alpha_zombies.txt), [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Headhunter](../../../../../examples/gametypes/headhunter.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [KOTH TU](../../../../../examples/gametypes/koth_tu.txt), [Slayer TU](../../../../../examples/gametypes/slayer_tu.txt), [Territories](../../../../../examples/gametypes/territories.txt)
+**Used in commented gametypes:** [Alpha Zombies](../../../../../examples/gametypes/alpha_zombies.txt), [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Headhunter](../../../../../examples/gametypes/headhunter.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [KOTH TU](../../../../../examples/gametypes/koth_tu.txt), [Prop Hunt Revamped](../../../../../examples/gametypes/prop_hunt_revamped.txt), [Slayer TU](../../../../../examples/gametypes/slayer_tu.txt), [Territories](../../../../../examples/gametypes/territories.txt)
 
 a.k.a. player.try_get_armor_ability
 

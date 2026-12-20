@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/ns_unnam
 api_kind: "member"
 owner: "unnamed"
 signature: "hud_target_object : object (read-only)"
-used_in_gametypes: ["scarab"]
+used_in_gametypes: ["forge_race", "quarantine", "scarab"]
 ---
 
 # hud_target_object
@@ -14,7 +14,7 @@ used_in_gametypes: ["scarab"]
 **Signature:** `hud_target_object : object (read-only)`  
 **Kind:** member on `unnamed`
 
-**Used in commented gametypes:** [Scarab](../../../../examples/gametypes/scarab.txt)
+**Used in commented gametypes:** [Forge Race](../../../../examples/gametypes/forge_race.txt), [Quarantine](../../../../examples/gametypes/quarantine.txt), [Scarab](../../../../examples/gametypes/scarab.txt)
 
 Type: [Object](../object.md)
 

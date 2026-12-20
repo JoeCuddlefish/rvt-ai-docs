@@ -6,7 +6,7 @@ source_url: "https://davidjcobb.github.io/ReachVariantEditor/script/api/object/a
 api_kind: "action"
 owner: "object"
 signature: "<object>.set_invincibility(state: number)"
-used_in_gametypes: ["assault", "ctf_tu", "freeze_tag", "invasion", "invasion_breakpoint", "invasion_slayer", "power_slayer", "race", "scarab", "slayer_tu", "speedflag", "stockpile"]
+used_in_gametypes: ["assault", "ctf_tu", "forge_race", "freeze_tag", "invasion", "invasion_breakpoint", "invasion_slayer", "power_slayer", "quarantine", "race", "scarab", "slayer_tu", "speedflag", "stockpile"]
 ---
 
 # object.set_invincibility
@@ -17,7 +17,7 @@ used_in_gametypes: ["assault", "ctf_tu", "freeze_tag", "invasion", "invasion_bre
 **Arguments (structured):**
 - `state` (number)
 
-**Used in commented gametypes:** [Assault](../../../../../examples/gametypes/assault.txt), [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Invasion Slayer](../../../../../examples/gametypes/invasion_slayer.txt), [Power Slayer](../../../../../examples/gametypes/power_slayer.txt), [Race](../../../../../examples/gametypes/race.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Slayer TU](../../../../../examples/gametypes/slayer_tu.txt), [Speedflag](../../../../../examples/gametypes/speedflag.txt), [Stockpile](../../../../../examples/gametypes/stockpile.txt)
+**Used in commented gametypes:** [Assault](../../../../../examples/gametypes/assault.txt), [CTF TU](../../../../../examples/gametypes/ctf_tu.txt), [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Invasion](../../../../../examples/gametypes/invasion.txt), [Invasion Breakpoint](../../../../../examples/gametypes/invasion_breakpoint.txt), [Invasion Slayer](../../../../../examples/gametypes/invasion_slayer.txt), [Power Slayer](../../../../../examples/gametypes/power_slayer.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Race](../../../../../examples/gametypes/race.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Slayer TU](../../../../../examples/gametypes/slayer_tu.txt), [Speedflag](../../../../../examples/gametypes/speedflag.txt), [Stockpile](../../../../../examples/gametypes/stockpile.txt)
 
 This function makes an object invulnerable. Invulnerable objects cannot be killed or destroyed by weapons, explosions, physics, Forge-placed level boundaries, a map's built-in level boundaries, or (in the case of bipeds) the destruction of the vehicle they are piloting, or any other form of damage.
 

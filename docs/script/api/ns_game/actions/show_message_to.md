@@ -7,7 +7,7 @@ api_kind: "action"
 owner: "game"
 signature: "game.show_message_to(who, sound: sound, text: format-string)"
 aliases: ["hud_post_message"]
-used_in_gametypes: ["escalation_slayer", "freeze_tag", "headhunter", "invasion_slayer", "power_slayer", "race", "rally", "rocket_hog_race", "scarab", "skeeball", "territories"]
+used_in_gametypes: ["escalation_slayer", "forge_race", "freeze_tag", "headhunter", "invasion_slayer", "pictionary", "power_slayer", "prop_hunt_revamped", "quarantine", "race", "rally", "rocket_hog_race", "run_from_joe", "scarab", "skeeball", "territories"]
 ---
 
 # game.show_message_to
@@ -20,7 +20,7 @@ used_in_gametypes: ["escalation_slayer", "freeze_tag", "headhunter", "invasion_s
 - `sound` (sound)
 - `text` (format-string)
 
-**Used in commented gametypes:** [Escalation Slayer](../../../../../examples/gametypes/escalation_slayer.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Headhunter](../../../../../examples/gametypes/headhunter.txt), [Invasion Slayer](../../../../../examples/gametypes/invasion_slayer.txt), [Power Slayer](../../../../../examples/gametypes/power_slayer.txt), [Race](../../../../../examples/gametypes/race.txt), [Rally](../../../../../examples/gametypes/rally.txt), [Rocket Hog Race](../../../../../examples/gametypes/rocket_hog_race.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Skeeball](../../../../../examples/gametypes/skeeball.txt), [Territories](../../../../../examples/gametypes/territories.txt)
+**Used in commented gametypes:** [Escalation Slayer](../../../../../examples/gametypes/escalation_slayer.txt), [Forge Race](../../../../../examples/gametypes/forge_race.txt), [Freeze Tag](../../../../../examples/gametypes/freeze_tag.txt), [Headhunter](../../../../../examples/gametypes/headhunter.txt), [Invasion Slayer](../../../../../examples/gametypes/invasion_slayer.txt), [Pictionary](../../../../../examples/gametypes/pictionary.txt), [Power Slayer](../../../../../examples/gametypes/power_slayer.txt), [Prop Hunt Revamped](../../../../../examples/gametypes/prop_hunt_revamped.txt), [Quarantine](../../../../../examples/gametypes/quarantine.txt), [Race](../../../../../examples/gametypes/race.txt), [Rally](../../../../../examples/gametypes/rally.txt), [Rocket Hog Race](../../../../../examples/gametypes/rocket_hog_race.txt), [Run From Joe](../../../../../examples/gametypes/run_from_joe.txt), [Scarab](../../../../../examples/gametypes/scarab.txt), [Skeeball](../../../../../examples/gametypes/skeeball.txt), [Territories](../../../../../examples/gametypes/territories.txt)
 
 a.k.a. game.hud_post_message
 
