@@ -10,3 +10,9 @@ These scripts regenerate this package from the original ReachVariantTool documen
 3. Run, in order: `python3 api.py`, `python3 build.py`, `python3 assemble.py`
 
 Requirements: Python 3, `beautifulsoup4` and `pandoc`.
+
+## Community snippets
+
+`snippets/` is written by hand and is not generated from the official docs. `build.py` deletes its whole output folder first, so never point `OUT` at this repository: build somewhere else and copy the result over.
+
+Then run `python tools/snippets.py` from this repository. It checks every snippet, rebuilds `snippets/README.md` and `llms-snippets.txt`, and puts the links back in `llms.txt`, `README.md` and `assistant-instructions.md`. It needs only Python 3.

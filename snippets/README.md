@@ -1,0 +1,15 @@
+# Community snippets
+
+Reusable Megalo code and techniques from the community, not part of the official documentation. Each page explains what it does, what it needs and its known limits.
+
+- [Coordinate getter](coord-getter.md): Read the x, y, z map position of any object. Megalo has no built-in way to do this. By EliteCuddlefish.
+- [Detect the host and find the local player](find-local-player.md): Work out, inside 'on local', whether this machine is the host and which player is sitting at it. Technique from Cantaloupe0.
+- [Forge tick engine (12-30 tps)](forge-tick-engine.md): Run code continuously in Forge, where normally only 'on init' and 'on object death' triggers run. By EliteCuddlefish.
+- [Object death, health and networking notes](modding-notes.md): Behaviour the official docs don't mention: killed_object being overwritten, explosions not syncing, health values, and hiding things per player. Technique from Cantaloupe0.
+- [Use a weapon pickup as a button](pickup-prompt.md): Give players a 'hold to interact' action at a spot on the map, by placing a weapon there and checking who picks it up. Technique from Cantaloupe0.
+- [Put players in pelican and phantom pilot seats](pilot-seats.md): How to get a player into a pilot or nose gun seat that force_into_vehicle won't fill, with the seat positions. Technique from Cantaloupe0.
+
+## Adding a snippet
+
+Add one Markdown file here using the same front matter as the existing pages, then run `python tools/snippets.py`.
+Set `permission` to `own work`, `granted by author` or `technique only`. Don't add someone else's code until they have agreed. `technique only` is for explaining their idea in your own words and code, with credit.

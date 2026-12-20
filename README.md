@@ -18,6 +18,12 @@ This is the complete [ReachVariantTool documentation](https://davidjcobb.github.
 | `examples/README.md` | Per-gametype summary: script options, events, functions used |
 | `examples/usage-index.md` | Function → gametypes that call it |
 
+<!-- snippets:start -->
+## Community snippets
+
+[`snippets/`](snippets/README.md) has 6 pages of reusable scripts and techniques from the community, each with credit and usage notes. `llms-snippets.txt` has them all in one file. They are not part of the official documentation, and the CC0 license below does not cover them: each snippet belongs to its author.
+<!-- snippets:end -->
+
 ## Sources and accuracy
 
 - **Docs:** the official [ReachVariantTool documentation](https://davidjcobb.github.io/ReachVariantEditor/) by DavidJCobb. Page text comes from the published `gh-pages` branch and is current with RVT v2.3.4 (December 2026). It was converted to Markdown with nothing summarized; images and videos were removed.

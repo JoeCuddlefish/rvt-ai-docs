@@ -322,6 +322,19 @@ How to use this package:
 - [Wave Traits](docs/editor/main_window_ff/traits-wave.md)
 - [Player Traits](docs/editor/main_window_ff/traits.md)
 
+<!-- snippets:start -->
+## Community snippets
+
+Reusable Megalo code and techniques from the community, not part of the official documentation. Each page explains what it does, what it needs and its known limits. Single file: `llms-snippets.txt`.
+
+- [Coordinate getter](snippets/coord-getter.md): Read the x, y, z map position of any object. Megalo has no built-in way to do this. By EliteCuddlefish.
+- [Detect the host and find the local player](snippets/find-local-player.md): Work out, inside 'on local', whether this machine is the host and which player is sitting at it. Technique from Cantaloupe0.
+- [Forge tick engine (12-30 tps)](snippets/forge-tick-engine.md): Run code continuously in Forge, where normally only 'on init' and 'on object death' triggers run. By EliteCuddlefish.
+- [Object death, health and networking notes](snippets/modding-notes.md): Behaviour the official docs don't mention: killed_object being overwritten, explosions not syncing, health values, and hiding things per player. Technique from Cantaloupe0.
+- [Use a weapon pickup as a button](snippets/pickup-prompt.md): Give players a 'hold to interact' action at a spot on the map, by placing a weapon there and checking who picks it up. Technique from Cantaloupe0.
+- [Put players in pelican and phantom pilot seats](snippets/pilot-seats.md): How to get a player into a pilot or nose gun seat that force_into_vehicle won't fill, with the seat positions. Technique from Cantaloupe0.
+<!-- snippets:end -->
+
 ## Example gametypes
 
 - [Alpha Zombies](examples/gametypes/alpha_zombies.txt): 414 lines

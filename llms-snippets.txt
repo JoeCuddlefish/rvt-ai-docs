@@ -1,0 +1,582 @@
+# Community RVT snippets (single file)
+
+Reusable Megalo code and techniques from the community, not part of the official documentation. Each page explains what it does, what it needs and its known limits. Each snippet starts with a `<!-- file: PATH -->` line.
+
+- [Coordinate getter](snippets/coord-getter.md): Read the x, y, z map position of any object. Megalo has no built-in way to do this. By EliteCuddlefish.
+- [Detect the host and find the local player](snippets/find-local-player.md): Work out, inside 'on local', whether this machine is the host and which player is sitting at it. Technique from Cantaloupe0.
+- [Forge tick engine (12-30 tps)](snippets/forge-tick-engine.md): Run code continuously in Forge, where normally only 'on init' and 'on object death' triggers run. By EliteCuddlefish.
+- [Object death, health and networking notes](snippets/modding-notes.md): Behaviour the official docs don't mention: killed_object being overwritten, explosions not syncing, health values, and hiding things per player. Technique from Cantaloupe0.
+- [Use a weapon pickup as a button](snippets/pickup-prompt.md): Give players a 'hold to interact' action at a spot on the map, by placing a weapon there and checking who picks it up. Technique from Cantaloupe0.
+- [Put players in pelican and phantom pilot seats](snippets/pilot-seats.md): How to get a player into a pilot or nose gun seat that force_into_vehicle won't fill, with the seat positions. Technique from Cantaloupe0.
+
+<!-- file: snippets/coord-getter.md -->
+---
+title: "Coordinate getter"
+summary: "Read the x, y, z map position of any object. Megalo has no built-in way to do this."
+author: "EliteCuddlefish"
+source: "original"
+permission: "own work"
+---
+
+# Coordinate getter
+
+Finds an object's position by trilateration: it measures the object's distance to four reference points and solves for x, y and z.
+
+**Units:** Coordinates are whole numbers in tenths of a Forge unit, so 65 means 6.5 Forge units.
+
+**How to use it**
+
+1. Keep the aliases, the helper functions and the `on init` block. The init block builds the reference points once.
+2. Set `get_coord_obj` to the object you want to measure, after checking it isn't `no_object`.
+3. Call `get_object_coords()`.
+4. Read the results from the object: `r1_squared_x_coord` is x, `r2_squared_y_coord` is y, `r3_squared_z_coord` is z.
+
+**Notes**
+
+- The last two blocks are a demo that shows every player's position in script widgets 0 to 2. Those widgets must exist in the gametype. Leave the demo out if you don't need it.
+- The demo copies each result before recalculating it, so the displayed values are one tick old.
+- `coord_request` is declared but the solver never reads it. Call `get_object_coords()` directly.
+
+## Code
+
+```megalo
+-- =========================
+-- Coordinate aliases/storage
+-- =========================
+alias origin_obj = allocate global.object
+alias scaler_mover_obj = allocate global.object
+alias to_be_moved_obj = allocate global.object
+
+-- Reuse movement temp objects for coord-getting.
+alias get_dist_obj = scaler_mover_obj
+alias get_coord_obj = to_be_moved_obj
+
+alias pitch_obj = allocate object.object
+alias yaw_obj = allocate object.object
+alias roll_obj = allocate object.object
+
+alias scale_mag = allocate global.number
+alias temp_num0 = allocate global.number
+alias temp_num1 = allocate global.number
+
+-- object numbers used by the coordinate solver
+alias coord_request = allocate object.number
+alias r1_squared_x_coord = allocate object.number
+alias r2_squared_y_coord = allocate object.number
+alias r3_squared_z_coord = allocate object.number
+
+-- Optional player vars for demonstration in widget
+alias player_coord_x = allocate player.number
+alias player_coord_y = allocate player.number
+alias player_coord_z = allocate player.number
+
+alias origin_offset = 10000
+
+-- =========================
+-- Scale/attach helper functions
+-- =========================
+-- Requires:
+--     scaler_mover_obj = object used as the scaled parent/mover
+--     to_be_moved_obj  = object being moved
+--     scale_mag        = distance * 100
+function scale_attach_detach()
+    scale_mag *= -100 -- to make forge units equivalent in terms of scale, negative because our axes are oriented negatively
+    if scale_mag < 0 then
+        scaler_mover_obj.face_toward(scaler_mover_obj, -1, 0, 0) -- rotate 180 degrees to look in positive axis
+        scale_mag *= -1
+    end
+    to_be_moved_obj.attach_to(scaler_mover_obj, 1, 0, 0, relative)
+    scaler_mover_obj.set_scale(scale_mag)
+    scaler_mover_obj.copy_rotation_from(scaler_mover_obj, false)
+    to_be_moved_obj.detach()
+    scaler_mover_obj.set_scale(100)
+    scaler_mover_obj.copy_rotation_from(scaler_mover_obj, false)
+end
+
+function move_object_along_axis()
+    scaler_mover_obj.attach_to(to_be_moved_obj, 0, 0, 0, absolute)
+    scaler_mover_obj.detach()
+    scale_attach_detach()
+end
+
+-- Requires get_coord_obj to be set.
+-- Writes coords to get_coord_obj.r1/r2/r3.
+function get_object_coords()
+    alias a_squared_plus_r0_squared = temp_num0
+    alias a_squared = temp_num1
+
+    get_dist_obj = get_coord_obj.place_between_me_and(get_coord_obj, sound_emitter_alarm_1, 0)
+
+    -- P0 = (0, 0, 0)      -> origin_obj
+    -- P1 = (-a, 0, 0)     -> origin_obj.roll_obj
+    -- P2 = (0, -a, 0)     -> origin_obj.pitch_obj
+    -- P3 = (0, 0, -a)     -> origin_obj.yaw_obj
+    -- x/y/z = (a^2 + r0^2 - r1/r2/r3^2) / 2a
+
+    a_squared_plus_r0_squared = origin_obj.get_distance_to(get_dist_obj)
+    a_squared_plus_r0_squared *= a_squared_plus_r0_squared
+    a_squared = 8192
+    a_squared <<= 13 -- a^2 = 2^26
+    a_squared_plus_r0_squared += a_squared
+
+    get_coord_obj.r1_squared_x_coord = origin_obj.roll_obj.get_distance_to(get_dist_obj)
+    get_coord_obj.r1_squared_x_coord *= get_coord_obj.r1_squared_x_coord
+
+    get_coord_obj.r2_squared_y_coord = origin_obj.pitch_obj.get_distance_to(get_dist_obj)
+    get_coord_obj.r2_squared_y_coord *= get_coord_obj.r2_squared_y_coord
+
+    get_coord_obj.r3_squared_z_coord = origin_obj.yaw_obj.get_distance_to(get_dist_obj)
+    get_coord_obj.r3_squared_z_coord *= get_coord_obj.r3_squared_z_coord
+
+    get_dist_obj.delete()
+
+    get_coord_obj.r1_squared_x_coord -= a_squared_plus_r0_squared
+    get_coord_obj.r1_squared_x_coord >>= 14 -- divide by 2a
+    get_coord_obj.r1_squared_x_coord += origin_offset
+
+    get_coord_obj.r2_squared_y_coord -= a_squared_plus_r0_squared
+    get_coord_obj.r2_squared_y_coord >>= 14 -- divide by 2a
+    get_coord_obj.r2_squared_y_coord += origin_offset
+
+    get_coord_obj.r3_squared_z_coord -= a_squared_plus_r0_squared
+    get_coord_obj.r3_squared_z_coord >>= 14 -- divide by 2a
+    get_coord_obj.r3_squared_z_coord += origin_offset
+end
+
+function set_trilateration_scale()
+    scale_mag = origin_offset
+end
+
+-- =========================
+-- Init: build coordinate reference points
+-- =========================
+on init: do
+    for each object do
+        if origin_obj == no_object then -- create coordinate-getting points
+            origin_obj = current_object.place_between_me_and(current_object, sound_emitter_alarm_1, 0) -- place this at greatest positive xyz coords
+            origin_obj.roll_obj = current_object.place_between_me_and(current_object, sound_emitter_alarm_1, 0) -- negative z-axis facer as well
+            origin_obj.pitch_obj = current_object.place_between_me_and(current_object, sound_emitter_alarm_1, 0) -- negative y-axis facer as well
+            origin_obj.yaw_obj = current_object.place_at_me(sound_emitter_alarm_1, none, none, 0, 0, 0, none) -- negative x-axis facer as well
+            
+            origin_obj.pitch_obj.attach_to(origin_obj.yaw_obj, 0, 0, 0, absolute) -- attach to yaw object to properly orient (roll right now)
+            origin_obj.yaw_obj.face_toward(origin_obj.yaw_obj, 0, 1, 0) -- rotate pitch_obj 90 degrees, so its perpindicular to roll and yaw
+            origin_obj.pitch_obj.detach() -- pitch_obj now rotated 90 degrees from origin_obj.roll_obj, meaning our rotational axes objs are all set up!
+            origin_obj.yaw_obj.face_toward(origin_obj.yaw_obj, 0, 1, 0) -- rotate 90 more degrees, face in negative x direction
+            origin_obj.roll_obj.face_toward(origin_obj.roll_obj, 0, 1, 0) -- rotate 90 degrees, face in negative y direction
+            origin_obj.pitch_obj.face_toward(origin_obj.pitch_obj, -1, 0, 0) -- rotate 180 degrees, face in negative z direction
+
+            -- Move origin far away by origin_offset on +x/+y/+z.
+            scaler_mover_obj = current_object.place_between_me_and(current_object, sound_emitter_alarm_1, 0)
+            to_be_moved_obj = origin_obj
+
+            -- Move origin +x.
+            set_trilateration_scale()
+            scaler_mover_obj.copy_rotation_from(origin_obj.yaw_obj, true)
+            move_object_along_axis()
+
+            -- Move origin +y.
+            set_trilateration_scale()
+            scaler_mover_obj.copy_rotation_from(origin_obj.roll_obj, true)
+            move_object_along_axis()
+
+            -- Move origin +z.
+            set_trilateration_scale()
+            scaler_mover_obj.copy_rotation_from(origin_obj.pitch_obj, true)
+            move_object_along_axis()
+
+            -- Create three reference points a=8192 units away in -x/-y/-z from origin_obj.
+            scaler_mover_obj = origin_obj
+
+            -- P1 = (-a, 0, 0), stored as origin_obj.roll_obj.
+            scale_mag = -8192 -- a = 2^13
+            origin_obj.copy_rotation_from(origin_obj.yaw_obj, true)
+            to_be_moved_obj = origin_obj.roll_obj
+            scale_attach_detach()
+
+            -- P2 = (0, -a, 0), stored as origin_obj.pitch_obj.
+            scale_mag = -8192 -- a = 2^13
+            origin_obj.copy_rotation_from(origin_obj.roll_obj, true)
+            to_be_moved_obj = origin_obj.pitch_obj
+            scale_attach_detach()
+
+            -- P3 = (0, 0, -a), stored as origin_obj.yaw_obj.
+            scale_mag = -8192 -- a = 2^13
+            origin_obj.copy_rotation_from(origin_obj.pitch_obj, true)
+            to_be_moved_obj = origin_obj.yaw_obj
+            scale_attach_detach()
+        end
+    end
+end
+
+-- =========================
+-- Request coords for a given object
+-- =========================
+-- Set get_coord_obj to the object you want measured, call get_object_coords(), then read:
+--     some_object.r1_squared_x_coord  -- x coord
+--     some_object.r2_squared_y_coord  -- y coord
+--     some_object.r3_squared_z_coord  -- z coord
+
+-- =========================
+-- Runtime coordinate solver
+-- =========================
+for each player do
+    get_coord_obj = current_player.biped
+    current_player.player_coord_x = get_coord_obj.r1_squared_x_coord
+    current_player.player_coord_y = get_coord_obj.r2_squared_y_coord
+    current_player.player_coord_z = get_coord_obj.r3_squared_z_coord
+    if get_coord_obj != no_object then
+        get_object_coords()
+    end
+end
+
+for each player do
+    script_widget[0].set_visibility(current_player, true)
+    script_widget[1].set_visibility(current_player, true)
+    script_widget[2].set_visibility(current_player, true)
+    script_widget[0].set_text("x = %n", hud_player.player_coord_x)
+    script_widget[1].set_text("y = %n", hud_player.player_coord_y)
+    script_widget[2].set_text("z = %n", hud_player.player_coord_z)
+end
+```
+
+<!-- file: snippets/find-local-player.md -->
+---
+title: "Detect the host and find the local player"
+summary: "Work out, inside 'on local', whether this machine is the host and which player is sitting at it."
+author: "Cantaloupe0"
+source: "Discord, flyable pelican and phantom mod v15 and v20"
+permission: "technique only"
+---
+
+# Detect the host and find the local player
+
+`on local` code runs separately on every machine, but nothing in the API says which machine that is. `local_player` doesn't help, because it only works in widgets and waypoints. Knowing the answer lets you change what one player sees, such as hiding a turret only from its gunner.
+
+**Detecting the host**
+
+Normal triggers run only on the host. Set a variable with `local` network priority in a normal trigger and it changes on the host alone, so every client still sees the starting value.
+
+**Finding the player on a client**
+
+On a client, `get_crosshair_target` appears to give a result only for the player at that machine. To make sure there is something to aim at, put a probe biped in front of every player, then check who is aiming at one on the next tick.
+
+**Notes**
+
+- The code below was written for this page and hasn't been tested in game. Cantaloupe0's mod uses the same method.
+- The official page for [`get_crosshair_target`](../docs/script/api/player/actions/get_crosshair_target.md) says it only appears to work on host. This mod relies on it working on clients.
+- Keep the normal trigger above the `on local` block, so the host is marked before its local code runs.
+- Probing only happens while `probe_time` runs, for about a second after a player first spawns. If the player isn't found in that time, `me` stays `no_player`, so always check for that.
+- `me` is never set on the host, because the search is for clients only.
+
+## Code
+
+```megalo
+alias on_host = allocate global.number
+declare on_host with network priority local = 0
+alias me = allocate global.player -- the player at this machine, clients only
+declare me with network priority local
+alias probe = allocate player.object
+declare player.probe with network priority local
+alias probe_time = allocate player.timer
+declare player.probe_time = 1
+
+-- normal triggers only run on the host
+do
+   on_host = 1
+end
+
+for each player do
+   if current_player.biped != no_object then
+      current_player.probe_time.set_rate(-100%)
+   end
+end
+
+on local: do
+   if on_host == 0 and me == no_player then
+      -- check the probes placed last tick
+      for each player do
+         alias aimed_at = allocate temporary object
+         aimed_at = current_player.get_crosshair_target()
+         if aimed_at != no_object then
+            me = current_player
+         end
+      end
+      -- remove them, and place new ones if we still don't know
+      for each player do
+         current_player.probe.delete()
+         if me == no_player and current_player.biped != no_object and not current_player.probe_time.is_zero() then
+            current_player.probe = current_player.biped.place_at_me(spartan, none, suppress_effect, 0, 0, 0, none)
+            current_player.probe.remove_weapon(primary, true)
+            current_player.probe.set_invincibility(1)
+            current_player.probe.attach_to(current_player.biped, 3, 0, 0, relative)
+            current_player.probe.detach()
+         end
+      end
+   end
+end
+```
+
+<!-- file: snippets/forge-tick-engine.md -->
+---
+title: "Forge tick engine (12-30 tps)"
+summary: "Run code continuously in Forge, where normally only 'on init' and 'on object death' triggers run."
+author: "EliteCuddlefish"
+source: "original"
+permission: "own work"
+---
+
+# Forge tick engine (12-30 tps)
+
+In Forge, script code only runs in `on init` and `on object death`. This makes a loop by spawning a biped that dies immediately. Each death runs the `on object death` trigger, which does your work and spawns the next biped.
+
+**How to use it**
+
+1. Create a Forge label called `TickMachine`.
+2. Keep the necessary variables, `tick_machine()`, the `on init` block and the first half of the `on object death` block.
+3. Put your own code after the comment `THE REST OF THIS IS OPTIONAL`, in place of the demo.
+
+**Speed**
+
+- About 30 ticks per second using an elite.
+- 12 ticks per second on Condemned, which has no landmine.
+- For the same speed on every map, spawn a monitor instead of an elite. That gives 12 everywhere.
+
+**Notes**
+
+- Your code also runs when any other object dies, not only on ticks. Move it inside the `TickMachine` check if that matters.
+- `tempGlobalObj3` holds `temp_anchor`. Don't reuse it before the `TickMachine` check has finished.
+- The cleanup deletes every object within the tick anchor's shape, so don't build at the anchor locations listed in the code.
+- The demo uses `script_traits[0]`, which must exist in the gametype.
+
+## Code
+
+```megalo
+-- This is a tick engine that auto starts Forge scripts at 30tps on all maps except Condemned (no land_mine), where it will run at 12tps.
+-- If you want consistency on all maps, you can do 12 tps on all maps by switching the killed object from an elite to a monitor.
+
+-- Basically, the tick engine can be placed on all maps at 2 locations: (-55, 0, 55) and (-150, 0, 150)
+-- So, we try to kill objects at both of these locations, defaulting to (-150, 0, 150) if both are viable
+
+-- NECESSARY VARIABLES
+alias tick_machine_anchor = allocate global.object
+alias tempGlobalObj1 = allocate global.object
+alias tempGlobalObj2 = allocate global.object
+alias tempGlobalObj3 = allocate global.object -- technically temp, but don't use again until after the main loop in the death trigger
+
+alias pitch_obj = tempGlobalObj1
+alias temp_anchor = tempGlobalObj3
+
+alias temp_num1 = allocate global.number
+alias recursive = temp_num1
+
+-- OPTIONAL VARIABLES
+alias tps = allocate global.number
+
+alias tpsTimer = allocate global.timer
+declare tpsTimer = 1
+
+alias tempObjectNum1 = allocate object.number
+alias maxTps = object.tempObjectNum1
+
+function tick_machine() -- simple tick machine that spawns elite and then landmine and killball (both, since Condemned doesn't have landmine) to kill the elite
+    tempGlobalObj1 = tick_machine_anchor.place_at_me(elite, "TickMachine", suppress_effect, 0, 0, 0, none) -- 30 tps if you use elite
+    -- tempGlobalObj1 = tick_machine_anchor.place_at_me(monitor, "TickMachine", suppress_effect, 0, 0, 0, none) -- 12 tps if you use monitor
+    tempGlobalObj2 = tempGlobalObj1.place_between_me_and(tempGlobalObj1, landmine, 0)
+    tempGlobalObj2 = tempGlobalObj1.place_between_me_and(tempGlobalObj1, kill_ball, 0)
+    tempGlobalObj2.attach_to(tempGlobalObj1, 0, 0, 0, relative)
+    tempGlobalObj2.detach()
+end
+
+on init: do
+    for each object do 
+        if tick_machine_anchor == no_object then -- create our 2 anchor objects at (-55, 0, 55) and (-150, 0, 150)
+            -- create out anchor objs
+            tick_machine_anchor = current_object.place_between_me_and(current_object, sound_emitter_alarm_1, 0) -- anchor 1
+            temp_anchor = current_object.place_at_me(sound_emitter_alarm_1, none, none, 0, 0, 0, none) -- anchor 2
+            pitch_obj = tick_machine_anchor.place_at_me(sound_emitter_alarm_1, none, none, 0, 0, 0, none) -- obj used to position anchors via set_scale()
+            
+            -- Attach anchor_objs at calculated distances and scale to move to desired coordinates
+            temp_anchor.attach_to(pitch_obj, -75, 0, 75, relative) -- will be at (-150, 0, 150) after scaling
+            tick_machine_anchor.attach_to(pitch_obj, -27, 0, 27, relative) -- will be at (-54, 0, 54) after scaling
+            pitch_obj.set_scale(2000) -- anchors now at desired location
+            pitch_obj.copy_rotation_from(pitch_obj, false) -- update obj to ensure it scales
+            
+            -- These two objects are placed at temp_anchor (-150, 0, 150), which is our prefered location farther from player.
+            -- If the monitor dies, it is a valid location for the tick machine, and it will become our new tick_machine_anchor.
+            -- This doesn't work on Condemned (no landmine), so on that map the tick machine defaults to (-55, 0, 55) location.
+            tempGlobalObj1 = temp_anchor.place_at_me(monitor, "TickMachine", suppress_effect, 0, 0, 0, none)
+            tempGlobalObj2 = tempGlobalObj1.place_between_me_and(tempGlobalObj1, landmine, 0)
+
+            tick_machine() -- This will start off the tick machine at tick_machine_anchor (-55, 0, 55), using an elite, not a monitor.
+        end
+    end
+end
+
+on object death: do
+    if killed_object.has_forge_label("TickMachine") then -- checking if this is object we intentionally killed
+        tick_machine_anchor.set_shape(sphere, 100) -- so we can cleanup leftover objs
+        for each object do
+            if tick_machine_anchor.shape_contains(current_object) and current_object != tick_machine_anchor then
+                current_object.delete() -- cleanup leftover objs
+            end
+        end
+        if killed_object.is_of_type(monitor) then -- if (-150, 0, 150) is valid location, make it our new anchor
+            tick_machine_anchor = temp_anchor
+        end
+        tick_machine()
+    end -- Because temp_anchor is assigned to tempGlobalObj3, it now falls out of scope, so you can use it again only now
+
+    -- THE REST OF THIS IS OPTIONAL
+
+     -- Showoff new Forge script capabilities
+    for each player do
+        current_player.apply_traits(script_traits[0]) -- Traits can now be applied in Forge!
+        current_player.biped.set_invincibility(1) -- Invincibility is flawless in Forge now!
+    end
+
+    -- Make tps counter
+    tpsTimer.set_rate(-100%)
+    tps += 1
+    tick_machine_anchor.set_waypoint_visibility(everyone)
+    if tpsTimer.is_zero() then
+        tpsTimer.reset()
+        tick_machine_anchor.maxTps = tps
+        tick_machine_anchor.set_waypoint_text("TPS: %n", tick_machine_anchor.maxTps)
+        game.show_message_to(all_players, none,"TPS: %n", tick_machine_anchor.maxTps)
+        tps = 0
+    end
+end
+
+-- In case you're wondering, no I never clean up and delete pitch_obj nor, the unused tick anchor.
+-- I did this to save space. Leaving 2 sound_emitter_alarm_1's is perfectly fine lmao.
+```
+
+<!-- file: snippets/modding-notes.md -->
+---
+title: "Object death, health and networking notes"
+summary: "Behaviour the official docs don't mention: killed_object being overwritten, explosions not syncing, health values, and hiding things per player."
+author: "Cantaloupe0"
+source: "Discord, flyable pelican and phantom mod v15 and v20"
+permission: "technique only"
+---
+
+# Object death, health and networking notes
+
+Behaviour that Cantaloupe0's mod works around, taken from its code and comments. These haven't been tested separately.
+
+**Object death**
+
+- Calling `kill` inside `on object death` overwrites `killed_object`. Do everything that needs `killed_object` first, and kill other objects last.
+
+**Explosions**
+
+- A bomb that is spawned and killed in the same tick doesn't explode for clients. Start a timer on the bomb when you spawn it, and kill it from a normal trigger once the timer has moved.
+
+**Health values**
+
+- The mod treats a `health` of 0 as dead.
+- It treats 1 as "this object has no health", and uses that to tell map markers from vehicles that share a label.
+- Phantoms show broken damage states at low health. The mod sets `max_health` to 6000 and `health` to 100, then kills the phantom at 63 or below. Its author says the phantom takes the same damage to destroy as before.
+- Pelicans are killed when their health reaches 1. Their nose gun is made invincible to avoid the same kind of broken state.
+
+**Hiding things for each player**
+
+- The mod calls `set_hidden` and `set_scale` from `on local`, so each machine decides what it shows. The official page for [`set_hidden`](../docs/script/api/object/actions/set_hidden.md) says it only works on host as of July 2023, so test this before relying on it.
+- To hide the nose gun only from its gunner, the mod sets the turret's scale to 1 on that player's machine and 100 everywhere else. See [Detect the host and find the local player](find-local-player.md).
+
+**Labels**
+
+- `for each object with label 1 do` refers to a label by its position in the gametype's label list. The number changes between gametypes, so check it when copying code.
+
+<!-- file: snippets/pickup-prompt.md -->
+---
+title: "Use a weapon pickup as a button"
+summary: "Give players a 'hold to interact' action at a spot on the map, by placing a weapon there and checking who picks it up."
+author: "Cantaloupe0"
+source: "Discord, flyable pelican and phantom mod v15 and v20"
+permission: "technique only"
+---
+
+# Use a weapon pickup as a button
+
+Megalo has no "press to use" action for arbitrary objects. A weapon already has a hold-to-pick-up prompt, so it can stand in for one. The flyable pelican mod puts a bomb at each pilot seat and treats picking it up as asking to get in.
+
+**How it works**
+
+1. Attach a bomb to the thing players should interact with.
+2. Each tick, call `get_carrier()` on the bomb.
+3. If it returns a player, that player pressed the button. Delete the bomb and run your action.
+4. A new bomb is placed on the next tick, ready for the next player.
+
+**Notes**
+
+- The code below was written for this page and hasn't been tested in game.
+- `set_weapon_pickup_priority(high)` makes the game prefer this weapon when others are nearby.
+- The bomb is visible. The mod hides it by calling `set_hidden(true)` on it every tick from `on local`.
+- To turn the button off, delete the bomb and stop placing new ones.
+
+## Code
+
+```megalo
+alias button = allocate object.object
+
+for each object with label "button" do
+   if current_object.button == no_object then
+      current_object.button = current_object.place_at_me(bomb, none, never_garbage_collect | suppress_effect, 0, 0, 0, none)
+      current_object.button.set_weapon_pickup_priority(high)
+      current_object.button.set_invincibility(1)
+      current_object.button.attach_to(current_object, 0, 0, 5, relative)
+   end
+   alias presser = allocate temporary player
+   presser = current_object.button.get_carrier()
+   if presser != no_player then
+      current_object.button.delete()
+      game.show_message_to(presser, none, "Button pressed!")
+   end
+end
+```
+
+<!-- file: snippets/pilot-seats.md -->
+---
+title: "Put players in pelican and phantom pilot seats"
+summary: "How to get a player into a pilot or nose gun seat that force_into_vehicle won't fill, with the seat positions."
+author: "Cantaloupe0"
+source: "Discord, flyable pelican and phantom mod v15 and v20"
+permission: "technique only"
+---
+
+# Put players in pelican and phantom pilot seats
+
+`force_into_vehicle` uses any free seat and can't be told to use the pilot's. This method picks the seat by position instead: hold the player at the seat, then make the vehicle recheck who is in it.
+
+This page describes the steps only. For a complete working script, see Cantaloupe0's mod on their MCC file share or in the Halo modding Discord.
+
+**Steps, all in one tick**
+
+1. Save the player's current biped.
+2. Spawn a mongoose at the target vehicle, using `absolute_orientation`. This makes the player's camera end up facing the vehicle's front. Attach the mongoose to the player's biped.
+3. Force the player into the mongoose, then detach the mongoose.
+4. Attach the player's biped to the target vehicle at the seat's position (see the table), with a `relative` offset.
+5. Spawn a temporary spartan at the target vehicle and attach the mongoose to it.
+6. Give the player control of the spartan with `set_biped`, and force them into the mongoose again.
+7. Attach the spartan to the target vehicle at 0, 0, 0, detach it, then delete it. This is what updates the seats.
+8. Give the player their saved biped back with `set_biped`.
+
+**Seat positions**
+
+| Seat | Attach to | Offset (x, y, z) |
+|---|---|---|
+| Phantom pilot | the phantom | 29, 0, 14 |
+| Pelican pilot | the pelican | 44, 0, 5 |
+| Nose or chin gunner | the turret object | 0, 0, 0 |
+
+**Finding the nose or chin turret**
+
+The turret is a separate object attached to the vehicle. Loop over every object and look for one whose `get_distance_to` the vehicle is 0, whose health is above 1, and which isn't the vehicle itself, a plasma cannon, a spartan or an elite. Do this once and store it.
+
+**Notes**
+
+- Each tick, clear your stored pilot if their `get_vehicle()` returns `no_object`.
+- If the turret has been destroyed, don't offer the gunner seat.
+- Players can still climb into the pelican's nose gun by hand. The mod stops this by applying traits that block vehicle use to anyone near the seat.
+- See [Use a weapon pickup as a button](pickup-prompt.md) for how players ask to get in.
