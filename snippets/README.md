@@ -2,7 +2,9 @@
 
 Reusable Megalo code and techniques from the community, not part of the official documentation. Each page explains what it does, what it needs and its known limits.
 
+- [Coordinate getter and setter combined](coord-get-set-combined.md): Read an object's coordinates and place another object relative to them, sharing one set of reference points. By EliteCuddlefish.
 - [Coordinate getter](coord-getter.md): Read the x, y, z map position of any object. Megalo has no built-in way to do this. By EliteCuddlefish.
+- [Coordinate setter](coord-setter.md): Move any object to exact x, y, z map coordinates held in variables. By EliteCuddlefish.
 - [Day and night cycle](day-night-cycle.md): Show a clock on screen and make the map darken at night, using a timer, a huge shadow and screen effect objects. Technique from sierra s238.
 - [Local player execution (find the client)](find-local-player.md): Run code differently on each player's machine, by finding out inside 'on local' which player owns that machine. By EliteCuddlefish and Sopitive.
 - [Forge tick engine (12-30 tps)](forge-tick-engine.md): Run code continuously in Forge, where normally only 'on init' and 'on object death' triggers run. By EliteCuddlefish.

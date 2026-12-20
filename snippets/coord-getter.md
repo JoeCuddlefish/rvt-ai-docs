@@ -2,13 +2,13 @@
 title: "Coordinate getter"
 summary: "Read the x, y, z map position of any object. Megalo has no built-in way to do this."
 author: "EliteCuddlefish"
-source: "original"
+source: "Discord, Coordinate Getter thread, 2026-06-23"
 permission: "own work"
 ---
 
 # Coordinate getter
 
-Finds an object's position by trilateration: it measures the object's distance to four reference points and solves for x, y and z.
+Finds an object's position by trilateration: it measures the object's distance to four reference points and solves for x, y and z. Results are accurate to within 0.1 Forge units.
 
 **Units:** Coordinates are whole numbers in tenths of a Forge unit, so 65 means 6.5 Forge units.
 
@@ -19,10 +19,41 @@ Finds an object's position by trilateration: it measures the object's distance t
 3. Call `get_object_coords()`.
 4. Read the results from the object: `r1_squared_x_coord` is x, `r2_squared_y_coord` is y, `r3_squared_z_coord` is z.
 
+**The math**
+
+The init block places an origin and three reference points, each `a` = 8192 away from it along one negative axis:
+
+| Point | Position from the origin | Distance to the object |
+|---|---|---|
+| Origin | 0, 0, 0 | r0 |
+| X reference | -a, 0, 0 | r1 |
+| Y reference | 0, -a, 0 | r2 |
+| Z reference | 0, 0, -a | r3 |
+
+Each distance puts the object somewhere on a sphere around that point. Subtracting the origin's sphere equation from the others cancels the squared terms and leaves:
+
+```
+x = (r1^2 - r0^2 - a^2) / 2a
+y = (r2^2 - r0^2 - a^2) / 2a
+z = (r3^2 - r0^2 - a^2) / 2a
+```
+
+- `a` is a power of two, so dividing by 2a is a fast bit shift (`>>= 14`).
+- The origin used for measuring sits 10000 units from the map's real origin on every axis. The script adds that back at the end, which is the `origin_offset` step.
+
+**Accuracy and cost**
+
+This version balances accuracy against script cost. More precision is possible with repeated offset attaches, but that is much more expensive to run.
+
+**Example use**
+
+EliteCuddlefish's [Crash-Up Derby](https://www.youtube.com/watch?v=8b8GvfLCBAo) averages the coordinates of everyone on a platform, then uses a PID controller to tilt it, which looks like real physics.
+
 **Notes**
 
 - The last two blocks are a demo that shows every player's position in script widgets 0 to 2. Those widgets must exist in the gametype. Leave the demo out if you don't need it.
 - The demo copies each result before recalculating it, so the displayed values are one tick old.
+- To also move objects to coordinates, use [Coordinate getter and setter combined](coord-get-set-combined.md). Pasting the separate getter and setter together declares the same names twice.
 - `coord_request` is declared but the solver never reads it. Call `get_object_coords()` directly.
 
 ## Code
@@ -99,7 +130,7 @@ function get_object_coords()
     -- P1 = (-a, 0, 0)     -> origin_obj.roll_obj
     -- P2 = (0, -a, 0)     -> origin_obj.pitch_obj
     -- P3 = (0, 0, -a)     -> origin_obj.yaw_obj
-    -- x/y/z = (a^2 + r0^2 - r1/r2/r3^2) / 2a
+    -- x/y/z = (r1/r2/r3^2 - r0^2 - a^2) / 2a
 
     a_squared_plus_r0_squared = origin_obj.get_distance_to(get_dist_obj)
     a_squared_plus_r0_squared *= a_squared_plus_r0_squared
