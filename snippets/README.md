@@ -7,6 +7,7 @@ Reusable Megalo code and techniques from the community, not part of the official
 - [Coordinate getter](coord-getter.md): Read the x, y, z map position of any object. Megalo has no built-in way to do this. By EliteCuddlefish.
 - [Coordinate setter](coord-setter.md): Move any object to exact x, y, z map coordinates held in variables. By EliteCuddlefish.
 - [Day and night cycle](day-night-cycle.md): Show a clock on screen and make the map darken at night, using a timer, a huge shadow and screen effect objects. Technique from sierra s238.
+- [Digital number display](digital-numbers.md): Build a seven-segment digit out of Forge blocks that shows each team's score on the map. By EliteCuddlefish.
 - [Local player execution (find the client)](find-local-player.md): Run code differently on each player's machine, by finding out inside 'on local' which player owns that machine. By EliteCuddlefish and Sopitive.
 - [Running scripts in Forge: limits and tick engines](forge-scripting.md): Which events, widgets and variables work in Forge, why tick engines exist, and how they came to work on every map. Technique from EliteCuddlefish and Weesee.
 - [Forge tick engine (60 tps)](forge-tick-engine-60.md): Run code 60 times per second in Forge on every map, by ramming two elites into each other at high speed. By EliteCuddlefish, with velocity script by Sopitive.
