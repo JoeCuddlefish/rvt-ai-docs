@@ -11,10 +11,12 @@ Reusable Megalo code and techniques from the community, not part of the official
 - [Forge tick engine (60 tps)](snippets/forge-tick-engine-60.md): Run code 60 times per second in Forge on every map, by ramming two elites into each other at high speed. By EliteCuddlefish, with velocity script by Sopitive.
 - [Forge tick engine (12-30 tps)](snippets/forge-tick-engine.md): Run code continuously in Forge, where normally only 'on init' and 'on object death' triggers run. By EliteCuddlefish.
 - [Object death, health and networking notes](snippets/modding-notes.md): Behaviour the official docs don't mention: killed_object being overwritten, explosions not syncing, health values, and hiding things per player. Technique from Cantaloupe0.
+- [Optimized switch function](snippets/optimized-switch.md): Replace long lists of 'if spawn_sequence == n' checks with one reusable function, to save conditions and triggers. By EliteCuddlefish, based on a script by Sopitive.
 - [Store several on/off flags in one number](snippets/pack-flags.md): Save variables by using each bit of a number as its own true/false value. How to set, clear, toggle and check a bit. Technique from Sofasleeper5 and sierra s238.
 - [Use a weapon pickup as a button](snippets/pickup-prompt.md): Give players a 'hold to interact' action at a spot on the map, by placing a weapon there and checking who picks it up. Technique from Cantaloupe0.
 - [Put players in pelican and phantom pilot seats](snippets/pilot-seats.md): How to get a player into a pilot or nose gun seat that force_into_vehicle won't fill, with the seat positions. Technique from Cantaloupe0.
 - [330x object scaling](snippets/scale-330x.md): Scale Forge objects from 1% to about 330x using their spawn sequence, in a way that updates for every player. Technique from Rabid MagicMan.
+- [Script budget: saving actions, conditions and triggers](snippets/script-budget.md): What each part of a script costs against the gametype's size limits, and how to write code that costs less. Technique from Sopitive, Rabid MagicMan and EliteCuddlefish.
 
 <!-- file: snippets/coord-get-set-combined.md -->
 ---
@@ -1310,6 +1312,117 @@ Behaviour that Cantaloupe0's mod works around, taken from its code and comments.
 
 - `for each object with label 1 do` refers to a label by its position in the gametype's label list. The number changes between gametypes, so check it when copying code.
 
+<!-- file: snippets/optimized-switch.md -->
+---
+title: "Optimized switch function"
+summary: "Replace long lists of 'if spawn_sequence == n' checks with one reusable function, to save conditions and triggers."
+author: "EliteCuddlefish, based on a script by Sopitive"
+source: "Discord, Optimized Object Spawn Switch thread, 2025-12-02 to 2026-01-17"
+permission: "own work"
+---
+
+# Optimized switch function
+
+Megalo has no `switch` statement, so doing something different for each spawn sequence normally takes one `if` per value. Each `if` uses a condition, and usually a trigger too. This function does the check in one place instead.
+
+In EliteCuddlefish's Forge script, using it in several places changed the totals like this:
+
+| | Before | After |
+|---|---|---|
+| Triggers | 308 | 268 |
+| Conditions | 480 | 430 |
+| Actions | 968 | 978 |
+
+**How it works**
+
+1. `check` starts one below the first value.
+2. Each call to `CheckSequence()` adds 1 to `check`. If it matches the spawn sequence, `tempObj` is set to the object. Otherwise `tempObj` is `no_object`.
+3. The actions after each call run on `tempObj`. Actions called on `no_object` do nothing, so only the matching ones have any effect.
+
+**When to use it**
+
+- You're short on conditions or triggers and have some actions to spare. It costs a few extra actions, so it doesn't help if actions are your limit. See [Script budget](script-budget.md).
+- There are many values, and each one does something simple.
+- It works best when the same function is reused in several places.
+
+**Notes**
+
+- It isn't limited to spawn sequences. Compare `check` with any number variable, such as the result of `rand()`, as long as the values are consecutive.
+- It's especially useful for actions that only accept constants, such as the object type in `place_at_me`.
+- Values must be in order, with one call for each. To skip a value, call `CheckSequence()` without any actions after it.
+- `tempPlyr` is for actions aimed at a player. `current_player` only has a value inside a `for each player` loop, so put the switch inside one to use it.
+- The example needs a Forge label called `whatever`.
+
+## Spawning objects with it
+
+Sopitive's original version spawned a different vehicle for each spawn sequence. The second example below shows the idea, in code written for this page that hasn't been tested in game.
+
+- Store what was spawned on the object itself, so each one only spawns once.
+- Each call to the function records the result of the spawn before it. That means one more call is needed after the last spawn, or the last one is never recorded for its own object.
+
+## Code
+
+```megalo
+alias check = allocate global.number
+alias tempObj = allocate global.object
+alias tempPlyr = allocate global.player
+function CheckSequence()
+    check += 1
+    tempObj = no_object
+    tempPlyr = no_player
+    if check == current_object.spawn_sequence then
+        tempObj = current_object
+        tempPlyr = current_player
+    end
+end
+
+for each object with label "whatever" do
+    check = -1
+    CheckSequence()
+    tempObj.set_waypoint_visibility(no_one) -- ss = 0
+    tempObj.set_shape_visibility(no_one)
+    CheckSequence()
+    tempObj.set_waypoint_text("ExplainBubble1")
+    game.show_message_to(tempPlyr, none, "Use drop shield to enter spectator mode!") -- ss = 1
+    CheckSequence()
+    tempObj.set_waypoint_text("ExplainCamo")
+    game.show_message_to(tempPlyr, none, "Use camo to place down blocks, if you've unlocked any.") -- ss = 2
+end
+```
+
+Spawning version:
+
+```megalo
+alias counter = allocate global.number
+alias spot = allocate global.object -- where to spawn, then what was spawned
+alias my_vehicle = allocate object.object
+
+function next_vehicle()
+   counter += 1
+   if spot != no_object then
+      current_object.my_vehicle = spot -- record the previous spawn
+   end
+   spot = no_object
+   if counter == current_object.spawn_sequence then
+      spot = current_object
+   end
+end
+
+for each object with label "vehicle_spawn" do
+   if current_object.my_vehicle == no_object then
+      counter = 0
+      spot = no_object
+      next_vehicle()
+      spot = spot.place_at_me(ghost, none, suppress_effect, 0, 0, 0, none) -- 1
+      next_vehicle()
+      spot = spot.place_at_me(mongoose, none, suppress_effect, 0, 0, 0, none) -- 2
+      next_vehicle()
+      spot = spot.place_at_me(warthog, none, suppress_effect, 0, 0, 0, none) -- 3
+      next_vehicle() -- records the last one
+   end
+end
+```
+
 <!-- file: snippets/pack-flags.md -->
 ---
 title: "Store several on/off flags in one number"
@@ -1570,3 +1683,52 @@ on local: do
    end
 end
 ```
+
+<!-- file: snippets/script-budget.md -->
+---
+title: "Script budget: saving actions, conditions and triggers"
+summary: "What each part of a script costs against the gametype's size limits, and how to write code that costs less."
+author: "Sopitive, Rabid MagicMan and EliteCuddlefish"
+source: "Discord, Optimized Object Spawn Switch thread, 2025-12-02 to 2026-01-17"
+permission: "technique only"
+---
+
+# Script budget: saving actions, conditions and triggers
+
+A gametype can only hold a limited number of actions, conditions and triggers. Large scripts often run out of one while having plenty of another, so check which one is your limit first.
+
+## When an `if` costs extra
+
+A condition stops everything after it in the same block. So an `if` at the very end of its block is free: it only uses its conditions. If anything comes after it, RVT has to put it in a block of its own, which costs **one extra action and one trigger**.
+
+```megalo
+for each object do
+   if current_object.health < 50 then -- something comes after it: 1 extra action
+      current_object.delete()
+   end
+   if current_object.health > 90 then -- last in its block: no extra action
+      current_object.set_invincibility(1)
+   end
+end
+```
+
+Nested `if`s that all end together cost nothing extra, however deep they go.
+
+## Ways to save
+
+- **Put one `if` last.** Order the code so that an `if` ends the block wherever the order doesn't matter.
+- **Combine conditions.** Use `and` in one `if` instead of checking the same thing twice.
+- **Move repeated code into a function.** You pay for the contents once, then one action for each call.
+- **Turn repeated checks into a function.** A function can't return a condition, but it can set a number to 1 or 0 for you to check afterwards. This helps when the same group of conditions is used in many places.
+- **Replace long lists of checks.** The [optimized switch function](optimized-switch.md) swaps many conditions and triggers for a few actions.
+
+## Inline blocks
+
+[`inline:`](../docs/script/inline.md) puts a block inside the action that runs it, so it doesn't use a trigger. It should also run slightly faster, because triggers carry extra data.
+
+RVT's automatic inlining can use more actions than it needs to, because it also inlines an `if` at the end of a block, which didn't need its own block. If actions are your limit, turn that setting off and add `inline:` by hand where it helps.
+
+**Notes**
+
+- A function runs as a trigger, and so does each `for each` loop. Many of them running at once can slow the game down.
+- RVT shows the totals for your script, so compare them before and after a change.
