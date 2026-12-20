@@ -3,6 +3,7 @@
 Reusable Megalo code and techniques from the community, not part of the official documentation. Each page explains what it does, what it needs and its known limits. Each snippet starts with a `<!-- file: PATH -->` line.
 
 - [Apply velocity to an object](snippets/apply-velocity.md): Launch or push any object or player in a chosen direction. push_upward only works upwards. By Sopitive.
+- [Track objects collected in any order](snippets/collected-bits.md): Remember which of up to 31 checkpoints, skulls or other objects each player has reached, in one number. Count them, and find the next one after a given number. By EliteCuddlefish.
 - [Coordinate getter and setter combined](snippets/coord-get-set-combined.md): Read an object's coordinates and place another object relative to them, sharing one set of reference points. By EliteCuddlefish.
 - [Coordinate getter](snippets/coord-getter.md): Read the x, y, z map position of any object. Megalo has no built-in way to do this. By EliteCuddlefish.
 - [Coordinate setter](snippets/coord-setter.md): Move any object to exact x, y, z map coordinates held in variables. By EliteCuddlefish.
@@ -18,6 +19,7 @@ Reusable Megalo code and techniques from the community, not part of the official
 - [Conditions, object death, health and networking notes](snippets/modding-notes.md): Behaviour the official docs don't spell out: 'or' binding tighter than 'and', killed_object being overwritten, explosions not syncing, health values, and hiding things per player. Technique from Cantaloupe0 and Rabid MagicMan.
 - [Offset attach (attach in place)](snippets/offset-attach.md): Attach an object to another one while keeping its current position, at any angle or variable distance. By EliteCuddlefish.
 - [Optimized switch function](snippets/optimized-switch.md): Replace long lists of 'if spawn_sequence == n' checks with one reusable function, to save conditions and triggers. By EliteCuddlefish, based on a script by Sopitive.
+- [Number objects in spawn-sequence order](snippets/ordered-numbering.md): Give labelled objects the numbers 0, 1, 2... in order of their spawn sequence, so map makers can leave gaps or reuse values. Also counts them. By EliteCuddlefish.
 - [Store several on/off flags in one number](snippets/pack-flags.md): Save variables by using each bit of a number as its own true/false value. How to set, clear, toggle and check a bit. Technique from Sofasleeper5 and sierra s238.
 - [Use a weapon pickup as a button](snippets/pickup-prompt.md): Give players a 'hold to interact' action at a spot on the map, by placing a weapon there and checking who picks it up. Technique from Cantaloupe0.
 - [Put players in pelican and phantom pilot seats](snippets/pilot-seats.md): How to get a player into a pilot or nose gun seat that force_into_vehicle won't fill, with the seat positions. Technique from Cantaloupe0.
@@ -25,7 +27,10 @@ Reusable Megalo code and techniques from the community, not part of the official
 - [Read an object's boundary shape](snippets/read-boundary-shape.md): Find the size of a shape set in Forge, which gives each object up to four extra numbers that map makers can set. Technique from Sopitive.
 - [330x object scaling](snippets/scale-330x.md): Scale Forge objects from 1% to about 330x using their spawn sequence, in a way that updates for every player. Technique from Rabid MagicMan.
 - [Script budget: saving actions, conditions and triggers](snippets/script-budget.md): What each part of a script costs against the gametype's size limits, and how to write code that costs less. Technique from Sopitive, Rabid MagicMan and EliteCuddlefish.
+- [Spectator mode: switch to a monitor and back](snippets/spectator-mode.md): Let a player fly around as a monitor while their spartan waits where they left it, then put them back. Includes look-down and look-up shortcuts. By EliteCuddlefish.
+- [Spin an object at a set speed](snippets/spin-object.md): Turn an object a small, fixed angle every tick, with the speed set by its spawn sequence from 1 (slowest) to 100 (fastest). By EliteCuddlefish.
 - [Team-specific soft kill zones in FFA](snippets/team-soft-kill.md): Soft kill boundaries that only affect one team, in gametypes where the script assigns teams and the normal setting doesn't work. Technique from Rabid MagicMan and Sofasleeper5.
+- [Teleport players or vehicles to a checkpoint](snippets/teleport-to-checkpoint.md): Send a player, or the vehicle they're driving, to an object such as their last checkpoint, facing the way it faces. Run it on local too so it happens without lag. By EliteCuddlefish.
 - [Make objects appear at an exact time or phase](snippets/timed-spawning.md): Hide Forge objects away at the start of a round, then put them back exactly when a phase or timer says so. Technique from Rabid MagicMan.
 - [Twinkling stars](snippets/twinkling-stars.md): Make lights in the sky grow and shrink out of step with each other, and scatter them at random positions. Technique from Sopitive.
 - [Remove or disable vehicle weapons](snippets/vehicle-weapons.md): Make unarmed vehicles by deleting their weapons, or by attaching the weapons in a way that stops them firing. Technique from Rabid MagicMan and Weesee.
@@ -133,6 +138,113 @@ function ApplyVelocity()
         ApplyVelocity()
     end
     pusher.delete()
+end
+```
+
+<!-- file: snippets/collected-bits.md -->
+---
+title: "Track objects collected in any order"
+summary: "Remember which of up to 31 checkpoints, skulls or other objects each player has reached, in one number. Count them, and find the next one after a given number."
+author: "EliteCuddlefish"
+source: "Parkour Infinite, CGB script v1.0.2 (Any Order Checkpoints and skulls)"
+permission: "own work"
+---
+
+# Track objects collected in any order
+
+When checkpoints can be taken in any order, a single "next checkpoint" number isn't enough. Parkour Infinite gives each player one number where bit `n` is on once they've reached object `n`. The same code tracks hidden skulls. Setting and checking a bit is covered in [Store several on/off flags in one number](pack-flags.md); this page adds counting the bits and finding the next one.
+
+**How to use it**
+
+1. Give the objects the numbers 0, 1, 2... (see [Number objects in spawn-sequence order](ordered-numbering.md)).
+2. With an object as `current_object`, call `make_bit()`. `bit` now has only bit `cp_number` on.
+3. To mark it reached: `current_player.collected |= bit`.
+4. To check whether it was already reached, copy `collected`, `&=` the copy with `bit`, and compare it with 0.
+5. To count them, set `bits_left` to `collected`, set `bit_count` to 0, and call `count_bits()`.
+6. To find the next one reached after number `n`, see the last part of the code. Parkour Infinite uses this to let players teleport through the checkpoints they've unlocked, in order.
+
+**How the counting works**
+
+`count_bits()` adds the lowest bit of `bits_left` to the count, shifts `bits_left` right by one, and calls itself again until nothing is left. Functions in RVT can call themselves, so no loop is needed.
+
+**Notes**
+
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Use object numbers 0 to 30 only. Bit 31 is the sign bit: `>>=` keeps copying it, so `count_bits()` would never reach 0.
+- Each bit checked costs a function call, so counting 30 objects every tick for every player adds up. Count only when something changes, such as when a checkpoint is reached.
+- Parkour Infinite warns that more than 25 checkpoints in this mode makes crashes more likely.
+
+## Code
+
+```megalo
+alias cp_number = allocate object.number  -- object's number, 0 to 30
+alias collected = allocate player.number  -- bit n is on once object n is reached
+alias bit = allocate global.number
+alias bits_left = allocate global.number
+alias bit_count = allocate global.number
+alias position = allocate global.number
+alias low_bit = allocate global.number
+alias next_found = allocate global.number
+
+-- Sets bit to a number with only bit cp_number on, for current_object.
+function make_bit()
+   bit = 1
+   bit <<= current_object.cp_number
+end
+
+-- Adds the number of bits that are on in bits_left to bit_count. Empties bits_left.
+function count_bits()
+   if bits_left != 0 then
+      low_bit = bits_left
+      low_bit &= 1
+      bit_count += low_bit
+      bits_left >>= 1
+      count_bits()
+   end
+end
+
+-- Finds the next bit that's on after position, and puts its number in next_found.
+-- Set bits_left to collected shifted right by position first.
+function find_next_bit()
+   if bits_left != 0 then
+      bits_left >>= 1
+      position += 1
+      low_bit = bits_left
+      low_bit &= 1
+      if low_bit == 1 then
+         next_found = position
+         bits_left = 0 -- stop
+      end
+      find_next_bit()
+   end
+end
+
+for each player do
+   for each object with label "race_flag" do
+      if current_object.shape_contains(current_player.biped) then
+         make_bit()
+         low_bit = current_player.collected
+         low_bit &= bit
+         if low_bit == 0 then -- not reached before
+            current_player.collected |= bit
+            current_player.score += 1
+            bits_left = current_player.collected
+            bit_count = 0
+            count_bits()
+            game.show_message_to(current_player, none, "%n checkpoints reached", bit_count)
+         end
+      end
+   end
+end
+
+-- Example: the next reached checkpoint after checkpoint 3, or 0 if there's none.
+-- (Parkour Infinite uses 0 for the Start Zone, so wrapping round goes back to the start.)
+function next_reached_after_3()
+   position = 3
+   bits_left = current_player.collected
+   bits_left >>= position
+   next_found = 0
+   find_next_bit()
 end
 ```
 
@@ -1973,6 +2085,69 @@ for each object with label "vehicle_spawn" do
 end
 ```
 
+<!-- file: snippets/ordered-numbering.md -->
+---
+title: "Number objects in spawn-sequence order"
+summary: "Give labelled objects the numbers 0, 1, 2... in order of their spawn sequence, so map makers can leave gaps or reuse values. Also counts them."
+author: "EliteCuddlefish"
+source: "Parkour Infinite, CGB script v1.0.2"
+permission: "own work"
+---
+
+# Number objects in spawn-sequence order
+
+Checkpoints need to be numbered 0, 1, 2 and so on, with no gaps, but map makers rarely place them that way. They might use spawn sequences 0, 3 and 7, or insert a new one between 5 and 6 by giving it 6 and moving the rest. This script renumbers them in order, so the rest of the code can count on consecutive numbers.
+
+**How it works**
+
+- `scan_seq` goes through every spawn sequence from -100 to 100, one per tick.
+- Every object with that spawn sequence gets the next number. If none has it, the number isn't used up.
+- `total_cps` ends up as the highest number, which is the last checkpoint.
+
+Objects that share a spawn sequence get the same number. Parkour Infinite uses this for checkpoint paths, where each team has its own checkpoint 3.
+
+**How to use it**
+
+1. Paste the script, and change `race_flag` to your label.
+2. Don't use `cp_number` until `scan_seq` is above 100, about 3.5 seconds into the round. Before then, some objects aren't numbered yet.
+
+**Notes**
+
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Checking one spawn sequence per tick keeps the cost low: one loop over the labelled objects each tick, for about 3.5 seconds.
+- The lowest spawn sequence becomes 0, which Parkour Infinite uses as the Start Zone.
+- Objects placed after the scan has finished won't be numbered.
+
+## Code
+
+```megalo
+alias cp_number = allocate object.number -- 0 for the first checkpoint, then 1, 2...
+alias scan_seq = allocate global.number  -- spawn sequence being checked this tick
+alias next_number = allocate global.number
+alias total_cps = allocate global.number -- number of the last checkpoint
+
+on init: do
+   scan_seq = -100
+   next_number = 0
+end
+
+if scan_seq <= 100 then
+   alias found = allocate temporary number
+   found = 0
+   for each object with label "race_flag" do
+      if current_object.spawn_sequence == scan_seq then
+         current_object.cp_number = next_number
+         total_cps = next_number
+         found = 1
+      end
+   end
+   scan_seq += 1
+   if found == 1 then
+      next_number += 1
+   end
+end
+```
+
 <!-- file: snippets/pack-flags.md -->
 ---
 title: "Store several on/off flags in one number"
@@ -2478,6 +2653,166 @@ RVT's automatic inlining can use more actions than it needs to, because it also 
 - A function runs as a trigger, and so does each `for each` loop. Many of them running at once can slow the game down.
 - RVT shows the totals for your script, so compare them before and after a change.
 
+<!-- file: snippets/spectator-mode.md -->
+---
+title: "Spectator mode: switch to a monitor and back"
+summary: "Let a player fly around as a monitor while their spartan waits where they left it, then put them back. Includes look-down and look-up shortcuts."
+author: "EliteCuddlefish"
+source: "Parkour Infinite, CGB script v1.0.2"
+permission: "own work"
+---
+
+# Spectator mode: switch to a monitor and back
+
+`set_biped` can give a player a different body. Parkour Infinite uses it to let players fly around the map as a monitor to scout the course, then return to their spartan exactly where they left it.
+
+**How it works**
+
+- **Entering:** a monitor is placed above the player, its weapon removed, and the player is moved into it with `set_biped`. Their spartan is kept in `spartan` and attached to a hill marker, which freezes it in place: attached objects don't fall or get pushed.
+- **Leaving:** the monitor is deleted, the player gets their spartan back with `set_biped`, and the spartan is detached so it can move again.
+
+**How to use it**
+
+The example uses armor abilities as the buttons: drop shield to enter, and active camo to leave. A monitor can pick up an armor ability, so the camo is placed on top of it.
+
+**Shortcuts by looking up or down**
+
+A monitor's body tilts with its aim, so `get_orientation()` tells you whether the player is looking straight up or down. In Parkour Infinite, leaving within a second of entering triggers a shortcut:
+
+| Looking | `get_orientation()` | Shortcut |
+|---|---|---|
+| Straight down | 3 (`nose_down`) | Teleport to the current checkpoint |
+| Straight up | 4 (`nose_up`) | Reset to the Start Zone, losing progress |
+
+The one-second limit stops this happening by accident. See [the orientation values](../docs/script/api/ns_enums/orientation.md).
+
+**Notes**
+
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Make players invincible, or someone could destroy the spartan left behind.
+- Parkour Infinite also sends spectators back to their spartan if they fly into another player, or into a zone where spectating isn't allowed. Otherwise a monitor could block or push other players.
+- If players are timed, pause their timer while they spectate (`set_rate(0%)`). Parkour Infinite does this so scouting doesn't count against a run.
+- The orientation checks use plain numbers (3 and 4). The enum names may also work there.
+
+## Code
+
+```megalo
+alias spartan = allocate player.object     -- the player's spartan while they're a monitor
+alias anchor = allocate player.object      -- marker the spartan is frozen to
+alias entered_at = player.timer[0]         -- counts down 1 second after entering
+declare player.timer[0] = 1
+
+function enter_spectator()
+   alias monitor_body = allocate temporary object
+   current_player.spartan = current_player.biped
+   current_player.entered_at.reset()
+   current_player.entered_at.set_rate(-100%)
+   current_player.anchor = current_player.biped.place_at_me(hill_marker, none, none, 0, 0, 0, none)
+   current_player.spartan.attach_to(current_player.anchor, 0, 0, 0, relative) -- freeze it where it stands
+   monitor_body = current_player.biped.place_at_me(monitor, none, none, 0, 0, 5, none)
+   monitor_body.remove_weapon(primary, true)
+   current_player.set_biped(monitor_body)
+   current_player.biped.place_at_me(active_camo_aa, none, none, 0, 0, 0, none) -- picked up as the "leave" button
+end
+
+function leave_spectator()
+   alias orientation = allocate temporary number
+   orientation = current_player.biped.get_orientation()
+   current_player.biped.delete() -- the monitor
+   current_player.set_biped(current_player.spartan)
+   current_player.spartan.detach()
+   current_player.anchor.delete()
+   if not current_player.entered_at.is_zero() then -- left within a second
+      if orientation == 3 then
+         -- looked straight down: teleport to the current checkpoint here
+      end
+      if orientation == 4 then
+         -- looked straight up: reset to the start here
+      end
+   end
+end
+
+for each player do
+   alias ability = allocate temporary object
+   ability = current_player.try_get_armor_ability()
+   if ability.is_in_use() then
+      if ability.is_of_type(drop_shield) and not current_player.biped.is_of_type(monitor) then
+         ability.delete()
+         enter_spectator()
+      end
+      if ability.is_of_type(active_camo_aa) and current_player.biped.is_of_type(monitor) then
+         ability.delete()
+         leave_spectator()
+      end
+   end
+end
+```
+
+<!-- file: snippets/spin-object.md -->
+---
+title: "Spin an object at a set speed"
+summary: "Turn an object a small, fixed angle every tick, with the speed set by its spawn sequence from 1 (slowest) to 100 (fastest)."
+author: "EliteCuddlefish"
+source: "Parkour Infinite, CGB script v1.0.2 (Moving Block rotation)"
+permission: "own work"
+---
+
+# Spin an object at a set speed
+
+`face_toward` turns an object towards a point, but the point has to be set with `attach_to`, whose offsets are whole numbers from -128 to 127. That's too coarse for a slow, steady spin. This script uses scaling as a lever to place the point a tiny distance to the side, so the object turns a tiny angle each tick.
+
+**How it works**
+
+1. `pivot` is placed 127 units in front of the object (the largest offset `attach_to` allows), then turned 90 degrees so it faces sideways.
+2. `aim` is attached 1 unit in front of `pivot`, which puts it to the side of the object's line of sight.
+3. `pivot` is scaled to the object's spawn sequence. Scaling an object moves the objects attached to it, so `aim` moves closer to or further from that line.
+4. The object faces `aim`, which turns it slightly. The next tick starts again from the new heading, so it keeps turning.
+
+A bigger spawn sequence puts `aim` further to the side, and the object turns faster.
+
+**How to use it**
+
+1. Give the objects to spin the label `spin`, and a spawn sequence from 1 to 100.
+2. The script below calls `spin()` on each of them every tick.
+
+**Notes**
+
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- `face_toward` only changes heading, so objects spin flat, around their vertical axis.
+- Parkour Infinite runs this in `on local` every other tick. That way each machine turns the blocks itself, which is smoother for players and costs the host nothing. Running it every tick doubles the speed.
+- In Parkour Infinite 6.4 the speeds changed: old spawn sequences 1-5 match the new 12, 6-10 match 25 and 11-15 match 50.
+- The 50% reset at the start is part of how the speeds were tuned. Keep it, or every speed will change.
+- One `pivot` and one `aim` are shared by every spinning object.
+
+## Code
+
+```megalo
+alias pivot = allocate global.object -- placed in front of the object, then turned sideways
+alias aim = allocate global.object   -- the point the object turns towards
+
+-- Turns current_object a small angle. Its spawn sequence (1-100) sets the speed.
+function spin()
+   if pivot == no_object then
+      pivot = current_object.place_at_me(hill_marker, none, never_garbage_collect, 0, 0, 0, none)
+      aim = current_object.place_at_me(hill_marker, none, never_garbage_collect, 0, 0, 0, none)
+   end
+   pivot.set_scale(50)
+   pivot.copy_rotation_from(current_object, true)
+   pivot.attach_to(current_object, 127, 0, 0, relative) -- 127 units ahead
+   pivot.detach()
+   pivot.face_toward(pivot, 0, 1, 0)                     -- turn 90 degrees, to face sideways
+   aim.attach_to(pivot, 1, 0, 0, relative)
+   pivot.set_scale(current_object.spawn_sequence)        -- moves aim further to the side
+   pivot.copy_rotation_from(pivot, true)                 -- makes the new scale take effect
+   aim.detach()
+   current_object.face_toward(aim, 0, 0, 0)
+end
+
+for each object with label "spin" do
+   spin()
+end
+```
+
 <!-- file: snippets/team-soft-kill.md -->
 ---
 title: "Team-specific soft kill zones in FFA"
@@ -2534,6 +2869,100 @@ for each player do
       new_zone.attach_to(current_player.biped, 0, 0, 4, relative)
       current_player.my_kill_zone = new_zone
    end
+end
+```
+
+<!-- file: snippets/teleport-to-checkpoint.md -->
+---
+title: "Teleport players or vehicles to a checkpoint"
+summary: "Send a player, or the vehicle they're driving, to an object such as their last checkpoint, facing the way it faces. Run it on local too so it happens without lag."
+author: "EliteCuddlefish"
+source: "Parkour Infinite, CGB script v1.0.2"
+permission: "own work"
+---
+
+# Teleport players or vehicles to a checkpoint
+
+Megalo has no teleport action. Instead, attach the object to the destination and detach it straight away: it stays where it was attached. Copying the destination's rotation first makes the player face the way the checkpoint faces.
+
+**How it works**
+
+1. `copy_rotation_from(checkpoint, true)` turns the biped or vehicle to match the checkpoint.
+2. `attach_to(checkpoint, 0, 0, 0, relative)` moves it onto the checkpoint.
+3. `detach()` lets it go again, so it can move freely from there.
+
+A player in a vehicle is moved with the vehicle, so the vehicle is what gets teleported. Teleporting only the biped would pull them out of it.
+
+**How to use it**
+
+1. Give each checkpoint a number in `cp_number` (see [Number objects in spawn-sequence order](ordered-numbering.md)).
+2. When a player reaches a checkpoint, set their `return_cp` to its number.
+3. Call `teleport_to_checkpoint()` inside a `for each player` loop, or let the `Teleporter` zones below do it.
+
+**Teleporting without lag**
+
+Parkour Infinite calls `check_teleporters()` from a normal trigger and from `on local`. Normal triggers run only on the host, so a client would otherwise see the teleport after a round trip to the host. In `on local`, each player's own machine moves them at once, and the host accepts each client's own position. See [Local player execution](find-local-player.md).
+
+**Notes**
+
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- The safe zone check stops a player being sent back while they stand in a checkpoint that overlaps a teleporter.
+- Players in spectator mode (a monitor biped) are skipped. See [Spectator mode](spectator-mode.md).
+- A large vehicle or a player can end up inside nearby geometry. Leave room around checkpoints.
+- After teleporting, `set_primary_respawn_object` makes the same checkpoint their respawn point.
+
+## Code
+
+```megalo
+alias cp_number = allocate object.number  -- each checkpoint's order: 0, 1, 2...
+alias return_cp = allocate player.number  -- the checkpoint this player goes back to
+
+-- Moves current_player, or their vehicle, onto checkpoint number return_cp.
+function teleport_to_checkpoint()
+   alias vehicle = allocate temporary object
+   vehicle = current_player.try_get_vehicle()
+   for each object with label "race_flag" do
+      if current_object.cp_number == current_player.return_cp then
+         if vehicle != no_object then
+            vehicle.copy_rotation_from(current_object, true)
+            vehicle.attach_to(current_object, 0, 0, 0, relative)
+            vehicle.detach()
+         end
+         if vehicle == no_object then
+            current_player.biped.copy_rotation_from(current_object, true)
+            current_player.biped.attach_to(current_object, 0, 0, 0, relative)
+            current_player.biped.detach()
+         end
+      end
+   end
+end
+
+-- Teleports every player who walks into a Teleporter zone, unless they're also in a checkpoint.
+function check_teleporters()
+   alias in_safe_zone = allocate temporary number
+   for each player do
+      in_safe_zone = 0
+      for each object with label "race_flag" do
+         if current_object.shape_contains(current_player.biped) then
+            in_safe_zone = 1
+         end
+      end
+      if in_safe_zone == 0 and not current_player.biped.is_of_type(monitor) then
+         for each object with label "Teleporter" do
+            if current_object.shape_contains(current_player.biped) then
+               teleport_to_checkpoint()
+            end
+         end
+      end
+   end
+end
+
+do
+   check_teleporters() -- on the host, for everyone
+end
+
+on local: do
+   check_teleporters() -- on each player's own machine, so it happens at once
 end
 ```
 
