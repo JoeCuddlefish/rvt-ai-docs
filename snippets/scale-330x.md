@@ -57,6 +57,7 @@ This has one side effect: an object that spawns late and already has a shape con
 
 **Notes**
 
+- This is for custom games. `on local` doesn't run in Forge: see [Running scripts in Forge](forge-scripting.md).
 - The code below hasn't been tested in game. It only handles objects that are there at the start of the round, and leaves out the team features.
 - It needs a Forge label called `scale`.
 - The anchor variable in the full script shouldn't have `local` priority. If it does, each client can spawn its own extra anchor.

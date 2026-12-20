@@ -39,6 +39,7 @@ end
 
 **Notes**
 
+- This is for custom games. `on local` doesn't run in Forge: see [Running scripts in Forge](forge-scripting.md).
 - `client` is `no_player` until it has been found, and it is never set on the host.
 - The player must be holding a weapon, because `get_crosshair_target()` doesn't work without one. If players can spawn unarmed, give them a weapon until `client` is found.
 - The monitor is placed relative to the weapon, not the biped, so it is more likely to be where the player is aiming.

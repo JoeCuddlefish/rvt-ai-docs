@@ -332,6 +332,7 @@ Reusable Megalo code and techniques from the community, not part of the official
 - [Coordinate setter](snippets/coord-setter.md): Move any object to exact x, y, z map coordinates held in variables. By EliteCuddlefish.
 - [Day and night cycle](snippets/day-night-cycle.md): Show a clock on screen and make the map darken at night, using a timer, a huge shadow and screen effect objects. Technique from sierra s238.
 - [Local player execution (find the client)](snippets/find-local-player.md): Run code differently on each player's machine, by finding out inside 'on local' which player owns that machine. By EliteCuddlefish and Sopitive.
+- [Running scripts in Forge: limits and tick engines](snippets/forge-scripting.md): Which events, widgets and variables work in Forge, why tick engines exist, and how they came to work on every map. Technique from EliteCuddlefish and Weesee.
 - [Forge tick engine (60 tps)](snippets/forge-tick-engine-60.md): Run code 60 times per second in Forge on every map, by ramming two elites into each other at high speed. By EliteCuddlefish, with velocity script by Sopitive.
 - [Forge tick engine (12-30 tps)](snippets/forge-tick-engine.md): Run code continuously in Forge, where normally only 'on init' and 'on object death' triggers run. By EliteCuddlefish.
 - [Object death, health and networking notes](snippets/modding-notes.md): Behaviour the official docs don't mention: killed_object being overwritten, explosions not syncing, health values, and hiding things per player. Technique from Cantaloupe0.

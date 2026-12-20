@@ -10,6 +10,8 @@ permission: "granted by author"
 
 In Forge, script code only runs in `on init` and `on object death`. Like the [12-30 tps version](forge-tick-engine.md), this makes a loop by killing a biped whose death triggers the next one. It's faster because it launches two elites into each other instead of waiting for a landmine or kill ball.
 
+For background and what else works in Forge, see [Running scripts in Forge](forge-scripting.md).
+
 **Which version to use**
 
 | | 12-30 tps | 60 tps |

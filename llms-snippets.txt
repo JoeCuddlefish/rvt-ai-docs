@@ -7,6 +7,7 @@ Reusable Megalo code and techniques from the community, not part of the official
 - [Coordinate setter](snippets/coord-setter.md): Move any object to exact x, y, z map coordinates held in variables. By EliteCuddlefish.
 - [Day and night cycle](snippets/day-night-cycle.md): Show a clock on screen and make the map darken at night, using a timer, a huge shadow and screen effect objects. Technique from sierra s238.
 - [Local player execution (find the client)](snippets/find-local-player.md): Run code differently on each player's machine, by finding out inside 'on local' which player owns that machine. By EliteCuddlefish and Sopitive.
+- [Running scripts in Forge: limits and tick engines](snippets/forge-scripting.md): Which events, widgets and variables work in Forge, why tick engines exist, and how they came to work on every map. Technique from EliteCuddlefish and Weesee.
 - [Forge tick engine (60 tps)](snippets/forge-tick-engine-60.md): Run code 60 times per second in Forge on every map, by ramming two elites into each other at high speed. By EliteCuddlefish, with velocity script by Sopitive.
 - [Forge tick engine (12-30 tps)](snippets/forge-tick-engine.md): Run code continuously in Forge, where normally only 'on init' and 'on object death' triggers run. By EliteCuddlefish.
 - [Object death, health and networking notes](snippets/modding-notes.md): Behaviour the official docs don't mention: killed_object being overwritten, explosions not syncing, health values, and hiding things per player. Technique from Cantaloupe0.
@@ -859,6 +860,7 @@ end
 
 **Notes**
 
+- This is for custom games. `on local` doesn't run in Forge: see [Running scripts in Forge](forge-scripting.md).
 - `client` is `no_player` until it has been found, and it is never set on the host.
 - The player must be holding a weapon, because `get_crosshair_target()` doesn't work without one. If players can spawn unarmed, give them a weapon until `client` is found.
 - The monitor is placed relative to the weapon, not the biped, so it is more likely to be where the player is aiming.
@@ -908,6 +910,54 @@ on local: do
 end
 ```
 
+<!-- file: snippets/forge-scripting.md -->
+---
+title: "Running scripts in Forge: limits and tick engines"
+summary: "Which events, widgets and variables work in Forge, why tick engines exist, and how they came to work on every map."
+author: "EliteCuddlefish and Weesee"
+source: "Discord, Ultimate Forge Tick Engine thread, 2026-01-28 and 2026-02-12"
+permission: "technique only"
+---
+
+# Running scripts in Forge: limits and tick engines
+
+Scripts behave differently in Forge than in custom games. Check this page before writing a script meant to run in Forge.
+
+## What works in Forge
+
+| Feature | In Forge |
+|---|---|
+| `on init` | Works |
+| `on object death` | Works |
+| `on local init` | Works, for the first tick of the round |
+| `on local` | Doesn't run |
+| Normal triggers (code outside any event) | Don't run |
+| HUD widgets | Don't work |
+| Waypoints and `game.show_message_to` | Work, so use these to show information |
+
+Network priority rarely matters in Forge, because `on local` doesn't run and most people forge alone. It still matters for values shown to other players in waypoints.
+
+## Tick engines
+
+To run code continuously, a script kills an object over and over. Each death runs `on object death`, which does the work and sets up the next death. This is called a tick engine. Two are ready to use:
+
+- [60 tps](forge-tick-engine-60.md): the best choice for most scripts.
+- [12-30 tps](forge-tick-engine.md): simpler, and uses fewer variables.
+
+**Why 60 tps matters**
+
+Custom games run scripts 60 times per second. At 30, invincibility is inconsistent, traits don't always apply properly, and code often needs changes when moved between Forge and custom games. At 60, the same code behaves the same way in both.
+
+## How they developed
+
+1. The first engines, by TrustySnooze and Weesee, kept spawning monitors and fusion coils.
+2. Landmines and kill balls were added, because different maps allow different objects.
+3. Some engines could start by themselves on certain maps. The skybox is always the first object in a `for each object` loop, so the engine was placed relative to it. But the skybox is in a different place on each map, so an engine that worked on one map could be stuck inside a wall on another.
+4. Sopitive reached 60 tps by slamming two bipeds together with the `ApplyVelocity()` script.
+5. EliteCuddlefish made it start by itself on every multiplayer map. Every map was imported into Blender using the Foundry tool, with RoyxZea's help, and their collision was overlaid. That showed two positions, (-55, 0, 55) and (-150, 0, 150), where at least one is clear on every map.
+
+Rabid MagicMan is also credited for earlier work.
+
 <!-- file: snippets/forge-tick-engine-60.md -->
 ---
 title: "Forge tick engine (60 tps)"
@@ -920,6 +970,8 @@ permission: "granted by author"
 # Forge tick engine (60 tps)
 
 In Forge, script code only runs in `on init` and `on object death`. Like the [12-30 tps version](forge-tick-engine.md), this makes a loop by killing a biped whose death triggers the next one. It's faster because it launches two elites into each other instead of waiting for a landmine or kill ball.
+
+For background and what else works in Forge, see [Running scripts in Forge](forge-scripting.md).
 
 **Which version to use**
 
@@ -1096,7 +1148,7 @@ permission: "own work"
 
 In Forge, script code only runs in `on init` and `on object death`. This makes a loop by spawning a biped that dies immediately. Each death runs the `on object death` trigger, which does your work and spawns the next biped.
 
-For a faster loop, see the [60 tps version](forge-tick-engine-60.md).
+For a faster loop, see the [60 tps version](forge-tick-engine-60.md). For background and what else works in Forge, see [Running scripts in Forge](forge-scripting.md).
 
 **How to use it**
 
@@ -1250,6 +1302,7 @@ Behaviour that Cantaloupe0's mod works around, taken from its code and comments.
 
 **Hiding things for each player**
 
+- `on local` doesn't run in Forge, so this only works in custom games. See [Running scripts in Forge](forge-scripting.md).
 - The mod calls `set_hidden` and `set_scale` from `on local`, so each machine decides what it shows. The official page for [`set_hidden`](../docs/script/api/object/actions/set_hidden.md) says it only works on host as of July 2023, so test this before relying on it.
 - To hide the nose gun only from its gunner, the mod sets the turret's scale to 1 on that player's machine and 100 everywhere else. See [Local player execution](find-local-player.md).
 
@@ -1464,6 +1517,7 @@ This has one side effect: an object that spawns late and already has a shape con
 
 **Notes**
 
+- This is for custom games. `on local` doesn't run in Forge: see [Running scripts in Forge](forge-scripting.md).
 - The code below hasn't been tested in game. It only handles objects that are there at the start of the round, and leaves out the team features.
 - It needs a Forge label called `scale`.
 - The anchor variable in the full script shouldn't have `local` priority. If it does, each client can spawn its own extra anchor.

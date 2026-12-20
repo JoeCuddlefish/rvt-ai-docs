@@ -27,6 +27,7 @@ Behaviour that Cantaloupe0's mod works around, taken from its code and comments.
 
 **Hiding things for each player**
 
+- `on local` doesn't run in Forge, so this only works in custom games. See [Running scripts in Forge](forge-scripting.md).
 - The mod calls `set_hidden` and `set_scale` from `on local`, so each machine decides what it shows. The official page for [`set_hidden`](../docs/script/api/object/actions/set_hidden.md) says it only works on host as of July 2023, so test this before relying on it.
 - To hide the nose gun only from its gunner, the mod sets the turret's scale to 1 on that player's machine and 100 everywhere else. See [Local player execution](find-local-player.md).
 
