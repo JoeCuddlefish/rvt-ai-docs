@@ -35,6 +35,7 @@ The one-second limit stops this happening by accident. See [the orientation valu
 - Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
 - Make players invincible, or someone could destroy the spartan left behind.
 - Parkour Infinite also sends spectators back to their spartan if they fly into another player, or into a zone where spectating isn't allowed. Otherwise a monitor could block or push other players.
+- For one-life modes, where nobody returns to their spartan, see [One-life spectators](hidden-spectators.md). It also hides monitors from the players still in.
 - If players are timed, pause their timer while they spectate (`set_rate(0%)`). Parkour Infinite does this so scouting doesn't count against a run.
 - The orientation checks use plain numbers (3 and 4). The enum names may also work there.
 
