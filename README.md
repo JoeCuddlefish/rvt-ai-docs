@@ -17,12 +17,23 @@ This is the complete [ReachVariantTool documentation](https://davidjcobb.github.
 | `examples/gametypes/` | 29 commented gametype scripts: 24 from the site's *Commented Game Variants* page, the rest from the community |
 | `examples/README.md` | Per-gametype summary: script options, events, functions used |
 | `examples/usage-index.md` | Function → gametypes that call it |
+| `guides/bungie-scripts.md` | How to read Bungie's own scripts (from the Halo: Reach Editing Kit) and write them in RVT's language |
 
 <!-- snippets:start -->
 ## Community snippets
 
 [`snippets/`](snippets/README.md) has 33 pages of reusable scripts and techniques from the community, each with credit and usage notes. `llms-snippets.txt` has them all in one file. They are not part of the official documentation, and the CC0 license below does not cover them: each snippet belongs to its author.
 <!-- snippets:end -->
+
+## Build and test what you write
+
+This package is only reference. [Reach Workshop](https://github.com/JoeCuddlefish/reach-workshop) has the tools that go with it: an AI (or you, in VS Code) can compile a script, see its errors by line, change settings, make a test map and hot reload the gametype into MCC. It downloads this package by itself. Windows only.
+
+These docs cover ReachVariantTool's version of Megalo. To write Bungie's own `.txt` format instead, see [MegaloEvolved](https://github.com/craftycodie/MegaloEvolved).
+
+## Bungie's own scripts
+
+The Halo: Reach Editing Kit has the source of Bungie's gametypes, in another language. They're Microsoft's, so they aren't here, but [guides/bungie-scripts.md](guides/bungie-scripts.md) says where to find them and how to translate them. The community snippets and the commented gametypes here cover more, and are already in RVT's language: look there first.
 
 ## Sources and accuracy
 
@@ -34,4 +45,4 @@ This is the complete [ReachVariantTool documentation](https://davidjcobb.github.
 
 ## License
 
-According to the RVT README, ReachVariantTool's documentation (source XML, rendered HTML and embedded images) is provided under CC0. This restructured edition is also CC0, except for the community snippets and community gametypes, which belong to their authors.
+According to the RVT README, ReachVariantTool's documentation (source XML, rendered HTML and embedded images) is provided under CC0. This restructured edition is also CC0, except for the community snippets and community gametypes, which belong to their authors. The full terms are in [LICENSE.md](LICENSE.md).

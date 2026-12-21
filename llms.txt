@@ -8,6 +8,7 @@ How to use this package:
 - For real code, `examples/usage-index.md` maps each function to the gametypes that call it, and the scripts are in `examples/gametypes/`.
 - Megalo looks like Lua but is a different language. Use only the syntax in `docs/script/` and the functions in the API reference.
 - Single-file versions: `llms-full.txt` (all docs + quick reference) and `llms-gametypes.txt` (all commented gametypes).
+- This package is reference only. To compile scripts, change settings, make maps and hot reload into MCC, use the MCP tools or VS Code extension in Reach Workshop: https://github.com/JoeCuddlefish/reach-workshop
 
 ## Start here
 
@@ -16,6 +17,7 @@ How to use this package:
 - [Script syntax](docs/script/syntax.md): the language basics
 - [Commented gametypes](examples/README.md): 29 complete example scripts
 - [Function usage index](examples/usage-index.md): which gametypes use each function
+- [Reading Bungie's own scripts](guides/bungie-scripts.md): where they are, and Bungie's names next to RVT's. Look in the snippets and commented gametypes first
 
 ## Overview
 

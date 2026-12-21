@@ -14,13 +14,15 @@ llms=["# ReachVariantTool (RVT) documentation — AI edition","",
 "- For full details, open the page in `docs/`. Each page starts with YAML front matter: `title`, `section`, `source_url`, plus `api_kind`, `owner`, `signature` and `used_in_gametypes` on API pages.",
 "- For real code, `examples/usage-index.md` maps each function to the gametypes that call it, and the scripts are in `examples/gametypes/`.",
 "- Megalo looks like Lua but is a different language. Use only the syntax in `docs/script/` and the functions in the API reference.",
-"- Single-file versions: `llms-full.txt` (all docs + quick reference) and `llms-gametypes.txt` (all commented gametypes).","",
+"- Single-file versions: `llms-full.txt` (all docs + quick reference) and `llms-gametypes.txt` (all commented gametypes).",
+"- This package is reference only. To compile scripts, change settings, make maps and hot reload into MCC, use the MCP tools or VS Code extension in Reach Workshop: https://github.com/JoeCuddlefish/reach-workshop","",
 "## Start here","",
 "- [API quick reference](api/quick-reference.md): every function, property and variable with its signature",
 "- [API index (JSON)](api/api.json): machine-readable",
 "- [Script syntax](docs/script/syntax.md): the language basics",
 "- [Commented gametypes](examples/README.md): 24 complete example scripts",
-"- [Function usage index](examples/usage-index.md): which gametypes use each function",""]
+"- [Function usage index](examples/usage-index.md): which gametypes use each function",
+"- [Reading Bungie's own scripts](guides/bungie-scripts.md): where they are, and Bungie's names next to RVT's. Look in the snippets and commented gametypes first",""]
 for s,items in g.items():
     llms+=[f"## {s}",""]+[f"- [{t}]({o})" for o,t in items]+[""]
 llms+=["## Example gametypes",""]+[f"- [{x['title']}]({x['file']}): {x['lines']} lines" for x in gt]+[""]
@@ -58,6 +60,17 @@ This is the complete [ReachVariantTool documentation](https://davidjcobb.github.
 | `examples/gametypes/` | 24 commented gametype scripts from the site's *Commented Game Variants* page |
 | `examples/README.md` | Per-gametype summary: script options, events, functions used |
 | `examples/usage-index.md` | Function → gametypes that call it |
+| `guides/bungie-scripts.md` | How to read Bungie's own scripts (from the Halo: Reach Editing Kit) and write them in RVT's language |
+
+## Build and test what you write
+
+This package is only reference. [Reach Workshop](https://github.com/JoeCuddlefish/reach-workshop) has the tools that go with it: an AI (or you, in VS Code) can compile a script, see its errors by line, change settings, make a test map and hot reload the gametype into MCC. It downloads this package by itself. Windows only.
+
+These docs cover ReachVariantTool's version of Megalo. To write Bungie's own `.txt` format instead, see [MegaloEvolved](https://github.com/craftycodie/MegaloEvolved).
+
+## Bungie's own scripts
+
+The Halo: Reach Editing Kit has the source of Bungie's gametypes, in another language. They're Microsoft's, so they aren't here, but [guides/bungie-scripts.md](guides/bungie-scripts.md) says where to find them and how to translate them. The community snippets and the commented gametypes here cover more, and are already in RVT's language: look there first.
 
 ## Sources and accuracy
 
@@ -69,7 +82,7 @@ This is the complete [ReachVariantTool documentation](https://davidjcobb.github.
 
 ## License
 
-According to the RVT README, ReachVariantTool's documentation (source XML, rendered HTML and embedded images) is provided under CC0. This restructured edition is also CC0.
+According to the RVT README, ReachVariantTool's documentation (source XML, rendered HTML and embedded images) is provided under CC0. This restructured edition is also CC0. The full terms are in [LICENSE.md](LICENSE.md).
 """
 open(OUT+'/README.md','w').write(readme)
 for f in ['llms.txt','llms-full.txt','llms-gametypes.txt']: print(f,os.path.getsize(OUT+'/'+f))
