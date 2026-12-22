@@ -29,7 +29,7 @@ Reusable Megalo code and techniques from the community, not part of the official
 - [Store several on/off flags in one number](snippets/pack-flags.md): Save variables by using each bit of a number as its own true/false value. How to set, clear, toggle and check a bit. Technique from Sofasleeper5 and sierra s238.
 - [Doors and blocks that change for one player only](snippets/personal-doors.md): Walk into a zone to open a door or make a block appear, without affecting anyone else. Each player has their own progress through the map. By EliteCuddlefish.
 - [Screen effects and lights for one player](snippets/personal-effects.md): Show an FX filter or coloured light only to players standing in a zone, by creating the object on their own machine. By EliteCuddlefish.
-- [Give each player their own vehicle](snippets/personal-vehicle.md): Spawn a vehicle around a player at the press of a button, limit everyone to one, and delete it safely when it's abandoned. By EliteCuddlefish.
+- [Give each player their own vehicle](snippets/personal-vehicle.md): Spawn a vehicle around a player at the press of a button, limit everyone to one, and delete it safely when its owner dies or leaves. By EliteCuddlefish.
 - [Use a weapon pickup as a button](snippets/pickup-prompt.md): Give players a 'hold to interact' action at a spot on the map, by placing a weapon there and checking who picks it up. Technique from Cantaloupe0.
 - [Put players in pelican and phantom pilot seats](snippets/pilot-seats.md): How to get a player into a pilot or nose gun seat that force_into_vehicle won't fill, with the seat positions. Technique from Cantaloupe0.
 - [Let players place temporary blocks](snippets/place-blocks.md): Press a button to create a block under your feet that disappears after a few seconds, with no lag, for bridges and double jumps. By EliteCuddlefish.
@@ -180,8 +180,9 @@ When checkpoints can be taken in any order, a single "next checkpoint" number is
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - Use object numbers 0 to 30 only. Bit 31 is the sign bit: `>>=` keeps copying it, so `count_bits()` would never reach 0.
+- This counts object 0 too. Parkour Infinite leaves it out, because it's the Start Zone: to do the same, add `bits_left >>= 1` before calling `count_bits()`.
 - Each bit checked costs a function call, so counting 30 objects every tick for every player adds up. Count only when something changes, such as when a checkpoint is reached.
 - Parkour Infinite warns that more than 25 checkpoints in this mode makes crashes more likely.
 
@@ -1855,7 +1856,7 @@ An ability is also the easiest way to give players an extra button. Check `is_in
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - Don't replace an ability while `is_in_use()` is true or while the player is in a vehicle. The code checks for both.
 - The new ability appears a moment later, so `give_wait` stops the script from placing another every tick until then. That's an addition: Parkour Infinite places several and relies on the clean-up.
 - Every new ability starts fully charged.
@@ -2012,7 +2013,7 @@ Step 3 is what makes it work. `on local` runs separately on each machine, and th
 
 **Notes**
 
-- Adapted from Modded Musical Chairs, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Modded Musical Chairs, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - **In a game hosted by a player, that player still sees the monitors and can bump into them.** `client` is never set on the host, so the hiding code doesn't run there. On a dedicated server, as in MCC's custom game browser, no player is the host, so it works for everyone. Don't work around this by attaching monitors on the host: the host's version of the game is the real one, so that would affect the spectators themselves.
 - `is_playing` has `high` network priority so that clients can use it too, for example to show different HUD text to spectators.
 - The monitors are detached and attached again every tick, so a monitor that has just spawned is hidden too.
@@ -2136,7 +2137,7 @@ A progress bar shows an object's timer. If that timer is on the zone, everyone i
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - A variable can only be two levels deep, so `current_player.bar.timer[0]` isn't allowed. That's why the marker is copied to `my_bar` first.
 - The marker is given a small shape because the documentation says a progress bar appears to players standing in the object's shape. Parkour Infinite's marker doesn't have one.
 - The marker is attached to the player again every tick, so it also works after they respawn.
@@ -2213,7 +2214,7 @@ Paste it in. It finds the boundaries by type, so they don't need a label.
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - Only boundaries placed in Forge are found. Players who reach one that's built into the map stay invincible.
 - While a player is in a soft kill boundary, they can be killed by anything.
 - `for each object` goes through every object on the map, every tick. On a large map, give the boundaries a Forge label and use `for each object with label` instead. You can then leave out the type check.
@@ -2326,10 +2327,9 @@ Each client moves its own copy, so riding a platform is smooth and doesn't depen
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - The speed in the table is worked out from the code, not measured.
 - The script runs every other tick on purpose. When Parkour Infinite's blocks moved every tick, players fell through them.
-- An object whose origin isn't at its centre jumps once when it first moves, because it's lined up with its core.
 - To turn objects instead of moving them, see [Spin an object at a set speed](spin-object.md). To move a group as one, attach them to a moving object with [Offset attach](offset-attach.md).
 
 ## Code
@@ -2367,8 +2367,12 @@ function set_up_cargo()
    end
    if cargo.core == no_object then
       cargo.core = cargo.place_between_me_and(cargo, sound_emitter_alarm_1, 0)
+      cargo.core.attach_to(cargo, 0, 0, 0, relative) -- onto its origin, which may not be its center
+      cargo.core.detach()
       cargo.core.copy_rotation_from(cargo, true)
       cargo.start = cargo.place_between_me_and(cargo, sound_emitter_alarm_1, 0)
+      cargo.start.attach_to(cargo, 0, 0, 0, relative)
+      cargo.start.detach()
       cargo.start.copy_rotation_from(cargo, true)
    end
 end
@@ -2454,7 +2458,7 @@ Paste the script from [Local player execution](find-local-player.md), which prov
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - `client` is never set on the host. On a dedicated server, as in MCC's custom game browser, no player is the host. In a game hosted by a player, that player still collides with others.
 - Only attach players who are close. An attached player is shown where the host last put their tracker, which looks less smooth than normal movement.
 - `client.biped` doesn't exist while you're dead, and `get_distance_to` then returns 0. That's why the code checks for 0.
@@ -2705,7 +2709,7 @@ Objects that share a spawn sequence get the same number. Parkour Infinite uses t
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - Checking one spawn sequence per tick keeps the cost low: one loop over the labelled objects each tick, for about 3.5 seconds.
 - The lowest spawn sequence becomes 0, which Parkour Infinite uses as the Start Zone.
 - Objects placed after the scan has finished won't be numbered.
@@ -2831,10 +2835,11 @@ It works because the host accepts each client's own position: if you can walk th
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - `client` is never set on the host. On a dedicated server, as in MCC's custom game browser, no player is the host. In a game hosted by a player, the doors never change for that player.
 - The host still has every door in its original state. Test anything the host decides, such as grenades and projectiles.
 - Every door checks every switch each tick. With many of them, store each door's switch in an object variable the first time you find it, as Parkour Infinite does.
+- The marker is moved onto the door's origin before the door is attached to it. `place_between_me_and` would put it at the door's center, so an object whose origin is somewhere else would come back in a different place.
 - For a door that opens for everyone, use a normal trigger and leave out `client`. Parkour Infinite has a version where the "switch" is an object, such as a landmine, and the door opens when it's destroyed.
 
 ## Code
@@ -2876,7 +2881,9 @@ on local: do
             is_hidden ^= 1
          end
          if door.home == no_object then
-            door.home = door.place_between_me_and(door, hill_marker, 0)
+            door.home = door.place_at_me(hill_marker, none, none, 0, 0, 0, none)
+            door.home.attach_to(door, 0, 0, 0, relative) -- exact position
+            door.home.detach()
          end
          if is_hidden == 1 then
             door.attach_to(door.home, 0, 0, 0, relative)
@@ -2920,7 +2927,7 @@ Forge's FX objects change the screen for everyone on the map. An object created 
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - `client` is never set on the host. On a dedicated server, as in MCC's custom game browser, no player is the host. In a game hosted by a player, that player sees no effects.
 - The effect is shrunk to 1% so its model doesn't get in the way. This is done before attaching it, because `set_scale` can fail on an object that was created and attached in the same tick.
 - Zones that overlap show several effects at once.
@@ -2965,7 +2972,7 @@ end
 <!-- file: snippets/personal-vehicle.md -->
 ---
 title: "Give each player their own vehicle"
-summary: "Spawn a vehicle around a player at the press of a button, limit everyone to one, and delete it safely when it's abandoned."
+summary: "Spawn a vehicle around a player at the press of a button, limit everyone to one, and delete it safely when its owner dies or leaves."
 author: "EliteCuddlefish"
 source: "Parkour Infinite, CGB script v1.0.3 (Vehicle Parkour)"
 permission: "own work"
@@ -2979,19 +2986,22 @@ Parkour Infinite's vehicle maps let players create a vehicle wherever they are, 
 
 1. Using drop shield deletes the ability, so no shield appears, and removes the player's old vehicle.
 2. A new vehicle is placed at the player, and `force_into_vehicle` puts them in the driver's seat.
-3. When nobody has been in it for 5 seconds, it's deleted. It's also deleted when its owner dies.
+3. The vehicle stays for as long as its owner is alive, even if they get out. It's deleted when they die.
+4. If the owner leaves the game, nobody's `my_ride` points to the vehicle any more. After 5 seconds of that it's deleted too.
 
 **Empty a vehicle before deleting it**
 
-`remove_ride()` first detaches everyone who's inside, because players in a vehicle are attached to it. Detaching them puts them back on foot. The check for `no_object` matters: without it, a player with no vehicle would match everyone who's on foot.
+`empty_ride()` detaches everyone who's inside, because players in a vehicle are attached to it. Detaching them puts them back on foot. The check for `no_object` in `remove_ride()` matters: without it, a player with no vehicle would match everyone who's on foot, and detach them from anything a script has attached them to.
 
 **How to use it**
+
+Create a Forge label called `ride`. The script puts it on the vehicles it makes, so it can find them again.
 
 Players need a drop shield to press. See [Give players an armor ability](give-armor-ability.md) to hand them out again after each use. To use something else as the button, call `give_ride()` from your own code inside a `for each player` loop.
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - `force_into_vehicle` doesn't work if the vehicle is upside down.
 - Leave room for large vehicles. The game places them as close to the player as it can.
 - Invincible vehicles also survive kill boundaries. Remove that line if the map relies on them, or see [Invincible players that kill zones still kill](kill-zones-only.md).
@@ -3003,26 +3013,31 @@ Players need a drop shield to press. See [Give players an armor ability](give-ar
 alias my_ride = allocate player.object -- this player's vehicle
 alias ride = allocate global.object
 alias seat = allocate global.object
-alias occupied = allocate global.number
-declare object.timer[0] = 5            -- seconds a vehicle can be empty
+alias unowned = allocate object.timer  -- seconds until a vehicle without an owner is deleted
+declare object.unowned = 5
 
--- Deletes current_player's vehicle, letting everyone out first.
+-- Lets everyone out of ride. Do this before deleting it.
+function empty_ride()
+   for each player do
+      seat = current_player.get_vehicle()
+      if seat == ride then
+         current_player.biped.detach()
+      end
+   end
+end
+
+-- Deletes current_player's vehicle.
 function remove_ride()
    ride = current_player.my_ride
    if ride != no_object then
-      for each player do
-         seat = current_player.get_vehicle()
-         if seat == ride then
-            current_player.biped.detach()
-         end
-      end
+      empty_ride()
       ride.delete()
    end
 end
 
 function give_ride()
    remove_ride()
-   current_player.my_ride = current_player.biped.place_at_me(mongoose, none, never_garbage_collect, 0, 0, 0, none)
+   current_player.my_ride = current_player.biped.place_at_me(mongoose, "ride", never_garbage_collect, 0, 0, 0, none)
    current_player.force_into_vehicle(current_player.my_ride)
    current_player.my_ride.set_invincibility(1)
 end
@@ -3041,24 +3056,20 @@ for each player do
    if current_player.biped == no_object then
       remove_ride()
    end
+end
 
-   -- Delete it once it has been empty for a while
-   ride = current_player.my_ride
-   if ride != no_object then
-      occupied = 0
-      for each player do
-         seat = current_player.get_vehicle()
-         if seat == ride then
-            occupied = 1
-         end
+-- Delete vehicles whose owner has left the game
+for each object with label "ride" do
+   current_object.unowned.set_rate(-100%)
+   for each player do
+      if current_object == current_player.my_ride then
+         current_object.unowned.reset()
       end
-      ride.timer[0].set_rate(-100%)
-      if occupied == 1 then
-         ride.timer[0].reset()
-      end
-      if occupied == 0 and ride.timer[0].is_zero() then
-         remove_ride()
-      end
+   end
+   if current_object.unowned.is_zero() then
+      ride = current_object
+      empty_ride()
+      ride.delete()
    end
 end
 ```
@@ -3185,7 +3196,7 @@ Creating the block locally matters here. A block made by the host would appear w
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - The host doesn't have the blocks. On a dedicated server, as in MCC's custom game browser, no player is the host. In a game hosted by a player, that player can't see or stand on them. Checks in normal triggers don't find them either.
 - Every client creates blocks for every player, so others can see and use them too. To make them private, add a check for `current_player == client` from [Local player execution](find-local-player.md).
 - A script can only have one `on local` trigger. If you already have one, put this code inside it.
@@ -3645,7 +3656,7 @@ The one-second limit stops this happening by accident. See [the orientation valu
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - Make players invincible, or someone could destroy the spartan left behind.
 - Parkour Infinite also sends spectators back to their spartan if they fly into another player, or into a zone where spectating isn't allowed. Otherwise a monitor could block or push other players.
 - For one-life modes, where nobody returns to their spartan, see [One-life spectators](hidden-spectators.md). It also hides monitors from the players still in.
@@ -3666,6 +3677,8 @@ function enter_spectator()
    current_player.entered_at.reset()
    current_player.entered_at.set_rate(-100%)
    current_player.anchor = current_player.biped.place_at_me(hill_marker, none, none, 0, 0, 0, none)
+   current_player.anchor.attach_to(current_player.spartan, 0, 0, 0, relative) -- place_at_me isn't always exact
+   current_player.anchor.detach()
    current_player.spartan.attach_to(current_player.anchor, 0, 0, 0, relative) -- freeze it where it stands
    monitor_body = current_player.biped.place_at_me(monitor, none, none, 0, 0, 5, none)
    monitor_body.remove_weapon(primary, true)
@@ -3735,7 +3748,7 @@ A bigger spawn sequence puts `aim` further to the side, and the object turns fas
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - `face_toward` only changes heading, so objects spin flat, around their vertical axis.
 - Parkour Infinite runs this in `on local` every other tick. That way each machine turns the blocks itself, which is smoother for players and costs the host nothing. Running it every tick doubles the speed.
 - Older Parkour Infinite maps used different numbers. Old spawn sequences 1-5 match the new 12, 6-10 match 25 and 11-15 match 50.
@@ -3864,7 +3877,7 @@ Parkour Infinite calls `check_teleporters()` from a normal trigger and from `on 
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - The safe zone check stops a player being sent back while they stand in a checkpoint that overlaps a teleporter.
 - Players in spectator mode (a monitor biped) are skipped. See [Spectator mode](spectator-mode.md).
 - A large vehicle or a player can end up inside nearby geometry. Leave room around checkpoints.
@@ -4165,7 +4178,7 @@ If players are holding anything else, such as the weapons they spawned with, bot
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - Weapons are created again on every swap, so they always come back with full ammo.
 - After giving a weapon, the script waits 15 ticks before checking again. Without the wait, it could act before the game has finished handing the weapon over.
 - Any weapon that isn't in the list is deleted, including flags, skulls and bombs. Detached turrets are left alone. Add other exceptions in the same place.

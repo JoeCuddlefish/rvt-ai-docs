@@ -27,7 +27,7 @@ If players are holding anything else, such as the weapons they spawned with, bot
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - Weapons are created again on every swap, so they always come back with full ammo.
 - After giving a weapon, the script waits 15 ticks before checking again. Without the wait, it could act before the game has finished handing the weapon over.
 - Any weapon that isn't in the list is deleted, including flags, skulls and bombs. Detached turrets are left alone. Add other exceptions in the same place.

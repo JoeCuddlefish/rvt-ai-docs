@@ -25,7 +25,7 @@ Objects that share a spawn sequence get the same number. Parkour Infinite uses t
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - Checking one spawn sequence per tick keeps the cost low: one loop over the labelled objects each tick, for about 3.5 seconds.
 - The lowest spawn sequence becomes 0, which Parkour Infinite uses as the Start Zone.
 - Objects placed after the scan has finished won't be numbered.

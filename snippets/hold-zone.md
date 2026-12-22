@@ -25,7 +25,7 @@ A progress bar shows an object's timer. If that timer is on the zone, everyone i
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - A variable can only be two levels deep, so `current_player.bar.timer[0]` isn't allowed. That's why the marker is copied to `my_bar` first.
 - The marker is given a small shape because the documentation says a progress bar appears to players standing in the object's shape. Parkour Infinite's marker doesn't have one.
 - The marker is attached to the player again every tick, so it also works after they respawn.

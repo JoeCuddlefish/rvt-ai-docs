@@ -24,7 +24,7 @@ Paste the script from [Local player execution](find-local-player.md), which prov
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - `client` is never set on the host. On a dedicated server, as in MCC's custom game browser, no player is the host. In a game hosted by a player, that player still collides with others.
 - Only attach players who are close. An attached player is shown where the host last put their tracker, which looks less smooth than normal movement.
 - `client.biped` doesn't exist while you're dead, and `get_distance_to` then returns 0. That's why the code checks for 0.

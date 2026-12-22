@@ -28,7 +28,7 @@ An ability is also the easiest way to give players an extra button. Check `is_in
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - Don't replace an ability while `is_in_use()` is true or while the player is in a vehicle. The code checks for both.
 - The new ability appears a moment later, so `give_wait` stops the script from placing another every tick until then. That's an addition: Parkour Infinite places several and relies on the clean-up.
 - Every new ability starts fully charged.

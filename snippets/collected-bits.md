@@ -25,8 +25,9 @@ When checkpoints can be taken in any order, a single "next checkpoint" number is
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - Use object numbers 0 to 30 only. Bit 31 is the sign bit: `>>=` keeps copying it, so `count_bits()` would never reach 0.
+- This counts object 0 too. Parkour Infinite leaves it out, because it's the Start Zone: to do the same, add `bits_left >>= 1` before calling `count_bits()`.
 - Each bit checked costs a function call, so counting 30 objects every tick for every player adds up. Count only when something changes, such as when a checkpoint is reached.
 - Parkour Infinite warns that more than 25 checkpoints in this mode makes crashes more likely.
 

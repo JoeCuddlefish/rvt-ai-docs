@@ -32,7 +32,7 @@ The one-second limit stops this happening by accident. See [the orientation valu
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - Make players invincible, or someone could destroy the spartan left behind.
 - Parkour Infinite also sends spectators back to their spartan if they fly into another player, or into a zone where spectating isn't allowed. Otherwise a monitor could block or push other players.
 - For one-life modes, where nobody returns to their spartan, see [One-life spectators](hidden-spectators.md). It also hides monitors from the players still in.
@@ -53,6 +53,8 @@ function enter_spectator()
    current_player.entered_at.reset()
    current_player.entered_at.set_rate(-100%)
    current_player.anchor = current_player.biped.place_at_me(hill_marker, none, none, 0, 0, 0, none)
+   current_player.anchor.attach_to(current_player.spartan, 0, 0, 0, relative) -- place_at_me isn't always exact
+   current_player.anchor.detach()
    current_player.spartan.attach_to(current_player.anchor, 0, 0, 0, relative) -- freeze it where it stands
    monitor_body = current_player.biped.place_at_me(monitor, none, none, 0, 0, 5, none)
    monitor_body.remove_weapon(primary, true)

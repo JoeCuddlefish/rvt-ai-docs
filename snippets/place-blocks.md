@@ -26,7 +26,7 @@ Creating the block locally matters here. A block made by the host would appear w
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - The host doesn't have the blocks. On a dedicated server, as in MCC's custom game browser, no player is the host. In a game hosted by a player, that player can't see or stand on them. Checks in normal triggers don't find them either.
 - Every client creates blocks for every player, so others can see and use them too. To make them private, add a check for `current_player == client` from [Local player execution](find-local-player.md).
 - A script can only have one `on local` trigger. If you already have one, put this code inside it.

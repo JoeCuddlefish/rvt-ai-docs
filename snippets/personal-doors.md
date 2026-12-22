@@ -34,10 +34,11 @@ It works because the host accepts each client's own position: if you can walk th
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - `client` is never set on the host. On a dedicated server, as in MCC's custom game browser, no player is the host. In a game hosted by a player, the doors never change for that player.
 - The host still has every door in its original state. Test anything the host decides, such as grenades and projectiles.
 - Every door checks every switch each tick. With many of them, store each door's switch in an object variable the first time you find it, as Parkour Infinite does.
+- The marker is moved onto the door's origin before the door is attached to it. `place_between_me_and` would put it at the door's center, so an object whose origin is somewhere else would come back in a different place.
 - For a door that opens for everyone, use a normal trigger and leave out `client`. Parkour Infinite has a version where the "switch" is an object, such as a landmine, and the door opens when it's destroyed.
 
 ## Code
@@ -79,7 +80,9 @@ on local: do
             is_hidden ^= 1
          end
          if door.home == no_object then
-            door.home = door.place_between_me_and(door, hill_marker, 0)
+            door.home = door.place_at_me(hill_marker, none, none, 0, 0, 0, none)
+            door.home.attach_to(door, 0, 0, 0, relative) -- exact position
+            door.home.detach()
          end
          if is_hidden == 1 then
             door.attach_to(door.home, 0, 0, 0, relative)

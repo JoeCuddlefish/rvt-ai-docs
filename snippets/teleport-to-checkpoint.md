@@ -30,7 +30,7 @@ Parkour Infinite calls `check_teleporters()` from a normal trigger and from `on 
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - The safe zone check stops a player being sent back while they stand in a checkpoint that overlaps a teleporter.
 - Players in spectator mode (a monitor biped) are skipped. See [Spectator mode](spectator-mode.md).
 - A large vehicle or a player can end up inside nearby geometry. Leave room around checkpoints.

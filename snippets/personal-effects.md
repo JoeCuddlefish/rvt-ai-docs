@@ -28,7 +28,7 @@ Forge's FX objects change the screen for everyone on the map. An object created 
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - `client` is never set on the host. On a dedicated server, as in MCC's custom game browser, no player is the host. In a game hosted by a player, that player sees no effects.
 - The effect is shrunk to 1% so its model doesn't get in the way. This is done before attaching it, because `set_scale` can fail on an object that was created and attached in the same tick.
 - Zones that overlap show several effects at once.

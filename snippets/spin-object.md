@@ -26,7 +26,7 @@ A bigger spawn sequence puts `aim` further to the side, and the object turns fas
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - `face_toward` only changes heading, so objects spin flat, around their vertical axis.
 - Parkour Infinite runs this in `on local` every other tick. That way each machine turns the blocks itself, which is smoother for players and costs the host nothing. Running it every tick doubles the speed.
 - Older Parkour Infinite maps used different numbers. Old spawn sequences 1-5 match the new 12, 6-10 match 25 and 11-15 match 50.

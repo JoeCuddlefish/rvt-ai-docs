@@ -41,10 +41,9 @@ Each client moves its own copy, so riding a platform is smooth and doesn't depen
 
 **Notes**
 
-- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - The speed in the table is worked out from the code, not measured.
 - The script runs every other tick on purpose. When Parkour Infinite's blocks moved every tick, players fell through them.
-- An object whose origin isn't at its centre jumps once when it first moves, because it's lined up with its core.
 - To turn objects instead of moving them, see [Spin an object at a set speed](spin-object.md). To move a group as one, attach them to a moving object with [Offset attach](offset-attach.md).
 
 ## Code
@@ -82,8 +81,12 @@ function set_up_cargo()
    end
    if cargo.core == no_object then
       cargo.core = cargo.place_between_me_and(cargo, sound_emitter_alarm_1, 0)
+      cargo.core.attach_to(cargo, 0, 0, 0, relative) -- onto its origin, which may not be its center
+      cargo.core.detach()
       cargo.core.copy_rotation_from(cargo, true)
       cargo.start = cargo.place_between_me_and(cargo, sound_emitter_alarm_1, 0)
+      cargo.start.attach_to(cargo, 0, 0, 0, relative)
+      cargo.start.detach()
       cargo.start.copy_rotation_from(cargo, true)
    end
 end

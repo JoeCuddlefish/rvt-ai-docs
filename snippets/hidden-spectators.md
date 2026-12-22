@@ -31,7 +31,7 @@ Step 3 is what makes it work. `on local` runs separately on each machine, and th
 
 **Notes**
 
-- Adapted from Modded Musical Chairs, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Adapted from Modded Musical Chairs, where this is in use. This cleaned-up version was compile-checked and compared with the original in a simulator, but hasn't been tested in game.
 - **In a game hosted by a player, that player still sees the monitors and can bump into them.** `client` is never set on the host, so the hiding code doesn't run there. On a dedicated server, as in MCC's custom game browser, no player is the host, so it works for everyone. Don't work around this by attaching monitors on the host: the host's version of the game is the real one, so that would affect the spectators themselves.
 - `is_playing` has `high` network priority so that clients can use it too, for example to show different HUD text to spectators.
 - The monitors are detached and attached again every tick, so a monitor that has just spawned is hidden too.
