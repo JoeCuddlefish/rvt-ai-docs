@@ -15,15 +15,24 @@ Reusable Megalo code and techniques from the community, not part of the official
 - [Running scripts in Forge: limits and tick engines](snippets/forge-scripting.md): Which events, widgets and variables work in Forge, why tick engines exist, and how they came to work on every map. Technique from EliteCuddlefish and Weesee.
 - [Forge tick engine (60 tps)](snippets/forge-tick-engine-60.md): Run code 60 times per second in Forge on every map, by ramming two elites into each other at high speed. By EliteCuddlefish, with velocity script by Sopitive.
 - [Forge tick engine (12-30 tps)](snippets/forge-tick-engine.md): Run code continuously in Forge, where normally only 'on init' and 'on object death' triggers run. By EliteCuddlefish.
+- [Give players an armor ability](snippets/give-armor-ability.md): Give or switch a player's armor ability from script, by placing one on them for the game to pick up, and clean up the ones left lying around. By EliteCuddlefish.
 - [Grapple hook](snippets/grapple-hook.md): How to build a grapple that pulls players towards a point smoothly, including for players who aren't the host. Technique from Gamergotten.
 - [One-life spectators nobody can see or bump into](snippets/hidden-spectators.md): Put eliminated players and late joiners in a monitor they can fly around in, and use on local to hide those monitors from everyone still playing, so spectators can't get in the way. By EliteCuddlefish.
+- [Stand in a zone for a few seconds](snippets/hold-zone.md): Make players stay in a zone before something happens, with a progress bar that each player sees only for themselves. By EliteCuddlefish.
+- [Invincible players that kill zones still kill](snippets/kill-zones-only.md): Make players immune to weapons, falls and explosions, but let kill boundaries and soft kill boundaries work as normal. By EliteCuddlefish.
 - [Conditions, object death, health and networking notes](snippets/modding-notes.md): Behaviour the official docs don't spell out: 'or' binding tighter than 'and', killed_object being overwritten, explosions not syncing, health values, and hiding things per player. Technique from Cantaloupe0 and Rabid MagicMan.
+- [Move objects at a set speed (conveyors and moving platforms)](snippets/move-objects.md): Zones that push objects along at a steady speed in the direction the zone faces, for conveyor belts, moving platforms and lifts players can ride. By EliteCuddlefish.
+- [Let players walk through each other](snippets/no-player-collision.md): Turn off collision between players without hiding them, by attaching nearby players to a tiny flag stand on each player's own machine. By EliteCuddlefish.
 - [Offset attach (attach in place)](snippets/offset-attach.md): Attach an object to another one while keeping its current position, at any angle or variable distance. By EliteCuddlefish.
 - [Optimized switch function](snippets/optimized-switch.md): Replace long lists of 'if spawn_sequence == n' checks with one reusable function, to save conditions and triggers. By EliteCuddlefish, based on a script by Sopitive.
 - [Number objects in spawn-sequence order](snippets/ordered-numbering.md): Give labelled objects the numbers 0, 1, 2... in order of their spawn sequence, so map makers can leave gaps or reuse values. Also counts them. By EliteCuddlefish.
 - [Store several on/off flags in one number](snippets/pack-flags.md): Save variables by using each bit of a number as its own true/false value. How to set, clear, toggle and check a bit. Technique from Sofasleeper5 and sierra s238.
+- [Doors and blocks that change for one player only](snippets/personal-doors.md): Walk into a zone to open a door or make a block appear, without affecting anyone else. Each player has their own progress through the map. By EliteCuddlefish.
+- [Screen effects and lights for one player](snippets/personal-effects.md): Show an FX filter or coloured light only to players standing in a zone, by creating the object on their own machine. By EliteCuddlefish.
+- [Give each player their own vehicle](snippets/personal-vehicle.md): Spawn a vehicle around a player at the press of a button, limit everyone to one, and delete it safely when it's abandoned. By EliteCuddlefish.
 - [Use a weapon pickup as a button](snippets/pickup-prompt.md): Give players a 'hold to interact' action at a spot on the map, by placing a weapon there and checking who picks it up. Technique from Cantaloupe0.
 - [Put players in pelican and phantom pilot seats](snippets/pilot-seats.md): How to get a player into a pilot or nose gun seat that force_into_vehicle won't fill, with the seat positions. Technique from Cantaloupe0.
+- [Let players place temporary blocks](snippets/place-blocks.md): Press a button to create a block under your feet that disappears after a few seconds, with no lag, for bridges and double jumps. By EliteCuddlefish.
 - [Raycast: find what a player is aiming at](snippets/raycast.md): Find the first wall, floor or ceiling in front of a player's weapon, using a test object that gets pushed out of solid geometry. Technique from Gamergotten.
 - [Read an object's boundary shape](snippets/read-boundary-shape.md): Find the size of a shape set in Forge, which gives each object up to four extra numbers that map makers can set. Technique from Sopitive.
 - [330x object scaling](snippets/scale-330x.md): Scale Forge objects from 1% to about 330x using their spawn sequence, in a way that updates for every player. Technique from Rabid MagicMan.
@@ -35,6 +44,7 @@ Reusable Megalo code and techniques from the community, not part of the official
 - [Make objects appear at an exact time or phase](snippets/timed-spawning.md): Hide Forge objects away at the start of a round, then put them back exactly when a phase or timer says so. Technique from Rabid MagicMan.
 - [Twinkling stars](snippets/twinkling-stars.md): Make lights in the sky grow and shrink out of step with each other, and scatter them at random positions. Technique from Sopitive.
 - [Remove or disable vehicle weapons](snippets/vehicle-weapons.md): Make unarmed vehicles by deleting their weapons, or by attaching the weapons in a way that stops them firing. Technique from Rabid MagicMan and Weesee.
+- [Carry more than two weapons](snippets/weapon-cycling.md): Let players cycle through a list of weapons with the normal swap button, by replacing the holstered weapon each time they swap. By EliteCuddlefish.
 
 <!-- file: snippets/apply-velocity.md -->
 ---
@@ -1387,10 +1397,11 @@ permission: "own work"
 
 1. Create a Forge label called `target`, and don't use it for anything else. On clients, the script deletes every object with that label each tick.
 2. Paste the script near the top of the gametype.
-3. In your own `on local` code, compare players with `client`:
+3. Put your own code inside the same `on local` trigger, after the part that finds the client, because a script can only have one. Compare players with `client`:
 
 ```megalo
 on local: do
+   -- (the code that finds client)
    for each player do
       if current_player == client then
          -- runs only for the player who owns this machine
@@ -1402,7 +1413,7 @@ end
 **Notes**
 
 - This is for custom games. `on local` doesn't run in Forge: see [Running scripts in Forge](forge-scripting.md).
-- `client` is `no_player` until it has been found, and it is never set on the host.
+- `client` is `no_player` until it has been found, and it is never set on the host. On a dedicated server, as in MCC's custom game browser, no player is the host, so this doesn't matter. In a game hosted by a player, that player has no `client`.
 - The player must be holding a weapon, because `get_crosshair_target()` doesn't work without one. If players can spawn unarmed, give them a weapon until `client` is found.
 - The monitor is placed relative to the weapon, not the biped, so it is more likely to be where the player is aiming.
 - Some local effects, such as shadow objects, may need a short global timer so they start just after players spawn.
@@ -1813,6 +1824,107 @@ end
 -- I did this to save space. Leaving 2 sound_emitter_alarm_1's is perfectly fine lmao.
 ```
 
+<!-- file: snippets/give-armor-ability.md -->
+---
+title: "Give players an armor ability"
+summary: "Give or switch a player's armor ability from script, by placing one on them for the game to pick up, and clean up the ones left lying around."
+author: "EliteCuddlefish"
+source: "Parkour Infinite, CGB script v1.0.3"
+permission: "own work"
+---
+
+# Give players an armor ability
+
+`add_weapon` doesn't have an equivalent for armor abilities. But a player without an ability picks one up just by touching it, so the script can delete their current one and place another on top of them.
+
+**How it works**
+
+1. If the player's ability isn't the one in `wanted_ability`, it's deleted.
+2. The new one is placed at the player, who picks it up straight away.
+3. Abilities that nobody has carried for 20 ticks are deleted. This covers ones that were missed, and ones dropped by players who died.
+
+**How to use it**
+
+1. Create a Forge label called `given_ability`.
+2. Set `wanted_ability` for each player. The example changes it with the weapon in their hands, as Parkour Infinite does: swapping weapons also swaps abilities.
+3. To add abilities, copy one of the blocks in `give_wanted_ability()`. The names are `sprint`, `jetpack`, `active_camo_aa`, `drop_shield`, `armor_lock`, `evade` and `hologram`.
+
+**Abilities as buttons**
+
+An ability is also the easiest way to give players an extra button. Check `is_in_use()`, delete the ability so it doesn't do its normal job, and run your own code. The script gives it back afterwards. Parkour Infinite uses drop shield to [enter spectator mode](spectator-mode.md) and active camo to [place a block](place-blocks.md).
+
+**Notes**
+
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Don't replace an ability while `is_in_use()` is true or while the player is in a vehicle. The code checks for both.
+- The new ability appears a moment later, so `give_wait` stops the script from placing another every tick until then. That's an addition: Parkour Infinite places several and relies on the clean-up.
+- Every new ability starts fully charged.
+
+## Code
+
+```megalo
+alias wanted_ability = allocate player.number -- 0 = leave alone, 1 = sprint, 2 = jetpack, 3 = active camo
+alias give_wait = allocate player.number      -- ticks until another one can be placed
+alias idle_ticks = allocate object.number     -- how long this ability has been lying around
+alias ability = allocate global.object        -- what the player has now
+
+function give_wanted_ability()
+   if current_player.wanted_ability == 1 and not ability.is_of_type(sprint) then
+      ability.delete()
+      current_player.biped.place_at_me(sprint, "given_ability", none, 0, 0, 2, none)
+      current_player.give_wait = 10
+   end
+   if current_player.wanted_ability == 2 and not ability.is_of_type(jetpack) then
+      ability.delete()
+      current_player.biped.place_at_me(jetpack, "given_ability", none, 0, 0, 2, none)
+      current_player.give_wait = 10
+   end
+   if current_player.wanted_ability == 3 and not ability.is_of_type(active_camo_aa) then
+      ability.delete()
+      current_player.biped.place_at_me(active_camo_aa, "given_ability", none, 0, 0, 2, none)
+      current_player.give_wait = 10
+   end
+end
+
+for each player do
+   alias weapon = allocate temporary object
+   alias vehicle = allocate temporary object
+
+   -- Example: the ability depends on the weapon in their hands
+   weapon = current_player.get_weapon(primary)
+   current_player.wanted_ability = 1
+   if weapon.is_of_type(shotgun) then
+      current_player.wanted_ability = 2
+   end
+   if weapon.is_of_type(dmr) then
+      current_player.wanted_ability = 3
+   end
+
+   if current_player.give_wait > 0 then
+      current_player.give_wait -= 1
+   end
+   ability = current_player.get_armor_ability()
+   vehicle = current_player.get_vehicle()
+   if current_player.give_wait == 0 and vehicle == no_object and not ability.is_in_use() then
+      give_wanted_ability()
+   end
+end
+
+-- Delete abilities nobody is carrying
+for each object with label "given_ability" do
+   current_object.idle_ticks += 1
+   for each player do
+      ability = current_player.get_armor_ability()
+      if ability == current_object then
+         current_object.idle_ticks = 0
+      end
+   end
+   if current_object.idle_ticks > 20 then
+      current_object.delete()
+   end
+end
+```
+
 <!-- file: snippets/grapple-hook.md -->
 ---
 title: "Grapple hook"
@@ -1901,7 +2013,7 @@ Step 3 is what makes it work. `on local` runs separately on each machine, and th
 **Notes**
 
 - Adapted from Modded Musical Chairs, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
-- **The host still sees the monitors and can bump into them.** `client` is never set on the host, so the hiding code doesn't run there. Don't work around this by attaching monitors on the host: the host's version of the game is the real one, so that would affect the spectators themselves.
+- **In a game hosted by a player, that player still sees the monitors and can bump into them.** `client` is never set on the host, so the hiding code doesn't run there. On a dedicated server, as in MCC's custom game browser, no player is the host, so it works for everyone. Don't work around this by attaching monitors on the host: the host's version of the game is the real one, so that would affect the spectators themselves.
 - `is_playing` has `high` network priority so that clients can use it too, for example to show different HUD text to spectators.
 - The monitors are detached and attached again every tick, so a monitor that has just spawned is hidden too.
 - In the original, the detach only runs while you're alive. Here it always runs, so other spectators should reappear once you're eliminated.
@@ -1996,6 +2108,136 @@ on local: do
 end
 ```
 
+<!-- file: snippets/hold-zone.md -->
+---
+title: "Stand in a zone for a few seconds"
+summary: "Make players stay in a zone before something happens, with a progress bar that each player sees only for themselves."
+author: "EliteCuddlefish"
+source: "Parkour Infinite, CGB script v1.0.3 (Start Zone)"
+permission: "own work"
+---
+
+# Stand in a zone for a few seconds
+
+A progress bar shows an object's timer. If that timer is on the zone, everyone in it shares one bar, which suits a hill or a territory. When each player should have their own, as in Parkour Infinite's "stay in zone for 5 seconds to start or reset", the timer has to be on an object that belongs to the player.
+
+**How it works**
+
+1. Each player has a hill marker, `bar`, that follows them. It has its own timer.
+2. While the player is in a zone, the timer counts down and the bar is shown to that player only, using `mod_player`.
+3. When they leave, the timer is reset and the bar is hidden.
+4. When the timer reaches zero, your action runs once. They have to leave the zone before they can do it again.
+
+**How to use it**
+
+1. Create a Forge label called `hold_zone`, and give it to objects with a shape.
+2. Put your action where the code says so. The example gives a point.
+3. To change how long it takes, change the number in `declare object.timer[0]`.
+
+**Notes**
+
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- A variable can only be two levels deep, so `current_player.bar.timer[0]` isn't allowed. That's why the marker is copied to `my_bar` first.
+- The marker is given a small shape because the documentation says a progress bar appears to players standing in the object's shape. Parkour Infinite's marker doesn't have one.
+- The marker is attached to the player again every tick, so it also works after they respawn.
+- Use the timer index in `set_progress_bar` that you declared. Here both are 0.
+
+## Code
+
+```megalo
+alias bar = allocate player.object    -- marker that shows this player's progress bar
+alias done = allocate player.number   -- 1 after the action, until they leave the zone
+alias my_bar = allocate global.object
+alias in_zone = allocate global.number
+declare object.timer[0] = 5           -- seconds to stay in the zone
+
+for each player do
+   if current_player.biped != no_object then
+      if current_player.bar == no_object then
+         current_player.bar = current_player.biped.place_at_me(hill_marker, none, never_garbage_collect, 0, 0, 0, none)
+         current_player.bar.set_shape(sphere, 15)
+      end
+      my_bar = current_player.bar
+      my_bar.detach()
+      my_bar.attach_to(current_player.biped, 0, 0, 0, absolute)
+
+      in_zone = 0
+      for each object with label "hold_zone" do
+         if current_object.shape_contains(current_player.biped) then
+            in_zone = 1
+         end
+      end
+
+      if in_zone == 0 then
+         current_player.done = 0
+      end
+      if in_zone == 0 or current_player.done == 1 then
+         my_bar.timer[0].reset()
+         my_bar.timer[0].set_rate(0%)
+         my_bar.set_progress_bar(0, mod_player, current_player, 0)
+      end
+      if in_zone == 1 and current_player.done == 0 then
+         my_bar.timer[0].set_rate(-100%)
+         my_bar.set_progress_bar(0, mod_player, current_player, 1)
+         if my_bar.timer[0].is_zero() then
+            current_player.done = 1
+            -- Your action goes here
+            current_player.score += 1
+            game.show_message_to(current_player, none, "Done!")
+         end
+      end
+   end
+end
+```
+
+<!-- file: snippets/kill-zones-only.md -->
+---
+title: "Invincible players that kill zones still kill"
+summary: "Make players immune to weapons, falls and explosions, but let kill boundaries and soft kill boundaries work as normal."
+author: "EliteCuddlefish"
+source: "Parkour Infinite, CGB script v1.0.3"
+permission: "own work"
+---
+
+# Invincible players that kill zones still kill
+
+`set_invincibility` protects players from everything, including kill boundaries. That's a problem in parkour, race and puzzle modes, where players shouldn't be able to hurt each other but should die when they fall off the course.
+
+**How it works**
+
+Everyone is made invincible at the start of every tick. Then anyone inside a kill boundary or soft kill boundary has it turned off again, so the boundary can do its job.
+
+**How to use it**
+
+Paste it in. It finds the boundaries by type, so they don't need a label.
+
+**Notes**
+
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Only boundaries placed in Forge are found. Players who reach one that's built into the map stay invincible.
+- While a player is in a soft kill boundary, they can be killed by anything.
+- `for each object` goes through every object on the map, every tick. On a large map, give the boundaries a Forge label and use `for each object with label` instead. You can then leave out the type check.
+- The same idea makes a zone where players can be hurt: check for a labelled object with a shape in place of the boundaries.
+- For soft kill zones that affect only one team, see [Team-specific soft kill zones](team-soft-kill.md).
+
+## Code
+
+```megalo
+for each player do
+   current_player.biped.set_invincibility(1)
+end
+
+for each object do
+   if current_object.is_of_type(kill_boundary) or current_object.is_of_type(soft_kill_boundary) then
+      for each player do
+         if current_object.shape_contains(current_player.biped) and not current_player.biped.is_of_type(monitor) then
+            current_player.biped.set_invincibility(0)
+         end
+      end
+   end
+end
+```
+
 <!-- file: snippets/modding-notes.md -->
 ---
 title: "Conditions, object death, health and networking notes"
@@ -2039,6 +2281,225 @@ Behaviour that these scripts rely on or work around, taken from their code and c
 **Labels**
 
 - `for each object with label 1 do` refers to a label by its position in the gametype's label list. The number changes between gametypes, so check it when copying code.
+
+<!-- file: snippets/move-objects.md -->
+---
+title: "Move objects at a set speed (conveyors and moving platforms)"
+summary: "Zones that push objects along at a steady speed in the direction the zone faces, for conveyor belts, moving platforms and lifts players can ride."
+author: "EliteCuddlefish"
+source: "Parkour Infinite, CGB script v1.0.3 (Moving Block)"
+permission: "own work"
+---
+
+# Move objects at a set speed (conveyors and moving platforms)
+
+`attach_to` only takes whole numbers, so the smallest step it can move something is 1 unit (0.1 in Forge). That's too coarse for smooth movement, and it can't come from a variable. This script gets around both by scaling: objects attached to a scaled object move closer to it or further away.
+
+**How it works**
+
+1. Each moving object has an invisible `core` at its centre, and is moved by moving the core.
+2. `lever` is placed at the core, facing the way the zone faces. The core is attached 1 unit in front of it.
+3. The lever is scaled to the speed. At 50%, the core moves half a unit. At 300%, it moves 3 units.
+4. The core is detached and the lever goes back to 100%, ready for the next object.
+
+**How to use it**
+
+1. Create the Forge labels `cargo` and `mover`.
+2. Give the label `cargo` to the objects that should move, and set them to Fixed.
+3. Give the label `mover` to an object with a shape. Everything with the `cargo` label inside the shape moves in the direction this object faces.
+
+| Setting on the `mover` | Effect |
+|---|---|
+| Spawn sequence 1 or more | Speed. Each step is about 0.3 Forge units per second, so 10 is about 3 |
+| Spawn sequence 0 | Sends the object back to where it started |
+| Neutral team | The object turns to face the way it's moving |
+| Red team | The object keeps its own rotation |
+
+Chain several movers to make a path, and end it with a spawn sequence 0 mover to make a loop.
+
+**Why it runs on local**
+
+Each client moves its own copy, so riding a platform is smooth and doesn't depend on ping. The host doesn't move anything. That has two effects:
+
+- On the host, the object is still at its starting point. Zones and other checks in normal triggers won't notice that it moved.
+- In a game hosted by a player, that player doesn't see it move. On a dedicated server, as in MCC's custom game browser, no player is the host. To support that, move the code to a normal trigger without the `host == 0` check, so the host moves the objects for everyone. It'll be less smooth. Don't let both do it, or they'll fight over the position.
+
+**Notes**
+
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- The speed in the table is worked out from the code, not measured.
+- The script runs every other tick on purpose. When Parkour Infinite's blocks moved every tick, players fell through them.
+- An object whose origin isn't at its centre jumps once when it first moves, because it's lined up with its core.
+- To turn objects instead of moving them, see [Spin an object at a set speed](spin-object.md). To move a group as one, attach them to a moving object with [Offset attach](offset-attach.md).
+
+## Code
+
+```megalo
+alias host = allocate global.number      -- 1 on the host, 0 on every client
+declare host with network priority local
+alias every_other = allocate global.number
+declare every_other with network priority local
+alias speed = allocate global.number
+declare speed with network priority local
+
+alias zone = allocate global.object      -- the mover being checked
+declare zone with network priority local
+alias cargo = allocate global.object     -- the object being moved
+declare cargo with network priority local
+alias lever = allocate global.object     -- scaled to set the distance
+declare lever with network priority local
+alias old_facing = allocate global.object
+declare old_facing with network priority local
+
+alias core = allocate object.object      -- invisible centre that does the moving
+declare object.core with network priority local
+alias start = allocate object.object     -- where the object was placed
+declare object.start with network priority local
+
+do
+   host = 1
+end
+
+function set_up_cargo()
+   if lever == no_object then
+      lever = cargo.place_at_me(hill_marker, none, never_garbage_collect, 0, 0, 0, none)
+      old_facing = cargo.place_at_me(hill_marker, none, never_garbage_collect, 0, 0, 0, none)
+   end
+   if cargo.core == no_object then
+      cargo.core = cargo.place_between_me_and(cargo, sound_emitter_alarm_1, 0)
+      cargo.core.copy_rotation_from(cargo, true)
+      cargo.start = cargo.place_between_me_and(cargo, sound_emitter_alarm_1, 0)
+      cargo.start.copy_rotation_from(cargo, true)
+   end
+end
+
+-- Moves cargo one step in the direction zone faces.
+function push_cargo()
+   speed = zone.spawn_sequence
+   speed *= 10
+   old_facing.copy_rotation_from(cargo.core, true)
+   cargo.attach_to(cargo.core, 0, 0, 0, relative)
+   cargo.core.copy_rotation_from(zone, true)
+   lever.copy_rotation_from(zone, true)
+   lever.attach_to(cargo.core, 0, 0, 0, relative)
+   lever.detach()
+   cargo.core.attach_to(lever, 1, 0, 0, relative)
+   lever.set_scale(speed)                    -- moves the core
+   lever.copy_rotation_from(lever, true)     -- makes the new scale take effect
+   cargo.core.detach()
+   lever.set_scale(100)
+   lever.copy_rotation_from(lever, true)
+   cargo.core.copy_rotation_from(zone, true)
+   cargo.detach()
+   if zone.team == team[0] then
+      cargo.core.copy_rotation_from(old_facing, true)
+      cargo.copy_rotation_from(old_facing, true)
+   end
+end
+
+function return_cargo()
+   cargo.attach_to(cargo.core, 0, 0, 0, relative)
+   cargo.core.attach_to(cargo.start, 0, 0, 0, absolute)
+   cargo.core.detach()
+   cargo.core.copy_rotation_from(cargo.start, true)
+   cargo.detach()
+end
+
+on local: do
+   every_other ^= 1
+   if host == 0 and every_other == 1 then
+      for each object with label "cargo" do
+         cargo = current_object
+         set_up_cargo()
+         for each object with label "mover" do
+            zone = current_object
+            if zone.shape_contains(cargo) then
+               if zone.spawn_sequence > 0 then
+                  push_cargo()
+               end
+               if zone.spawn_sequence == 0 then
+                  return_cargo()
+               end
+            end
+         end
+      end
+   end
+end
+```
+
+<!-- file: snippets/no-player-collision.md -->
+---
+title: "Let players walk through each other"
+summary: "Turn off collision between players without hiding them, by attaching nearby players to a tiny flag stand on each player's own machine."
+author: "EliteCuddlefish"
+source: "Parkour Infinite, CGB script v1.0.3"
+permission: "own work"
+---
+
+# Let players walk through each other
+
+In parkour, race and puzzle modes, players bumping into each other ruins jumps. The game has no setting for it, but an object attached to a `flag_stand` stops being solid and stays visible. This script uses that on other players' bodies.
+
+**How it works**
+
+1. **On the host:** each player has a flag stand called `tracker`, which is moved to their position every tick. The host's copy is sent to every client.
+2. **On each client:** when another player comes within 8 units (0.8 in Forge), their body is attached to their own tracker. You can now walk through them. The tracker follows them, so they keep moving on your screen.
+3. When they're further away, they're detached and move normally again.
+
+The attaching happens in `on local`, so it only changes what your machine thinks is solid. Nobody is attached to anything on their own machine, so everyone keeps full control.
+
+**How to use it**
+
+Paste the script from [Local player execution](find-local-player.md), which provides `host` and `client`, and put the second half of the code below inside its `on local` trigger. A script can only have one.
+
+**Notes**
+
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- `client` is never set on the host. On a dedicated server, as in MCC's custom game browser, no player is the host. In a game hosted by a player, that player still collides with others.
+- Only attach players who are close. An attached player is shown where the host last put their tracker, which looks less smooth than normal movement.
+- `client.biped` doesn't exist while you're dead, and `get_distance_to` then returns 0. That's why the code checks for 0.
+- The trackers are shrunk to 1% on each client so nobody sees them.
+- Players in vehicles are skipped, because detaching a player throws them out of their vehicle. Parkour Infinite does the same with vehicles, attaching any within 22 units to the driver's tracker.
+- Players are invincible in Parkour Infinite, so shooting and melee against an attached player haven't been checked.
+
+## Code
+
+```megalo
+alias tracker = allocate player.object -- flag stand that follows this player
+declare player.tracker with network priority high
+
+-- Host: keep a flag stand at every player's position
+for each player do
+   if current_player.biped != no_object then
+      if current_player.tracker == no_object then
+         current_player.tracker = current_player.biped.place_at_me(flag_stand, none, never_garbage_collect, 0, 0, 0, none)
+      end
+      current_player.tracker.attach_to(current_player.biped, 0, 0, 0, relative)
+      current_player.tracker.detach()
+   end
+end
+
+on local: do
+   -- The code that finds client goes here (see Local player execution)
+
+   if client != no_player then
+      alias vehicle = allocate temporary object
+      alias distance = allocate temporary number
+      for each player do
+         current_player.tracker.set_scale(1)
+         current_player.tracker.copy_rotation_from(current_player.tracker, true) -- makes the new scale take effect
+         vehicle = current_player.get_vehicle()
+         if current_player != client and vehicle == no_object then
+            current_player.biped.detach()
+            distance = client.biped.get_distance_to(current_player.biped)
+            if distance > 0 and distance < 8 then
+               current_player.biped.attach_to(current_player.tracker, 0, 0, 0, relative)
+            end
+         end
+      end
+   end
+end
+```
 
 <!-- file: snippets/offset-attach.md -->
 ---
@@ -2333,6 +2794,275 @@ do
 end
 ```
 
+<!-- file: snippets/personal-doors.md -->
+---
+title: "Doors and blocks that change for one player only"
+summary: "Walk into a zone to open a door or make a block appear, without affecting anyone else. Each player has their own progress through the map."
+author: "EliteCuddlefish"
+source: "Parkour Infinite, CGB script v1.0.3 (Local Despawn)"
+permission: "own work"
+---
+
+# Doors and blocks that change for one player only
+
+In a course that everyone runs at their own pace, a door opened by one player shouldn't open for the rest. This script keeps the state of every door on each player's own machine, so each player has to find the switch themselves.
+
+**How it works**
+
+- A switch is a zone. Walking into it sets `pressed` to 1 on your machine only, because the variable has `local` network priority.
+- A door is hidden by attaching it to a `hill_marker`, which makes it invisible and non-solid. Detaching it brings it back.
+- This all happens in `on local`, so on other players' machines the door is still closed.
+
+It works because the host accepts each client's own position: if you can walk through the door on your machine, you're through.
+
+**How to use it**
+
+1. Create the Forge labels `door` and `door_switch`.
+2. Give a door and its switch the same spawn sequence, from 1 up.
+3. Set the team of the door:
+
+| Door's team | Before the switch | After the switch |
+|---|---|---|
+| Any other team | Solid | Gone |
+| Blue | Gone | Solid |
+
+4. Optional: a `door_switch` with spawn sequence -100 resets every switch for the player who enters it. Put one at the start of the course.
+5. Paste the script from [Local player execution](find-local-player.md), which provides `client`, and put the code below inside its `on local` trigger. A script can only have one.
+
+**Notes**
+
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- `client` is never set on the host. On a dedicated server, as in MCC's custom game browser, no player is the host. In a game hosted by a player, the doors never change for that player.
+- The host still has every door in its original state. Test anything the host decides, such as grenades and projectiles.
+- Every door checks every switch each tick. With many of them, store each door's switch in an object variable the first time you find it, as Parkour Infinite does.
+- For a door that opens for everyone, use a normal trigger and leave out `client`. Parkour Infinite has a version where the "switch" is an object, such as a landmine, and the door opens when it's destroyed.
+
+## Code
+
+```megalo
+alias pressed = allocate object.number  -- on a switch: 1 once this machine's player has used it
+declare object.pressed with network priority local
+alias home = allocate object.object     -- on a door: marker it's hidden in
+declare object.home with network priority local
+alias door = allocate global.object
+declare door with network priority local
+alias is_hidden = allocate global.number
+declare is_hidden with network priority local
+
+on local: do
+   -- The code that finds client goes here (see Local player execution)
+
+   if client != no_player then
+      for each object with label "door_switch" do
+         if current_object.shape_contains(client.biped) and not client.biped.is_of_type(monitor) then
+            current_object.pressed = 1
+            if current_object.spawn_sequence == -100 then -- reset them all
+               for each object with label "door_switch" do
+                  current_object.pressed = 0
+               end
+            end
+         end
+      end
+
+      for each object with label "door" do
+         door = current_object
+         is_hidden = 0
+         for each object with label "door_switch" do
+            if current_object.spawn_sequence == door.spawn_sequence and current_object.pressed == 1 then
+               is_hidden = 1
+            end
+         end
+         if door.team == team[1] then -- blue doors work the other way round
+            is_hidden ^= 1
+         end
+         if door.home == no_object then
+            door.home = door.place_between_me_and(door, hill_marker, 0)
+         end
+         if is_hidden == 1 then
+            door.attach_to(door.home, 0, 0, 0, relative)
+         end
+         if is_hidden == 0 then
+            door.detach()
+         end
+      end
+   end
+end
+```
+
+<!-- file: snippets/personal-effects.md -->
+---
+title: "Screen effects and lights for one player"
+summary: "Show an FX filter or coloured light only to players standing in a zone, by creating the object on their own machine."
+author: "EliteCuddlefish"
+source: "Parkour Infinite, CGB script v1.0.3 (FX/Lights)"
+permission: "own work"
+---
+
+# Screen effects and lights for one player
+
+Forge's FX objects change the screen for everyone on the map. An object created in `on local` only exists on that machine, so if it's created only when that machine's player is in a zone, nobody else sees the effect. Use it to give each area of a map its own mood, or to warn a single player of danger.
+
+**How it works**
+
+1. When your player enters a zone, your machine creates the effect and attaches it to you, so lights move with you.
+2. When you leave, die or enter another zone, it's deleted.
+
+**How to use it**
+
+1. Create a Forge label called `fx_zone`, and give it to objects with a shape.
+2. Set each zone's spawn sequence to the number of an effect in `create_effect()`.
+3. Paste the script from [Local player execution](find-local-player.md), which provides `client`, and put the last part of the code below inside its `on local` trigger. A script can only have one.
+
+**Effects you can use**
+
+- Filters: `fx_colorblind`, `fx_gloomy`, `fx_juicy`, `fx_nova`, `fx_olde_timey`, `fx_pen_and_ink`, `fx_purple`, `fx_orange`, `fx_green`
+- Lights: `light_red`, `light_blue`, `light_orange`, `light_green`, `light_purple`, `light_yellow`, `light_white`
+
+**Notes**
+
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- `client` is never set on the host. On a dedicated server, as in MCC's custom game browser, no player is the host. In a game hosted by a player, that player sees no effects.
+- The effect is shrunk to 1% so its model doesn't get in the way. This is done before attaching it, because `set_scale` can fail on an object that was created and attached in the same tick.
+- Zones that overlap show several effects at once.
+- For effects that everyone sees, and for combining them gradually, see [Day and night cycle](day-night-cycle.md).
+
+## Code
+
+```megalo
+alias effect = allocate object.object -- on a zone: the effect this machine is showing for it
+declare object.effect with network priority local
+
+function create_effect()
+   if current_object.spawn_sequence == 1 then
+      current_object.effect = current_object.place_at_me(fx_gloomy, none, never_garbage_collect, 0, 0, 0, none)
+   end
+   if current_object.spawn_sequence == 2 then
+      current_object.effect = current_object.place_at_me(fx_olde_timey, none, never_garbage_collect, 0, 0, 0, none)
+   end
+   if current_object.spawn_sequence == 3 then
+      current_object.effect = current_object.place_at_me(light_red, none, never_garbage_collect, 0, 0, 0, none)
+   end
+end
+
+on local: do
+   -- The code that finds client goes here (see Local player execution)
+
+   if client != no_player then
+      for each object with label "fx_zone" do
+         if not current_object.shape_contains(client.biped) then
+            current_object.effect.delete()
+         end
+         if current_object.shape_contains(client.biped) and current_object.effect == no_object then
+            create_effect()
+            current_object.effect.set_scale(1)
+            current_object.effect.attach_to(client.biped, 0, 0, 0, relative)
+         end
+      end
+   end
+end
+```
+
+<!-- file: snippets/personal-vehicle.md -->
+---
+title: "Give each player their own vehicle"
+summary: "Spawn a vehicle around a player at the press of a button, limit everyone to one, and delete it safely when it's abandoned."
+author: "EliteCuddlefish"
+source: "Parkour Infinite, CGB script v1.0.3 (Vehicle Parkour)"
+permission: "own work"
+---
+
+# Give each player their own vehicle
+
+Parkour Infinite's vehicle maps let players create a vehicle wherever they are, by using drop shield. Each player has one at most, so the map doesn't fill up with abandoned ones.
+
+**How it works**
+
+1. Using drop shield deletes the ability, so no shield appears, and removes the player's old vehicle.
+2. A new vehicle is placed at the player, and `force_into_vehicle` puts them in the driver's seat.
+3. When nobody has been in it for 5 seconds, it's deleted. It's also deleted when its owner dies.
+
+**Empty a vehicle before deleting it**
+
+`remove_ride()` first detaches everyone who's inside, because players in a vehicle are attached to it. Detaching them puts them back on foot. The check for `no_object` matters: without it, a player with no vehicle would match everyone who's on foot.
+
+**How to use it**
+
+Players need a drop shield to press. See [Give players an armor ability](give-armor-ability.md) to hand them out again after each use. To use something else as the button, call `give_ride()` from your own code inside a `for each player` loop.
+
+**Notes**
+
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- `force_into_vehicle` doesn't work if the vehicle is upside down.
+- Leave room for large vehicles. The game places them as close to the player as it can.
+- Invincible vehicles also survive kill boundaries. Remove that line if the map relies on them, or see [Invincible players that kill zones still kill](kill-zones-only.md).
+- `place_at_me` can also choose a version of the vehicle, such as `troop` for a warthog with seats in the back, in place of the last `none`.
+
+## Code
+
+```megalo
+alias my_ride = allocate player.object -- this player's vehicle
+alias ride = allocate global.object
+alias seat = allocate global.object
+alias occupied = allocate global.number
+declare object.timer[0] = 5            -- seconds a vehicle can be empty
+
+-- Deletes current_player's vehicle, letting everyone out first.
+function remove_ride()
+   ride = current_player.my_ride
+   if ride != no_object then
+      for each player do
+         seat = current_player.get_vehicle()
+         if seat == ride then
+            current_player.biped.detach()
+         end
+      end
+      ride.delete()
+   end
+end
+
+function give_ride()
+   remove_ride()
+   current_player.my_ride = current_player.biped.place_at_me(mongoose, none, never_garbage_collect, 0, 0, 0, none)
+   current_player.force_into_vehicle(current_player.my_ride)
+   current_player.my_ride.set_invincibility(1)
+end
+
+for each player do
+   alias ability = allocate temporary object
+
+   -- Drop shield creates a vehicle
+   ability = current_player.get_armor_ability()
+   seat = current_player.get_vehicle()
+   if ability.is_of_type(drop_shield) and ability.is_in_use() and seat == no_object then
+      ability.delete()
+      give_ride()
+   end
+
+   if current_player.biped == no_object then
+      remove_ride()
+   end
+
+   -- Delete it once it has been empty for a while
+   ride = current_player.my_ride
+   if ride != no_object then
+      occupied = 0
+      for each player do
+         seat = current_player.get_vehicle()
+         if seat == ride then
+            occupied = 1
+         end
+      end
+      ride.timer[0].set_rate(-100%)
+      if occupied == 1 then
+         ride.timer[0].reset()
+      end
+      if occupied == 0 and ride.timer[0].is_zero() then
+         remove_ride()
+      end
+   end
+end
+```
+
 <!-- file: snippets/pickup-prompt.md -->
 ---
 title: "Use a weapon pickup as a button"
@@ -2425,6 +3155,102 @@ The turret is a separate object attached to the vehicle. Loop over every object 
 - If the turret has been destroyed, don't offer the gunner seat.
 - Players can still climb into the pelican's nose gun by hand. The mod stops this by applying traits that block vehicle use to anyone near the seat.
 - See [Use a weapon pickup as a button](pickup-prompt.md) for how players ask to get in.
+
+<!-- file: snippets/place-blocks.md -->
+---
+title: "Let players place temporary blocks"
+summary: "Press a button to create a block under your feet that disappears after a few seconds, with no lag, for bridges and double jumps."
+author: "EliteCuddlefish"
+source: "Parkour Infinite, CGB script v1.0.3 (block placing)"
+permission: "own work"
+---
+
+# Let players place temporary blocks
+
+Parkour Infinite gives players a limited number of blocks. Using active camo in mid-air places one just ahead of and below them, so they can land on it and jump again.
+
+**How it works**
+
+1. **The host** notices the ability being used, deletes it, takes one block away, and sets the player's `placing` to 15, which counts down to 0. `placing` has `high` network priority, so every client gets to know about it.
+2. **Each client** creates its own copy of the block in `on local`, at the player's position on that machine. `placed` makes sure that happens once per press.
+3. **Each client** deletes its blocks when they're 5 seconds old.
+
+Creating the block locally matters here. A block made by the host would appear where the host thinks the player is, which is behind where they really are by the time it shows up. The block has to be under their feet on their own screen.
+
+**How to use it**
+
+1. Create a Forge label called `placed_block`.
+2. Set `blocks_left` to give players blocks. The example gives 3 on every spawn.
+3. Players need an active camo to press. See [Give players an armor ability](give-armor-ability.md) to hand them out again after each use.
+
+**Notes**
+
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- The host doesn't have the blocks. On a dedicated server, as in MCC's custom game browser, no player is the host. In a game hosted by a player, that player can't see or stand on them. Checks in normal triggers don't find them either.
+- Every client creates blocks for every player, so others can see and use them too. To make them private, add a check for `current_player == client` from [Local player execution](find-local-player.md).
+- A script can only have one `on local` trigger. If you already have one, put this code inside it.
+
+## Code
+
+```megalo
+alias host = allocate global.number          -- 1 on the host, 0 on every client
+declare host with network priority local
+alias blocks_left = allocate player.number
+alias placing = allocate player.number       -- above 0 for a moment after pressing the button
+declare player.placing with network priority high
+alias placed = allocate player.number        -- 1 once this machine has made the block
+declare player.placed with network priority local
+alias age = allocate object.number           -- ticks since this machine made the block
+declare object.age with network priority local
+alias block = allocate global.object
+declare block with network priority local
+
+do
+   host = 1
+end
+
+-- Host: the button
+for each player do
+   alias ability = allocate temporary object
+   ability = current_player.get_armor_ability()
+   if current_player.biped == no_object then
+      current_player.blocks_left = 3
+   end
+   if current_player.placing > 0 then
+      current_player.placing -= 1
+   end
+   if  ability.is_of_type(active_camo_aa) and ability.is_in_use()
+   and current_player.placing == 0 and current_player.blocks_left > 0
+   then
+      ability.delete()
+      current_player.placing = 15
+      current_player.blocks_left -= 1
+      game.show_message_to(current_player, none, "%n blocks left.", current_player.blocks_left)
+   end
+end
+
+on local: do
+   if host == 0 then
+      for each player do
+         if current_player.placing > 0 and current_player.placed == 0 then
+            block = current_player.biped.place_at_me(block_1x1_flat, "placed_block", never_garbage_collect, 5, 0, -3, none)
+            block.attach_to(current_player.biped, 5, 0, -2, relative) -- exact position
+            block.detach()
+            current_player.placed = 1
+         end
+         if current_player.placing == 0 then
+            current_player.placed = 0
+         end
+      end
+      for each object with label "placed_block" do
+         current_object.age += 1
+         if current_object.age > 300 then
+            current_object.delete()
+         end
+      end
+   end
+end
+```
 
 <!-- file: snippets/raycast.md -->
 ---
@@ -2912,7 +3738,8 @@ A bigger spawn sequence puts `aim` further to the side, and the object turns fas
 - Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
 - `face_toward` only changes heading, so objects spin flat, around their vertical axis.
 - Parkour Infinite runs this in `on local` every other tick. That way each machine turns the blocks itself, which is smoother for players and costs the host nothing. Running it every tick doubles the speed.
-- In Parkour Infinite 6.4 the speeds changed: old spawn sequences 1-5 match the new 12, 6-10 match 25 and 11-15 match 50.
+- Older Parkour Infinite maps used different numbers. Old spawn sequences 1-5 match the new 12, 6-10 match 25 and 11-15 match 50.
+- To move objects in a straight line with the same trick, see [Move objects at a set speed](move-objects.md).
 - The 50% reset at the start is part of how the speeds were tuned. Keep it, or every speed will change.
 - One `pivot` and one `aim` are shared by every spinning object.
 
@@ -3302,6 +4129,133 @@ for each object with label "unarmed" do
             current_object.delete()
             -- to disable instead of delete, use this line:
             -- current_object.attach_to(vehicle, 0, 0, 0, relative)
+         end
+      end
+   end
+end
+```
+
+<!-- file: snippets/weapon-cycling.md -->
+---
+title: "Carry more than two weapons"
+summary: "Let players cycle through a list of weapons with the normal swap button, by replacing the holstered weapon each time they swap."
+author: "EliteCuddlefish"
+source: "Parkour Infinite, CGB script v1.0.3 (4-weapon system)"
+permission: "own work"
+---
+
+# Carry more than two weapons
+
+Players can only hold two weapons, but the script can change the one on their back at any time. Parkour Infinite uses this to give everyone four weapons, all reached with the normal swap button.
+
+**How it works**
+
+Each player has a `slot`: the place in the list of the weapon in their hands. The next weapon in the list is always on their back.
+
+1. When the weapon in their hands is suddenly the next one in the list, they must have pressed swap. `slot` moves on by one.
+2. The weapon on their back is now the old one, so it's deleted and replaced with the new next one.
+3. After the last weapon, the list starts again.
+
+If players are holding anything else, such as the weapons they spawned with, both are replaced.
+
+**How to use it**
+
+1. Put your weapons in both lists: `identify_item()` recognises a weapon, and `give_wanted()` creates it. Use the same numbers in both.
+2. For a longer or shorter list, also change the `3` in `get_next_slot()` to the number of the last weapon. Use at least three weapons.
+
+**Notes**
+
+- Adapted from Parkour Infinite, where this is in use. This cleaned-up version was compile-checked but hasn't been tested in game.
+- Weapons are created again on every swap, so they always come back with full ammo.
+- After giving a weapon, the script waits 15 ticks before checking again. Without the wait, it could act before the game has finished handing the weapon over.
+- Any weapon that isn't in the list is deleted, including flags, skulls and bombs. Detached turrets are left alone. Add other exceptions in the same place.
+- `add_weapon(..., secondary)` is used even for the weapon in their hands. When a player has no weapons, the first one goes to their hands.
+- To give each weapon its own armor ability, use `slot` with [Give players an armor ability](give-armor-ability.md).
+
+## Code
+
+```megalo
+alias slot = allocate player.number       -- list number of the weapon in their hands
+alias swap_wait = allocate player.number  -- ticks until their weapons are checked again
+alias item = allocate global.object
+alias found = allocate global.number
+alias wanted = allocate global.number
+alias next_slot = allocate global.number
+
+-- Sets found to the list number of item, or -1 if it isn't in the list.
+function identify_item()
+   found = -1
+   if item.is_of_type(dmr) then
+      found = 0
+   end
+   if item.is_of_type(magnum) then
+      found = 1
+   end
+   if item.is_of_type(shotgun) then
+      found = 2
+   end
+   if item.is_of_type(energy_sword) then
+      found = 3
+   end
+end
+
+-- Gives current_player the weapon with list number wanted.
+function give_wanted()
+   if wanted == 0 then
+      current_player.biped.add_weapon(dmr, secondary)
+   end
+   if wanted == 1 then
+      current_player.biped.add_weapon(magnum, secondary)
+   end
+   if wanted == 2 then
+      current_player.biped.add_weapon(shotgun, secondary)
+   end
+   if wanted == 3 then
+      current_player.biped.add_weapon(energy_sword, secondary)
+   end
+   current_player.swap_wait = 15
+end
+
+function get_next_slot()
+   next_slot = current_player.slot
+   next_slot += 1
+   if next_slot > 3 then -- number of the last weapon
+      next_slot = 0
+   end
+end
+
+for each player do
+   alias vehicle = allocate temporary object
+   vehicle = current_player.get_vehicle()
+   if current_player.swap_wait > 0 then
+      current_player.swap_wait -= 1
+   end
+   item = current_player.get_weapon(primary)
+   if  current_player.swap_wait == 0 and current_player.biped != no_object and vehicle == no_object
+   and not item.is_of_type(detached_machine_gun_turret) and not item.is_of_type(detached_plasma_cannon)
+   then
+      -- Did they press swap?
+      get_next_slot()
+      identify_item()
+      if found == next_slot then
+         current_player.slot = found
+         get_next_slot()
+      end
+      -- Wrong weapon in their hands: start over with the right one
+      if found != current_player.slot then
+         current_player.biped.remove_weapon(secondary, true)
+         current_player.biped.remove_weapon(primary, true)
+         wanted = current_player.slot
+         give_wanted()
+      end
+      -- Put the next weapon on their back
+      if current_player.swap_wait == 0 then
+         item = current_player.get_weapon(secondary)
+         identify_item()
+         if found != next_slot then
+            current_player.biped.remove_weapon(secondary, true)
+            wanted = next_slot
+            give_wanted()
          end
       end
    end

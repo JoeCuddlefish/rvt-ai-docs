@@ -25,10 +25,11 @@ permission: "own work"
 
 1. Create a Forge label called `target`, and don't use it for anything else. On clients, the script deletes every object with that label each tick.
 2. Paste the script near the top of the gametype.
-3. In your own `on local` code, compare players with `client`:
+3. Put your own code inside the same `on local` trigger, after the part that finds the client, because a script can only have one. Compare players with `client`:
 
 ```megalo
 on local: do
+   -- (the code that finds client)
    for each player do
       if current_player == client then
          -- runs only for the player who owns this machine
@@ -40,7 +41,7 @@ end
 **Notes**
 
 - This is for custom games. `on local` doesn't run in Forge: see [Running scripts in Forge](forge-scripting.md).
-- `client` is `no_player` until it has been found, and it is never set on the host.
+- `client` is `no_player` until it has been found, and it is never set on the host. On a dedicated server, as in MCC's custom game browser, no player is the host, so this doesn't matter. In a game hosted by a player, that player has no `client`.
 - The player must be holding a weapon, because `get_crosshair_target()` doesn't work without one. If players can spawn unarmed, give them a weapon until `client` is found.
 - The monitor is placed relative to the weapon, not the biped, so it is more likely to be where the player is aiming.
 - Some local effects, such as shadow objects, may need a short global timer so they start just after players spawn.
