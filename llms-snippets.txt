@@ -2,6 +2,7 @@
 
 Reusable Megalo code and techniques from the community, not part of the official documentation. Each page explains what it does, what it needs and its known limits. Each snippet starts with a `<!-- file: PATH -->` line.
 
+- [Aim line that stays exact on clients](snippets/aim-line.md): Draw a visible line out of a player's gun, such as a laser sight, that only they can see. Shows how to keep attached objects lined up for players who aren't the host. By EliteCuddlefish, with rotation blocks by Gamergotten.
 - [Apply velocity to an object](snippets/apply-velocity.md): Launch or push any object or player in a chosen direction. push_upward only works upwards. By Sopitive.
 - [Track objects collected in any order](snippets/collected-bits.md): Remember which of up to 31 checkpoints, skulls or other objects each player has reached, in one number. Count them, and find the next one after a given number. By EliteCuddlefish.
 - [Coordinate getter and setter combined](snippets/coord-get-set-combined.md): Read an object's coordinates and place another object relative to them, sharing one set of reference points. By EliteCuddlefish.
@@ -47,6 +48,128 @@ Reusable Megalo code and techniques from the community, not part of the official
 - [Twinkling stars](snippets/twinkling-stars.md): Make lights in the sky grow and shrink out of step with each other, and scatter them at random positions. Technique from Sopitive.
 - [Remove or disable vehicle weapons](snippets/vehicle-weapons.md): Make unarmed vehicles by deleting their weapons, or by attaching the weapons in a way that stops them firing. Technique from Rabid MagicMan and Weesee.
 - [Carry more than two weapons](snippets/weapon-cycling.md): Let players cycle through a list of weapons with the normal swap button, by replacing the holstered weapon each time they swap. By EliteCuddlefish.
+
+<!-- file: snippets/aim-line.md -->
+---
+title: "Aim line that stays exact on clients"
+summary: "Draw a visible line out of a player's gun, such as a laser sight, that only they can see. Shows how to keep attached objects lined up for players who aren't the host."
+author: "EliteCuddlefish, with rotation blocks by Gamergotten"
+source: "Grapple Race v0.5 (aim sight)"
+permission: "own work"
+---
+
+# Aim line that stays exact on clients
+
+Attaching a long, thin boundary to a player's gun looks perfect for the host and crooked for everyone else. Clients only get a late, rounded-off copy of an attached object's rotation, and on a long line a few degrees is a big miss. Here each machine draws the line itself, every tick, so nothing has to be sent. The same approach works for anything attached that has to line up on clients: ropes, beams, scopes.
+
+**How it works**
+
+1. The line is a cylinder boundary on an invisible marker (`line`). A cylinder grows along its marker's up axis, so the marker has to lie on its back for the line to point forward.
+2. Two blocks placed in Forge hold exact rotations: one flat, one with its nose up. Copying them each tick starts the line from a clean rotation, so rounding never builds up.
+3. A second marker (`mount`) turns the line. With `mount` flat and `line` nose up, the line points straight ahead of `mount`. When `mount` then copies the gun's rotation, the attached line comes along.
+4. The host and the clients must not move the same objects, so each player gets two lines. The host can't tell which player is its own, so it draws one for everybody that only that player can see. Clients hide that one and draw their own.
+
+**How to use it**
+
+1. Place two small blocks in Forge with the label `aim_ref`: spawn sequence 0 flat at yaw 0, and spawn sequence 1 with its nose pointing straight up. Out of sight is fine.
+2. Paste the script from [Local player execution](find-local-player.md), which provides `host` and `client`, and put the contents of the `on local` below inside its `on local` trigger. A script can only have one.
+3. Set `line_length`. 10 is 1 Forge unit.
+
+**Notes**
+
+- This is a shorter version of the sight in a grapple gametype. It was compile-checked and tested in a simulator, but hasn't been tested in game.
+- The "late, rounded-off copy" is based on a comment in Rabid MagicMan's [scale script](scale-330x.md) and on what this looked like in game. Nobody has measured how much is lost.
+- The line belongs to the player and not the gun, so holstered and dropped guns don't keep one.
+- A shot fired by the host uses the host's view of the gun. While a client is moving or turning fast, it can land slightly off the line.
+- The line goes through walls. To stop it where it hits something, use a [raycast](raycast.md), but not every tick.
+
+## Code
+
+```megalo
+alias line_length = 200 -- 10 = 1 Forge unit
+alias line_radius = 1
+
+alias ref_flat = allocate global.object
+declare ref_flat with network priority high -- clients need the blocks too
+alias ref_nose_up = allocate global.object
+declare ref_nose_up with network priority high
+
+alias host_mount = allocate player.object   -- moved by the host
+declare player.host_mount with network priority high
+alias client_mount = allocate player.object -- moved by clients
+declare player.client_mount with network priority high
+alias line = allocate object.object         -- on a mount: the marker with the visible boundary
+declare object.line with network priority high
+
+alias mount = allocate global.object        -- the mount draw_line() works on
+declare mount with network priority local
+alias held_gun = allocate global.object
+declare held_gun with network priority local
+
+function draw_line()
+   held_gun = current_player.get_weapon(primary)
+   if held_gun == no_object then
+      mount.line.set_shape(cylinder, 0, 0, 0)
+   end
+   if held_gun != no_object then
+      mount.attach_to(held_gun, 0, 0, 0, relative)
+      mount.detach()
+      -- take it apart, and start again from exact rotations
+      mount.line.detach()
+      mount.copy_rotation_from(ref_flat, true)
+      mount.line.copy_rotation_from(ref_nose_up, true)
+      mount.line.attach_to(mount, 0, 0, 0, relative)
+      mount.copy_rotation_from(held_gun, true) -- the line turns with it
+      mount.line.set_shape(cylinder, line_radius, 0, line_length)
+   end
+end
+
+function make_mount()
+   mount = current_player.biped.place_at_me(hill_marker, none, never_garbage_collect, 0, 0, 0, none)
+   mount.line = current_player.biped.place_at_me(hill_marker, none, never_garbage_collect, 0, 0, 0, none)
+   mount.line.set_shape_visibility(no_one)
+   mount.line.set_shape_visibility(mod_player, current_player, 1)
+end
+
+for each object with label "aim_ref" do
+   if current_object.spawn_sequence == 0 then
+      ref_flat = current_object
+   end
+   if current_object.spawn_sequence == 1 then
+      ref_nose_up = current_object
+   end
+end
+
+for each player do
+   if current_player.biped != no_object then
+      if current_player.host_mount == no_object then
+         make_mount()
+         current_player.host_mount = mount
+      end
+      if current_player.client_mount == no_object then
+         make_mount()
+         current_player.client_mount = mount
+      end
+   end
+   mount = current_player.host_mount
+   draw_line()
+end
+
+on local: do
+   -- The code that finds client goes here (see Local player execution)
+
+   if host == 0 then
+      for each player do
+         mount = current_player.host_mount -- the host's late version
+         mount.line.set_shape_visibility(no_one)
+         if current_player == client then
+            mount = current_player.client_mount
+            draw_line()
+         end
+      end
+   end
+end
+```
 
 <!-- file: snippets/apply-velocity.md -->
 ---
@@ -1963,11 +2086,16 @@ Player movement is decided on each player's own machine. If only the host moves 
 
 - They must be separate objects. If the host and a client move the same object to different places, it behaves unpredictably.
 - 16 players need at least 32 walls on the map. The walls can be garbage collected, so add spares and pick a new one whenever a player's wall disappears.
+- If a timer decides when the walls move, its variable needs `local` network priority. Both the host and the clients count it down, and at any other priority the host keeps overwriting the clients' copies. One version of this grapple lost that line, and in a simulator its client walls then moved twice as often as they should.
 - `on local` code can move every player's client wall. It only needs to know that it isn't running on the host, so finding the [local player](find-local-player.md) isn't needed.
 
 ## Simple pitch rotation
 
 `face_toward` only turns left and right. Gamergotten's way around it is to place three flat blocks in Forge, already rotated to match the yaw, pitch and roll axes. The script copies a rotation from one of them, then uses `face_toward` on the copy. [Face exactly towards](face-exactly-towards.md) does it without placing anything in Forge.
+
+## Showing where it will hit
+
+To give players a sight, reuse the rope. While the grapple isn't out, lay it along the gun and make it as long as the grapple can reach. The raycast starts from the same gun with the same rotation, so the hook lands on the line. Don't attach a separate sight to the gun and leave it there: that looks right for the host and crooked for clients. [Aim line](aim-line.md) has code for this.
 
 ## Ideas for improving it
 
@@ -2416,6 +2544,12 @@ Behaviour that these scripts rely on or work around, taken from their code and c
 **Explosions**
 
 - A bomb that is spawned and killed in the same tick doesn't explode for clients. Start a timer on the bomb when you spawn it, and kill it from a normal trigger once the timer has moved. Rabid MagicMan's script does the same with an object number: it marks the bomb, then kills marked objects on the next tick.
+
+**Keeping clients in step** (from EliteCuddlefish's Grapple Race, not the scripts above)
+
+- Attached objects can look right for the host and turned slightly wrong for clients, who get a rounded copy of the rotation. If it has to line up, rebuild it every tick in `on local` from exact rotations: see [Aim line](aim-line.md).
+- If normal triggers and `on local` both change a variable, such as a countdown, give it `local` network priority. Otherwise the host's value keeps replacing the one the client worked out.
+- Don't move the same object from both the host and a client. Give each its own copy, and hide the host's copy on clients.
 
 **Health values**
 

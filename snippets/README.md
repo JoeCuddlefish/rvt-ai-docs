@@ -2,6 +2,7 @@
 
 Reusable Megalo code and techniques from the community, not part of the official documentation. Each page explains what it does, what it needs and its known limits.
 
+- [Aim line that stays exact on clients](aim-line.md): Draw a visible line out of a player's gun, such as a laser sight, that only they can see. Shows how to keep attached objects lined up for players who aren't the host. By EliteCuddlefish, with rotation blocks by Gamergotten.
 - [Apply velocity to an object](apply-velocity.md): Launch or push any object or player in a chosen direction. push_upward only works upwards. By Sopitive.
 - [Track objects collected in any order](collected-bits.md): Remember which of up to 31 checkpoints, skulls or other objects each player has reached, in one number. Count them, and find the next one after a given number. By EliteCuddlefish.
 - [Coordinate getter and setter combined](coord-get-set-combined.md): Read an object's coordinates and place another object relative to them, sharing one set of reference points. By EliteCuddlefish.

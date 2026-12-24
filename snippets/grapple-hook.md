@@ -32,11 +32,16 @@ Player movement is decided on each player's own machine. If only the host moves 
 
 - They must be separate objects. If the host and a client move the same object to different places, it behaves unpredictably.
 - 16 players need at least 32 walls on the map. The walls can be garbage collected, so add spares and pick a new one whenever a player's wall disappears.
+- If a timer decides when the walls move, its variable needs `local` network priority. Both the host and the clients count it down, and at any other priority the host keeps overwriting the clients' copies. One version of this grapple lost that line, and in a simulator its client walls then moved twice as often as they should.
 - `on local` code can move every player's client wall. It only needs to know that it isn't running on the host, so finding the [local player](find-local-player.md) isn't needed.
 
 ## Simple pitch rotation
 
 `face_toward` only turns left and right. Gamergotten's way around it is to place three flat blocks in Forge, already rotated to match the yaw, pitch and roll axes. The script copies a rotation from one of them, then uses `face_toward` on the copy. [Face exactly towards](face-exactly-towards.md) does it without placing anything in Forge.
+
+## Showing where it will hit
+
+To give players a sight, reuse the rope. While the grapple isn't out, lay it along the gun and make it as long as the grapple can reach. The raycast starts from the same gun with the same rotation, so the hook lands on the line. Don't attach a separate sight to the gun and leave it there: that looks right for the host and crooked for clients. [Aim line](aim-line.md) has code for this.
 
 ## Ideas for improving it
 

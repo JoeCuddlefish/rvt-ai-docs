@@ -24,6 +24,12 @@ Behaviour that these scripts rely on or work around, taken from their code and c
 
 - A bomb that is spawned and killed in the same tick doesn't explode for clients. Start a timer on the bomb when you spawn it, and kill it from a normal trigger once the timer has moved. Rabid MagicMan's script does the same with an object number: it marks the bomb, then kills marked objects on the next tick.
 
+**Keeping clients in step** (from EliteCuddlefish's Grapple Race, not the scripts above)
+
+- Attached objects can look right for the host and turned slightly wrong for clients, who get a rounded copy of the rotation. If it has to line up, rebuild it every tick in `on local` from exact rotations: see [Aim line](aim-line.md).
+- If normal triggers and `on local` both change a variable, such as a countdown, give it `local` network priority. Otherwise the host's value keeps replacing the one the client worked out.
+- Don't move the same object from both the host and a client. Give each its own copy, and hide the host's copy on clients.
+
 **Health values**
 
 - The mod treats a `health` of 0 as dead.
