@@ -33,6 +33,7 @@ EliteCuddlefish's [Move Group of Objects in Forge](https://www.youtube.com/watch
 
 - Each attached object keeps one `sound_emitter_alarm_1` helper alive until you delete it.
 - To attach objects that aren't inside the shape of `basis`, remove the `shape_contains` check.
+- Pieces whose origin isn't in their middle, such as ramps and tall blocks, can jump to a slightly different place when they're attached: the helper points at the middle, but the distance is measured to the origin. In a simulator, a block with its origin 1 unit off-center moved 1 unit. `make_seat()` in [Join rooms together](join-rooms.md) avoids this by placing a small object on the origin first and pointing at that.
 
 ## Code
 
